@@ -103,8 +103,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services#ecommerce" className="hover:text-accent-light transition-colors">
-                  E-Commerce Platforms
+                <Link href="/services#ecommerce-b2b" className="hover:text-accent-light transition-colors">
+                  E-Commerce &amp; B2B Portals
                 </Link>
               </li>
               <li>
@@ -149,6 +149,21 @@ export default function Footer() {
               <li>
                 <Link href="/knowledge" className="hover:text-accent-mint font-semibold transition-colors">
                   All Practical Guides
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools" className="hover:text-accent-mint font-semibold transition-colors">
+                  Free Engineering Tools
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/steel-weight-calculator" className="hover:text-accent-light transition-colors">
+                  Steel Weight Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/erp-roi-calculator" className="hover:text-accent-light transition-colors">
+                  Custom ERP ROI Calculator
                 </Link>
               </li>
             </ul>
@@ -257,6 +272,12 @@ export default function Footer() {
               <span className="sr-only">Instagram</span>
             </a>
             <span className="text-rule-dark">|</span>
+            <a href="/feed.xml" className="hover:text-accent-light transition-colors">
+              RSS
+            </a>
+            <a href="/llms.txt" className="hover:text-accent-light transition-colors">
+              llms.txt
+            </a>
             <Link href="/privacy-policy" className="hover:text-accent-light transition-colors">
               Privacy Policy
             </Link>

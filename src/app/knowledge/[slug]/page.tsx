@@ -11,15 +11,17 @@ import {
   ArrowRight,
   ExternalLink,
   Calendar,
+  Wrench,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CtaBanner from "@/components/CtaBanner";
 import CitationBox from "@/components/CitationBox";
+import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import { LinkedinIcon } from "@/components/SocialIcons";
 import { articles, getArticleBySlug } from "@/lib/knowledge";
-import { siteConfig, getArticleDetailSchema, createPageMetadata } from "@/lib/seo";
+import { siteConfig, getArticleDetailSchema, getFaqSchema, createPageMetadata } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,6 +31,11 @@ export async function generateStaticParams() {
   return articles.map((article) => ({
     slug: article.slug,
   }));
+}
+
+function toIsoDate(input: string, fallback = "2026-05-18"): string {
+  const parsed = new Date(input);
+  return !isNaN(parsed.getTime()) ? parsed.toISOString().slice(0, 10) : fallback;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -41,21 +48,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  // Ensure title is within 50-60 chars and description within 120-155 chars
-  const title = `${article.title.slice(0, 42)} | Gayatri Tech`;
-  const description =
-    article.excerpt.length > 155
-      ? `${article.excerpt.slice(0, 151)}...`
-      : article.excerpt.length < 120
-      ? `${article.excerpt} Field-tested operational guide by Gayatri Technology.`
-      : article.excerpt;
-
   return createPageMetadata({
-    title,
-    description,
+    title: article.seoTitle,
+    description: article.seoDescription,
     path: `/knowledge/${article.slug}`,
     type: "article",
     authors: [article.author.name],
+    keywords: article.keywords,
+    publishedTime: toIsoDate(article.publishedDate),
+    modifiedTime: toIsoDate(article.updatedDate),
+    openGraphTitle: article.title,
+    openGraphDescription: article.seoDescription,
   });
 }
 
@@ -67,6 +70,15 @@ export default async function ArticleDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const wordCount = article.content.reduce((acc, sec) => {
+    const baseWords =
+      sec.directAnswer.split(/\s+/).length +
+      sec.paragraphs.join(" ").split(/\s+/).length +
+      (sec.checklist?.map((c) => `${c.label} ${c.detail}`).join(" ").split(/\s+/).length ?? 0) +
+      (sec.orderedSteps?.map((s) => `${s.label} ${s.detail}`).join(" ").split(/\s+/).length ?? 0);
+    return acc + baseWords;
+  }, 0);
+
   const articleSchema = getArticleDetailSchema({
     slug: article.slug,
     title: article.title,
@@ -74,36 +86,42 @@ export default async function ArticleDetailPage({ params }: PageProps) {
     excerpt: article.excerpt,
     category: article.category,
     publishedDate: article.publishedDate,
+    updatedDate: article.updatedDate,
+    wordCount,
+    keywords: article.keywords,
     author: {
       name: article.author.name,
       role: article.author.role,
     },
   });
 
+  const articleFaqSchema = getFaqSchema(article.faqs);
+
   const relatedArticles = articles
     .filter((a) => a.slug !== article.slug)
     .slice(0, 2);
 
-  const parsedDate = new Date(article.publishedDate);
-  const isoDate = !isNaN(parsedDate.getTime())
-    ? parsedDate.toISOString().slice(0, 10)
-    : "2026-05-18";
+  const isoPublishedDate = toIsoDate(article.publishedDate);
+  const isoUpdatedDate = toIsoDate(article.updatedDate, isoPublishedDate);
 
   return (
     <div className="flex min-h-screen min-h-[100dvh] flex-col bg-paper overflow-x-hidden md:overflow-x-clip w-full">
       <JsonLd data={articleSchema} id="article-detail-schema" />
+      <JsonLd data={articleFaqSchema} id="article-faq-schema" />
       <Navbar />
 
       <main className="flex-1 py-10 sm:py-16">
-        <article className="no-popup screen-container max-w-[68ch] mx-auto">
-          {/* Breadcrumb Back Button */}
-          <Link
-            href="/knowledge"
-            className="inline-flex items-center gap-2 text-xs font-bold text-accent hover:text-ink uppercase tracking-wider mb-6 sm:mb-8 group transition-colors min-h-[44px] font-mono"
-          >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <span>Back to All Practical Guides</span>
-          </Link>
+        <article className="no-popup screen-container max-w-[72ch] mx-auto">
+          {/* Breadcrumb Navigation */}
+          <nav aria-label="Breadcrumb" className="mb-6 sm:mb-8">
+            <Link
+              href="/knowledge"
+              className="inline-flex items-center gap-2 text-xs font-bold text-accent hover:text-ink uppercase tracking-wider group transition-colors min-h-[44px] font-mono"
+            >
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              <span>Back to All Practical Guides</span>
+            </Link>
+          </nav>
 
           {/* Article Header */}
           <header className="border-b border-rule pb-8 mb-8 sm:mb-12">
@@ -115,10 +133,12 @@ export default async function ArticleDetailPage({ params }: PageProps) {
                 <Clock className="w-3.5 h-3.5" />
                 {article.readingTime}
               </span>
-              <span className="text-xs text-muted">•</span>
+              <span className="text-xs text-muted">&bull;</span>
               <span className="text-xs text-muted font-mono flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
-                <time dateTime={isoDate}>{article.publishedDate}</time>
+                <span>
+                  Updated <time dateTime={isoUpdatedDate}>{article.updatedDate}</time>
+                </span>
               </span>
             </div>
 
@@ -202,13 +222,19 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             </ul>
           </div>
 
-          {/* Article Main Body Content */}
+          {/* Article Main Body Content (AEO Structured: Question H2 + 40-60 Word Direct Answer + Semantic Lists & Tables) */}
           <div className="text-ink text-[1.0625rem] leading-[1.75] space-y-10 sm:space-y-12">
             {article.content.map((section, sIdx) => (
               <section key={sIdx} className="space-y-4">
                 <h2 className="text-xl sm:text-2xl font-bold text-ink font-display pt-2">
                   {section.heading}
                 </h2>
+
+                {/* Standalone 40-60 Word Direct Answer Block */}
+                <p className="aeo-answer text-[1.0625rem] leading-[1.75] text-ink font-medium bg-paper-2 p-4 sm:p-5 rounded-xl border border-rule">
+                  {section.directAnswer}
+                </p>
+
                 {section.paragraphs.map((para, pIdx) => (
                   <p key={pIdx} className="text-[1.0625rem] leading-[1.75] text-ink-2">
                     {para}
@@ -220,19 +246,111 @@ export default async function ArticleDetailPage({ params }: PageProps) {
                     <span className="text-xs font-bold text-ink uppercase tracking-wider font-mono block">
                       Operational Realities Checklist:
                     </span>
-                    <ul className="space-y-2">
+                    <ul className="space-y-2.5 list-disc pl-5 text-sm text-ink-2">
                       {section.checklist.map((item, cIdx) => (
-                        <li key={cIdx} className="flex items-start gap-3 text-sm text-ink-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0 mt-2" />
-                          <span className="leading-relaxed">{item}</span>
+                        <li key={cIdx} className="leading-relaxed">
+                          <strong className="text-ink font-semibold">{item.label}:</strong>{" "}
+                          {item.detail}
                         </li>
                       ))}
                     </ul>
                   </div>
                 )}
+
+                {section.orderedSteps && (
+                  <div className="bg-paper-2 border border-rule rounded-xl p-5 sm:p-6 my-4 shadow-2xs space-y-3">
+                    <span className="text-xs font-bold text-ink uppercase tracking-wider font-mono block">
+                      Step-by-Step Engineering Implementation:
+                    </span>
+                    <ol className="space-y-2.5 list-decimal pl-5 text-sm text-ink-2">
+                      {section.orderedSteps.map((step, stIdx) => (
+                        <li key={stIdx} className="leading-relaxed">
+                          <strong className="text-ink font-semibold">{step.label}:</strong>{" "}
+                          {step.detail}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+
+                {section.table && (
+                  <div className="bg-paper rounded-2xl border border-rule shadow-2xs overflow-x-auto my-5">
+                    <table className="w-full text-left border-collapse min-w-[540px]">
+                      <caption className="px-4 py-2.5 text-left text-xs font-mono font-bold text-accent uppercase tracking-wider bg-paper-2 border-b border-rule">
+                        {section.table.caption}
+                      </caption>
+                      <thead>
+                        <tr className="bg-ink text-white text-xs font-mono uppercase tracking-wider">
+                          {section.table.headers.map((header, hIdx) => (
+                            <th key={hIdx} scope="col" className="py-3 px-4">
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-rule text-xs sm:text-sm text-ink-2">
+                        {section.table.rows.map((row, rIdx) => (
+                          <tr key={rIdx} className="hover:bg-paper-2 transition-colors">
+                            {row.map((cell, cellIdx) =>
+                              cellIdx === 0 ? (
+                                <th
+                                  key={cellIdx}
+                                  scope="row"
+                                  className="py-3 px-4 font-bold text-ink font-sans"
+                                >
+                                  {cell}
+                                </th>
+                              ) : (
+                                <td key={cellIdx} className="py-3 px-4">
+                                  {cell}
+                                </td>
+                              )
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </section>
             ))}
           </div>
+
+          {/* Contextual Interactive Tool Link (Strong Internal Link Graph + Backlink Funnel) */}
+          <div className="my-10 p-5 sm:p-6 rounded-2xl bg-[#091C0F] text-white border border-[#1C4D29] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-accent-mint">
+                <Wrench className="w-3.5 h-3.5" />
+                <span>FREE INTERACTIVE ENGINEERING TOOL</span>
+              </span>
+              <h2 className="text-lg font-bold font-display text-white">
+                {article.relatedTool.title}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                {article.relatedTool.description}
+              </p>
+            </div>
+            <Link
+              href={article.relatedTool.href}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accent-light hover:bg-emerald-400 text-ink text-xs font-bold transition-colors shrink-0 min-h-[44px]"
+            >
+              <span>{article.relatedTool.anchorText}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          {/* Article-Level Synchronized FAQ (AEO Standard) */}
+          <section className="my-10 pt-8 border-t border-rule space-y-5">
+            <div>
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-accent block mb-1">
+                QUICK ANSWERS &bull; FAQ
+              </span>
+              <h2 className="text-xl sm:text-2xl font-bold text-ink font-display">
+                Frequently Asked Questions About This Topic
+              </h2>
+            </div>
+            <FaqAccordion items={article.faqs} defaultOpenIndex={0} />
+          </section>
 
           {/* E-E-A-T Linkable Asset: Cite This Page Hook */}
           <CitationBox
@@ -258,21 +376,30 @@ export default async function ArticleDetailPage({ params }: PageProps) {
                   </p>
                 </div>
               </div>
-              <span className="text-[11px] font-mono text-muted bg-paper px-2.5 py-1 rounded-md border border-rule hidden sm:inline-block">
-                Updated: <time dateTime={isoDate}>{article.publishedDate}</time>
-              </span>
+              <div className="text-right hidden sm:block space-y-1">
+                <span className="text-[11px] font-mono text-muted bg-paper px-2.5 py-1 rounded-md border border-rule block">
+                  Published: <time dateTime={isoPublishedDate}>{article.publishedDate}</time>
+                </span>
+                <span className="text-[11px] font-mono text-accent bg-paper px-2.5 py-1 rounded-md border border-rule block">
+                  Updated: <time dateTime={isoUpdatedDate}>{article.updatedDate}</time>
+                </span>
+              </div>
             </div>
             <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
               Parth Raval is a software engineer based in Rajkot, Gujarat. He designs and deploys custom manufacturing ERPs, shape-aware metallurgy weight calculation engines, and shop-floor mobile tools for Indian industrial companies.
             </p>
             <div className="pt-2 border-t border-rule flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-3 text-muted">
+              <div className="flex flex-wrap items-center gap-3 text-muted">
                 <Link href="/about" className="hover:text-accent font-medium transition-colors">
-                  Engineering Principles &rarr;
+                  Studio Engineering Principles &rarr;
                 </Link>
                 <span>&bull;</span>
                 <Link href="/portfolio" className="hover:text-accent font-medium transition-colors">
-                  Delivered Case Studies &rarr;
+                  Delivered ERP Case Studies &rarr;
+                </Link>
+                <span>&bull;</span>
+                <Link href="/services" className="hover:text-accent font-medium transition-colors">
+                  Custom Software Services &rarr;
                 </Link>
               </div>
               <a
@@ -347,7 +474,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-rule flex items-center justify-between text-xs font-bold text-accent">
-                    <span>Read complete guide &rarr;</span>
+                    <span>Read guide: {rel.seoTitle} &rarr;</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </Link>

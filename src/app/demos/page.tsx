@@ -11,13 +11,13 @@ import DemosClient from "./DemosClient";
 import { CheckCircle2, ShieldCheck, Cpu } from "lucide-react";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Interactive Website Demos & Prototypes | Gayatri Tech",
+  title: "Interactive Next.js Website Prototypes",
   description:
-    "Test functional Next.js website prototypes for restaurants, B2B wholesale, salons, and preschools with live booking, WhatsApp leads, and 100% code ownership.",
+    "Test Next.js prototypes for dining, B2B wholesale, salons, and preschools featuring live booking, WhatsApp alerts, and 100% source code ownership.",
   path: "/demos",
   openGraphTitle: "Working Website Demos & Prototypes | Gayatri Technology",
   openGraphDescription:
-    "Interact with working prototypes: direct table booking, wholesale MOQ calculators, stylist slot locking, and preschool admissions flows. Engineered with Next.js 15.",
+    "Interact with working prototypes: direct table booking, wholesale MOQ calculators, stylist slot locking, and preschool admissions flows. Engineered with Next.js 16.",
 });
 
 const demosFaqs = [
@@ -92,7 +92,7 @@ export default function DemosPage() {
               <div className="flex flex-col min-[480px]:flex-row items-start min-[480px]:items-center gap-2 sm:gap-6 pt-3 text-xs font-mono text-slate-500 border-t border-slate-100">
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#00875A] shrink-0" />
-                  <span>Next.js 15 App Router</span>
+                  <span>Next.js 16 App Router</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#00875A] shrink-0" />
@@ -293,7 +293,7 @@ export default function DemosPage() {
                 Questions Businesses Ask About Custom Next.js Web Prototypes
               </h2>
               {/* Standalone 40-60 Word Direct Answer Block for AEO */}
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              <p className="aeo-answer text-sm sm:text-base text-[#475569] leading-relaxed">
                 Gayatri Technology develops bespoke Next.js web applications, online reservation engines, and wholesale B2B portals across Gujarat. Clients receive 100% intellectual property ownership, sub-400ms edge loading speeds, automated WhatsApp webhook leads, and direct API integrations with existing enterprise databases without recurring builder subscription fees.
               </p>
             </div>

@@ -82,7 +82,7 @@ export const DEMOS_DATA: DemoItem[] = [
       "Artisanal Bakeries & Cloud Kitchens",
     ],
     techHighlights: [
-      "Server-rendered Next.js 15 pages",
+      "Server-rendered Next.js 16 pages",
       "Direct WhatsApp Webhook alerts",
       "Zero Cumulative Layout Shift (CLS)",
       "Instant Cart with client-side state",
@@ -135,7 +135,7 @@ export const DEMOS_DATA: DemoItem[] = [
       "Dynamic bulk volume pricing calculator",
       "Interactive category bento & product filtering",
       "Instant WhatsApp quote & proof dispatch",
-      "Sub-400ms Next.js 15 client state",
+      "Sub-400ms Next.js 16 client state",
     ],
     whatsappMessage:
       "Hello Gayatri Technology, I saw the BrandSurge B2B Swag & Promotional Merchandise Demo. I want to build a wholesale catalog and quoting portal for my merchandise/B2B business.",

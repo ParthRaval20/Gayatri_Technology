@@ -4,11 +4,11 @@ import JsonLd from "@/components/JsonLd";
 import { createPageMetadata, getDemoDetailSchema, siteConfig } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Hair Salon Appointment Booking Demo | Gayatri Tech",
+  title: "Salon Appointment Booking System Demo",
   description:
     "Experience a live beauty salon booking workflow with stylist schedule locking, service add-on selection, and instant WhatsApp appointment alerts.",
   path: "/demos/salon",
-  openGraphTitle: "Hair Salon Appointment Booking Prototype | Gayatri Technology",
+  openGraphTitle: "Salon Studio Appointment Booking Prototype | Gayatri Technology",
   openGraphDescription:
     "Interactive beauty salon web prototype featuring live stylist schedule locking, treatment customization, and automated WhatsApp booking confirmations.",
 });
@@ -16,7 +16,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function SalonDemoPage() {
   const demoSchema = getDemoDetailSchema({
     slug: "salon",
-    name: "MAISON ÉLAN Luxury Hair Studio Prototype",
+    name: "Salon Studio & Hair Artistry Prototype",
     description:
       "Interactive beauty salon appointment scheduling web application featuring master stylist locking, treatment selection, and instant WhatsApp confirmations.",
     categoryLabel: "Personal Care & Beauty",
@@ -33,7 +33,7 @@ export default function SalonDemoPage() {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
     "@id": `${siteConfig.url}/demos/salon#salon`,
-    name: "MAISON ÉLAN Luxury Hair & Color Studio",
+    name: "Salon Studio & Hair Artistry",
     priceRange: "₹₹₹",
     url: `${siteConfig.url}/demos/salon`,
     currenciesAccepted: "INR",

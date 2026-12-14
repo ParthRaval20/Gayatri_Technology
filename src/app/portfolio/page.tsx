@@ -10,6 +10,7 @@ import CtaBanner from "@/components/CtaBanner";
 import {
   getBreadcrumbSchema,
   getTestimonialsSchema,
+  getPortfolioCollectionSchema,
   getFaqSchema,
   portfolioFaqs,
   createPageMetadata,
@@ -17,7 +18,7 @@ import {
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Production Systems & ERP Case Studies | Gayatri Tech",
+  title: "Production ERP & Software Case Studies",
   description:
     "Explore production case studies including Gayatri Steel Mobile ERP and Gujarat Brahm Samaj Portal with live architectures, screens, and metrics.",
   path: "/portfolio",
@@ -31,12 +32,14 @@ export default function PortfolioPage() {
     { name: "Home", path: "/" },
     { name: "Portfolio", path: "/portfolio" },
   ]);
+  const collectionSchema = getPortfolioCollectionSchema();
   const testimonialsSchema = getTestimonialsSchema();
   const faqSchema = getFaqSchema(portfolioFaqs);
 
   return (
     <div className="flex min-h-screen min-h-[100dvh] flex-col bg-[#F8FAFC] overflow-x-hidden md:overflow-x-clip w-full">
       <JsonLd data={breadcrumbSchema} id="portfolio-breadcrumb-schema" />
+      <JsonLd data={collectionSchema} id="portfolio-collection-schema" />
       <JsonLd data={testimonialsSchema} id="portfolio-testimonials-schema" />
       <JsonLd data={faqSchema} id="portfolio-faq-schema" />
       <Navbar />
@@ -110,7 +113,7 @@ export default function PortfolioPage() {
                 Questions Business Owners Ask About Our Production Systems
               </h2>
               {/* Standalone 40-60 Word Direct Answer Block for AEO */}
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              <p className="aeo-answer text-sm sm:text-base text-[#475569] leading-relaxed">
                 Gayatri Technology delivers custom operational ERP suites, metallurgy calculation engines, and institutional census databases in Rajkot, Gujarat. All deliverables include 100% source code ownership, zero monthly per-user licensing fees, local offline database autonomy, and seamless accounting bridges for Tally and statutory GST reporting.
               </p>
             </div>

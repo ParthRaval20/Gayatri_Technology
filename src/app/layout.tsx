@@ -23,13 +23,17 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: siteConfig.url,
+    types: {
+      "application/rss+xml": `${siteConfig.url}/feed.xml`,
+      "text/plain": `${siteConfig.url}/llms.txt`,
+    },
   },
   openGraph: {
     title: siteConfig.defaultTitle,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
     images: defaultOpenGraphImages,
   },
@@ -61,12 +65,8 @@ export const metadata: Metadata = {
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
-    shortcut: [
-      { url: "/favicon.ico", sizes: "any" },
-    ],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    shortcut: [{ url: "/favicon.ico", sizes: "any" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   verification: {
     google: "google57e6f733961f1ac3",
@@ -97,7 +97,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
           rel="stylesheet"
         />
         <script
@@ -107,9 +107,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className="font-sans bg-surface text-on-surface antialiased overflow-x-hidden min-h-screen min-h-[100dvh] selection:bg-[#47C56E] selection:text-[#091C0F]"
-      >
+      <body className="font-sans bg-surface text-on-surface antialiased overflow-x-hidden min-h-screen min-h-[100dvh] selection:bg-[#47C56E] selection:text-[#091C0F]">
         <ScrollObserver />
         {children}
         <BackToTopButton />
@@ -118,4 +116,3 @@ export default function RootLayout({
     </html>
   );
 }
-

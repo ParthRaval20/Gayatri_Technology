@@ -16,7 +16,7 @@ import { getBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Terms and Conditions of Service | Gayatri Technology",
+  title: "Terms, Ownership & Service Conditions",
   description:
     "Official Terms of Service for Gayatri Technology. Development milestones, 100% source code ownership, cloud hosting policies, and payment terms.",
   path: "/terms-and-conditions",

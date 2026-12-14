@@ -33,7 +33,7 @@ export default function BrandLogo({
         alt="Gayatri Technology Logo"
         width={754}
         height={439}
-        priority
+        loading="eager"
         className="w-full h-full object-contain drop-shadow-xs"
       />
     </div>

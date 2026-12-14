@@ -20,7 +20,7 @@ import { getBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Privacy Policy & Data Security | Gayatri Technology",
+  title: "Privacy Policy & Data Security Guide",
   description:
     "Privacy Policy for Gayatri Technology. Learn how we safeguard client proprietary operational data, cloud credentials, and database records.",
   path: "/privacy-policy",

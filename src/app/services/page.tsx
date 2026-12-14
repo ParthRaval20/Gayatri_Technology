@@ -22,11 +22,16 @@ import ProcessSection from "@/components/ProcessSection";
 import FaqAccordion from "@/components/FaqAccordion";
 import CtaBanner from "@/components/CtaBanner";
 import SwipeNavControls from "@/components/SwipeNavControls";
-import { getBreadcrumbSchema, getFaqSchema, createPageMetadata } from "@/lib/seo";
+import {
+  getBreadcrumbSchema,
+  getFaqSchema,
+  getServicesPageSchema,
+  createPageMetadata,
+} from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Custom Business Software & ERP Services | Gayatri Tech",
+  title: "Custom Business Software & ERP Services",
   description:
     "We engineer custom business software, industrial ERPs, mobile dispatch tools, and B2B portals in Rajkot, Gujarat. 100% owned, zero per-seat fees.",
   path: "/services",
@@ -195,11 +200,13 @@ export default function ServicesPage() {
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
   ]);
+  const servicesSchema = getServicesPageSchema();
   const faqSchema = getFaqSchema(faqs);
 
   return (
     <div className="flex min-h-screen min-h-[100dvh] flex-col bg-paper overflow-x-hidden md:overflow-x-clip w-full">
       <JsonLd data={breadcrumbSchema} id="breadcrumb-schema" />
+      <JsonLd data={servicesSchema} id="services-catalog-schema" />
       <JsonLd data={faqSchema} id="faq-schema" />
       <Navbar />
 
@@ -339,6 +346,18 @@ export default function ServicesPage() {
         {/* Detailed Services Grid (With Buyer-Relevant Delivery Specs) */}
         <section className="scroll-section py-10 sm:py-14 lg:py-18 bg-paper-2 border-b border-rule overflow-hidden">
           <div className="screen-container">
+            <div className="max-w-3xl mb-8 sm:mb-10">
+              <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
+                CORE ENGINEERING DISCIPLINES &bull; BUILT AROUND YOUR WORKFLOW
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight font-display mb-2.5">
+                What custom software and ERP systems does Gayatri Technology engineer?
+              </h2>
+              <p className="aeo-answer text-sm sm:text-base text-ink-2 leading-relaxed">
+                Gayatri Technology engineers six practical software disciplines in Rajkot: internal operations consoles, shop-floor manufacturing ERPs, fast Next.js company websites, rugged Android warehouse apps, B2B wholesale ordering portals, and official WhatsApp Cloud API workflow automations—all delivered with 100% client source code ownership.
+              </p>
+            </div>
+
             {/* Mobile swipe helper */}
             <div className="mb-4 flex items-center justify-between text-xs font-semibold text-accent md:hidden px-1">
               <span>← Swipe to inspect all 6 solutions →</span>
@@ -452,7 +471,7 @@ export default function ServicesPage() {
                 Why choose custom software vs. generic off-the-shelf ERP?
               </h2>
               {/* Standalone 40-60 Word Direct Answer Block for AEO */}
-              <p className="text-sm sm:text-base text-ink-2 leading-relaxed">
+              <p className="aeo-answer text-sm sm:text-base text-ink-2 leading-relaxed">
                 Custom business software is engineered around your specific operational workflows, giving you 100% source code ownership and zero monthly per-seat licensing fees. Unlike generic off-the-shelf SaaS packages that enforce rigid menus, custom systems streamline factory-floor dispatch and inventory tracking with sub-second execution speed.
               </p>
             </div>
@@ -599,7 +618,7 @@ export default function ServicesPage() {
                 Frequently Asked Technical Questions
               </h2>
               {/* Standalone 40-60 Word Direct Answer Block for AEO */}
-              <p className="text-sm sm:text-base text-ink-2 leading-relaxed">
+              <p className="aeo-answer text-sm sm:text-base text-ink-2 leading-relaxed">
                 We provide fixed-scope milestone contracts for custom business software and industrial ERP systems across Gujarat. Clients receive 100% source code ownership, zero recurring per-user licensing fees, direct lead engineer communication, mobile-first shop-floor interfaces, and a standard 30-day post-launch warranty covering all functional requirements.
               </p>
             </div>

@@ -159,7 +159,8 @@ export default function PreschoolDemoClient() {
                 src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1600&q=80"
                 alt="Child playing happily outdoors in sunny green grass"
                 fill
-                priority
+                loading="eager"
+                fetchPriority="high"
                 sizes="(max-width: 1200px) 100vw, 1200px"
                 className="object-cover"
               />

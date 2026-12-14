@@ -611,7 +611,8 @@ export default function B2BDemoClient() {
                   src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&q=80"
                   alt="Curated B2B Merchandise and Promotional Items"
                   fill
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
@@ -660,7 +661,7 @@ export default function B2BDemoClient() {
                 <Flame className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-slate-900">Fast Turnaround</h4>
+                <h2 className="text-xs sm:text-sm font-bold text-slate-900">Fast Turnaround</h2>
                 <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                   Rush production ready in 48 to 72 hours
                 </p>
@@ -672,7 +673,7 @@ export default function B2BDemoClient() {
                 <Tag className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-slate-900">Price Beat Guarantee</h4>
+                <h2 className="text-xs sm:text-sm font-bold text-slate-900">Price Beat Guarantee</h2>
                 <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                   Direct factory wholesale rates with zero middlemen
                 </p>
@@ -684,7 +685,7 @@ export default function B2BDemoClient() {
                 <Eye className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-slate-900">Free Digital Proofs</h4>
+                <h2 className="text-xs sm:text-sm font-bold text-slate-900">Free Digital Proofs</h2>
                 <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                   Realistic 3D mockups before you order
                 </p>
@@ -696,7 +697,7 @@ export default function B2BDemoClient() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-slate-900">No Hidden Setup Fees</h4>
+                <h2 className="text-xs sm:text-sm font-bold text-slate-900">No Hidden Setup Fees</h2>
                 <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                   Transparent bulk tiers &amp; free standard dispatch
                 </p>
@@ -1438,7 +1439,7 @@ export default function B2BDemoClient() {
                   PK
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900">Priya Kothari</h4>
+                  <h3 className="text-xs font-bold text-slate-900">Priya Kothari</h3>
                   <p className="text-[11px] text-slate-500">People Ops Director, FinTech SaaS</p>
                 </div>
               </div>
@@ -1453,7 +1454,7 @@ export default function B2BDemoClient() {
                   AR
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900">Ankit Roy</h4>
+                  <h3 className="text-xs font-bold text-slate-900">Ankit Roy</h3>
                   <p className="text-[11px] text-slate-500">VP Brand, Global Cloud Summit</p>
                 </div>
               </div>
@@ -1468,7 +1469,7 @@ export default function B2BDemoClient() {
                   SM
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900">Siddharth Mehta</h4>
+                  <h3 className="text-xs font-bold text-slate-900">Siddharth Mehta</h3>
                   <p className="text-[11px] text-slate-500">Managing Director, Mehta Logistics</p>
                 </div>
               </div>
@@ -1608,9 +1609,9 @@ export default function B2BDemoClient() {
 
             {/* Col 2: Categories */}
             <div>
-              <h4 className="text-white font-bold mb-3 uppercase tracking-wider text-[11px] font-mono">
+              <p className="text-white font-bold mb-3 uppercase tracking-wider text-[11px] font-mono">
                 Categories
-              </h4>
+              </p>
               <ul className="space-y-2 text-slate-400">
                 <li><button onClick={() => setActiveCategory("drinkware")} className="hover:text-white">Drinkware &amp; Tumblers</button></li>
                 <li><button onClick={() => setActiveCategory("apparel")} className="hover:text-white">Apparel &amp; Hoodies</button></li>
@@ -1622,9 +1623,9 @@ export default function B2BDemoClient() {
 
             {/* Col 3: Services */}
             <div>
-              <h4 className="text-white font-bold mb-3 uppercase tracking-wider text-[11px] font-mono">
+              <p className="text-white font-bold mb-3 uppercase tracking-wider text-[11px] font-mono">
                 Solutions
-              </h4>
+              </p>
               <ul className="space-y-2 text-slate-400">
                 <li><span className="hover:text-white cursor-pointer" onClick={() => setIsSampleModalOpen(true)}>Free Sample Kit</span></li>
                 <li><span className="hover:text-white cursor-pointer" onClick={() => setIsProofModalOpen(true)}>Digital 3D Proofing</span></li>
@@ -1635,9 +1636,9 @@ export default function B2BDemoClient() {
 
             {/* Col 4: Contact */}
             <div>
-              <h4 className="text-white font-bold mb-3 uppercase tracking-wider text-[11px] font-mono">
+              <p className="text-white font-bold mb-3 uppercase tracking-wider text-[11px] font-mono">
                 Direct Contact
-              </h4>
+              </p>
               <ul className="space-y-2 text-slate-400">
                 <li><span>Phone: +91 93284 37392</span></li>
                 <li><span>Email: info@gayatritechnology.in</span></li>
@@ -1649,7 +1650,7 @@ export default function B2BDemoClient() {
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-[11px]">
             <div>
-              &copy; {new Date().getFullYear()} BrandSurge B2B Merch Platform &bull; Built with Next.js 15 &amp; Tailwind CSS
+              &copy; {new Date().getFullYear()} BrandSurge B2B Merch Platform &bull; Built with Next.js 16 &amp; Tailwind CSS
             </div>
             <div className="flex items-center gap-4">
               <span>ISO 9001 Certified Quality</span>

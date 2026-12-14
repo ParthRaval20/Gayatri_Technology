@@ -69,7 +69,7 @@ export default function WhyChooseUsSection() {
               <div className="flex items-center gap-3 sm:gap-3.5">
                 <FounderPhoto size="sm" />
                 <div>
-                  <h4 className="text-base font-bold text-ink font-display">Parth Raval</h4>
+                  <p className="text-base font-bold text-ink font-display">Parth Raval</p>
                   <p className="text-xs text-accent font-semibold">Founder &amp; Lead Software Engineer</p>
                 </div>
               </div>
@@ -101,9 +101,9 @@ export default function WhyChooseUsSection() {
             <span className="text-xs font-mono font-bold text-accent uppercase tracking-wider block">
               DIRECT ACCOUNTABILITY &bull; ZERO AGENCY FLUFF
             </span>
-            <h3 className="text-[length:var(--text-title)] sm:text-3xl font-extrabold text-ink font-display leading-tight">
+            <h2 className="text-[length:var(--text-title)] sm:text-3xl font-extrabold text-ink font-display leading-tight">
               Engineers who care about your balance sheet, not billable hours.
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-muted leading-relaxed">
               Every project is backed by direct lead engineer access, transparent milestone billing,
               a 30-day on-floor warranty, and 100% source code ownership.
@@ -133,9 +133,9 @@ export default function WhyChooseUsSection() {
               <span className="text-xs font-mono font-bold text-accent uppercase tracking-wider">
                 OUR ENGINEERING PRINCIPLES
               </span>
-              <h3 className="text-lg sm:text-xl font-bold text-ink font-display mt-0.5">
+              <h2 className="text-lg sm:text-xl font-bold text-ink font-display mt-0.5">
                 Four rules behind every system we ship
-              </h3>
+              </h2>
             </div>
             <Link
               href="/about"
@@ -158,9 +158,9 @@ export default function WhyChooseUsSection() {
                   </span>
                   <CheckCircle2 className="w-3.5 h-3.5 text-accent-light" />
                 </div>
-                <h4 className="text-sm font-bold text-ink font-display">
+                <h3 className="text-sm font-bold text-ink font-display">
                   {item.title}
-                </h4>
+                </h3>
                 <p className="text-xs text-muted leading-relaxed">
                   {item.summary}
                 </p>

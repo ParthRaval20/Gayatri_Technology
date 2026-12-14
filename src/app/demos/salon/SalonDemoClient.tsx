@@ -331,7 +331,8 @@ export default function SalonDemoClient() {
                   src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80"
                   alt="Client enjoying relaxing hair wash at salon basin"
                   fill
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                 />

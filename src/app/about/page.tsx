@@ -14,13 +14,14 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CtaBanner from "@/components/CtaBanner";
-import { siteConfig, getBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
+import FaqAccordion from "@/components/FaqAccordion";
+import { siteConfig, getBreadcrumbSchema, getFaqSchema, createPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { LinkedinIcon } from "@/components/SocialIcons";
 import FounderPhoto from "@/components/FounderPhoto";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "About Us | Founder-Led Software Studio in Rajkot, Gujarat",
+  title: "About Parth Raval & Engineering Studio",
   description:
     "Gayatri Technology is a founder-led software studio in Rajkot founded by Parth Raval. We engineer custom ERP and business tools for Indian manufacturing.",
   path: "/about",
@@ -28,6 +29,21 @@ export const metadata: Metadata = createPageMetadata({
   openGraphDescription:
     "Custom software built around the way your business works. Founded in Rajkot, Gujarat.",
 });
+
+const aboutFaqs = [
+  {
+    q: "Who founded Gayatri Technology and who actually writes the software?",
+    a: "Gayatri Technology was founded by Parth Raval, Lead Software Engineer based in Rajkot, Gujarat. Unlike traditional agencies that outsource work after sales calls, Parth Raval directly designs the database schemas, writes production code, and oversees factory-floor deployment.",
+  },
+  {
+    q: "Where is Gayatri Technology located and do you visit client factories?",
+    a: "Our studio is at 1st Floor, Street No. 7, above Gayatri Industries, Panchsheel Wadi, Samrat Industrial Area, Rajkot, Gujarat 360004. For clients across Rajkot, Jamnagar, Morbi, and Ahmedabad, we observe warehouse and dispatch operations on-site before building.",
+  },
+  {
+    q: "Do you work with clients outside Rajkot and Gujarat?",
+    a: "Yes. While deeply rooted in Gujarat's manufacturing corridor, we deliver custom Next.js portals, operational web platforms, and remote industrial software engagements across India and internationally with transparent milestone demos.",
+  },
+];
 
 const principles = [
   {
@@ -57,6 +73,7 @@ export default function AboutPage() {
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
   ]);
+  const aboutFaqSchema = getFaqSchema(aboutFaqs);
 
   const aboutSchema = {
     "@context": "https://schema.org",
@@ -95,6 +112,7 @@ export default function AboutPage() {
     <div className="flex min-h-screen min-h-[100dvh] flex-col bg-[#F8FAFC] overflow-x-hidden md:overflow-x-clip w-full">
       <JsonLd data={breadcrumbSchema} id="about-breadcrumb-schema" />
       <JsonLd data={aboutSchema} id="about-page-schema" />
+      <JsonLd data={aboutFaqSchema} id="about-faq-schema" />
       <Navbar />
 
       <main className="flex-1">
@@ -336,6 +354,25 @@ export default function AboutPage() {
                 </Link>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Studio AEO FAQ Section */}
+        <section className="scroll-section py-12 sm:py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+          <div className="screen-container max-w-4xl mx-auto">
+            <div className="mb-10 text-left">
+              <span className="text-[#00875A] font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
+                STUDIO OVERVIEW &bull; AEO STANDARDS
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#091C0F] tracking-tight font-display mb-3">
+                Who is Gayatri Technology and how does the Rajkot studio operate?
+              </h2>
+              <p className="aeo-answer text-sm sm:text-base text-[#475569] leading-relaxed">
+                Gayatri Technology is a founder-led custom software and industrial ERP studio in Rajkot, Gujarat, led by Parth Raval. We visit factory floors and godowns directly, build mobile-first operational tools around existing workflows, deliver 100% source code ownership, and eliminate recurring monthly per-seat software fees.
+              </p>
+            </div>
+
+            <FaqAccordion items={aboutFaqs} defaultOpenIndex={0} />
           </div>
         </section>
 

@@ -107,6 +107,7 @@ export default function DemosClient() {
   return (
     <section className="py-8 sm:py-16">
       <div className="screen-container">
+        <h2 className="sr-only">Interactive Website Prototypes Directory</h2>
         {/* Top Control Bar: Search Input & View Switcher (Hick's Law & Fitts's Law) */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-6">
           {/* Quick Keyword Filter Input */}

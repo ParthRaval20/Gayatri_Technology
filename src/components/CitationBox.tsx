@@ -8,29 +8,45 @@ interface CitationBoxProps {
   slug: string;
   authorName: string;
   publishedDate: string;
+  pathPrefix?: string;
+  embedHtml?: string;
+  headingLabel?: string;
 }
+
+type CitationFormat = "apa" | "bibtex" | "markdown" | "html" | "embed";
 
 export default function CitationBox({
   title,
   slug,
   authorName,
   publishedDate,
+  pathPrefix = "/knowledge",
+  embedHtml,
+  headingLabel = "Cite This Engineering Guide / Linkable Asset Hook",
 }: CitationBoxProps) {
-  const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
-  const [activeFormat, setActiveFormat] = useState<"apa" | "bibtex" | "markdown" | "html">("apa");
+  const [copiedFormat, setCopiedFormat] = useState<CitationFormat | null>(null);
+  const [activeFormat, setActiveFormat] = useState<CitationFormat>(embedHtml ? "html" : "apa");
 
-  const fullUrl = `https://gayatritechnology.in/knowledge/${slug}`;
+  const normalizedPrefix = pathPrefix.startsWith("/") ? pathPrefix : `/${pathPrefix}`;
+  const fullUrl = `https://gayatritechnology.in${normalizedPrefix}/${slug}`;
   const yearMatch = publishedDate.match(/\d{4}/);
   const year = yearMatch ? yearMatch[0] : "2026";
 
-  const formats = {
-    apa: `${authorName}. (${year}). ${title}. Gayatri Technology Practical Engineering Guides. ${fullUrl}`,
-    bibtex: `@article{raval${year}_${slug.replace(/[^a-zA-Z0-9]/g, "_")},\n  author = {${authorName}},\n  title = {${title}},\n  journal = {Gayatri Technology Field Notes},\n  year = {${year}},\n  url = {${fullUrl}}\n}`,
-    markdown: `[${authorName}: ${title}](${fullUrl})`,
+  const formats: Record<CitationFormat, string> = {
+    apa: `${authorName}. (${year}). ${title}. Gayatri Technology Practical Engineering Resources. ${fullUrl}`,
+    bibtex: `@misc{raval${year}_${slug.replace(/[^a-zA-Z0-9]/g, "_")},\n  author = {${authorName}},\n  title = {${title}},\n  publisher = {Gayatri Technology},\n  year = {${year}},\n  url = {${fullUrl}}\n}`,
+    markdown: `[${title} — Gayatri Technology](${fullUrl})`,
     html: `<a href="${fullUrl}" title="${title}">${title} — Gayatri Technology</a>`,
+    embed:
+      embedHtml ||
+      `<a href="${fullUrl}" title="${title}">${title} — Engineered by Gayatri Technology</a>`,
   };
 
-  const copyToClipboard = (fmt: "apa" | "bibtex" | "markdown" | "html") => {
+  const tabs: CitationFormat[] = embedHtml
+    ? ["html", "embed", "markdown", "apa", "bibtex"]
+    : ["apa", "bibtex", "markdown", "html"];
+
+  const copyToClipboard = (fmt: CitationFormat) => {
     const text = formats[fmt];
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(text).then(() => {
@@ -44,13 +60,13 @@ export default function CitationBox({
     <div className="scroll-popup my-8 p-5 sm:p-6 bg-paper-2 border border-rule rounded-2xl shadow-2xs space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-rule pb-3.5">
         <div className="flex items-center gap-2">
-          <Quote className="w-4 h-4 text-accent" />
+          <Quote className="w-4 h-4 text-accent shrink-0" />
           <span className="text-xs font-mono font-bold text-ink uppercase tracking-wider">
-            Cite This Engineering Guide / Linkable Asset Hook
+            {headingLabel}
           </span>
         </div>
-        <div className="flex items-center gap-1 self-start sm:self-auto" role="tablist" aria-label="Citation formats">
-          {(["apa", "bibtex", "markdown", "html"] as const).map((fmt) => (
+        <div className="flex flex-wrap items-center gap-1 self-start sm:self-auto" role="tablist" aria-label="Citation formats">
+          {tabs.map((fmt) => (
             <button
               key={fmt}
               type="button"
@@ -70,14 +86,14 @@ export default function CitationBox({
       </div>
 
       <div className="relative bg-paper rounded-xl p-3.5 sm:p-4 border border-rule font-mono text-xs text-ink leading-relaxed break-all select-all">
-        <pre className="whitespace-pre-wrap font-mono text-[11px] sm:text-xs text-ink-2">
+        <pre className="whitespace-pre-wrap font-mono text-[11px] sm:text-xs text-ink-2 pr-0 sm:pr-28">
           {formats[activeFormat]}
         </pre>
         <button
           type="button"
           onClick={() => copyToClipboard(activeFormat)}
           className="mt-3 sm:mt-0 sm:absolute sm:top-2.5 sm:right-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ink hover:bg-ink-2 text-white text-[11px] font-bold transition-all shadow-xs cursor-pointer min-h-[32px]"
-          aria-label={`Copy ${activeFormat.toUpperCase()} citation`}
+          aria-label={`Copy ${activeFormat.toUpperCase()} snippet`}
         >
           {copiedFormat === activeFormat ? (
             <>
@@ -94,7 +110,11 @@ export default function CitationBox({
       </div>
 
       <p className="text-[11px] text-muted leading-relaxed">
-        Writing an industry article, case study, or research paper? Feel free to reference our benchmarks and methodology. Attribution back to Gayatri Technology is appreciated.
+        Publishing an engineering article, supplier guide, or CA advisory? Reference or embed our free benchmarks and calculators with attribution back to{" "}
+        <a href="https://gayatritechnology.in" className="text-accent font-semibold hover:underline">
+          gayatritechnology.in
+        </a>
+        .
       </p>
     </div>
   );

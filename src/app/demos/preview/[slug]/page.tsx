@@ -23,9 +23,10 @@ export async function generateMetadata({ params }: PreviewPageProps): Promise<Me
   }
 
   return createPageMetadata({
-    title: `Live Demo: ${demo.title} | Gayatri Technology`,
+    title: `Interactive Preview: ${demo.categoryLabel}`,
     description: `Interact with the working ${demo.categoryLabel} demo website (${demo.title}). Switch between desktop, tablet, and mobile views.`,
     path: `/demos/preview/${slug}`,
+    noIndex: true,
     openGraphTitle: `Live Demo & Interactive Simulation: ${demo.title}`,
     openGraphDescription: demo.description,
   });

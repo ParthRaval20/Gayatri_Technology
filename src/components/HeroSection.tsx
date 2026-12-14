@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import HeroTypewriter from "./HeroTypewriter";
@@ -140,20 +140,9 @@ const showcases: HeroShowcaseItem[] = [
   },
 ];
 
-const emptySubscribe = () => () => {};
-function useIsClient() {
-  return useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
-}
-
 export default function HeroSection() {
   const [activeIdx, setActiveIdx] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
-  const [revealedStep, setRevealedStep] = useState<number>(0);
-  const isMounted = useIsClient();
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
 
@@ -211,29 +200,17 @@ export default function HeroSection() {
             </div>
 
             {/* Main Headline with Industrial Typewriter Reveal Engine */}
-            <HeroTypewriter onStepChange={setRevealedStep} />
+            <HeroTypewriter />
 
-            {/* Subtitle with Staggered Fade-in */}
-            <p
-              className={`text-[length:var(--text-lead)] text-ink-2 max-w-2xl leading-relaxed transition-all duration-700 ease-out ${
-                !isMounted || revealedStep >= 1
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-3 pointer-events-none"
-              }`}
-            >
+            {/* Subtitle */}
+            <p className="text-[length:var(--text-lead)] text-ink-2 max-w-2xl leading-relaxed">
               We build custom websites, ERP systems, business applications and digital products for
               growing businesses. Instead of forcing your workflow into generic software, we build
               around the way your team actually works.
             </p>
 
-            {/* Buttons (2 Max: Solid dark/green + Clean outline) with Staggered Fade-in */}
-            <div
-              className={`flex flex-col min-[440px]:flex-row min-[440px]:items-center gap-3 pt-2 transition-all duration-700 ease-out delay-75 ${
-                !isMounted || revealedStep >= 2
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-3 pointer-events-none"
-              }`}
-            >
+            {/* Buttons (2 Max: Solid dark/green + Clean outline) */}
+            <div className="flex flex-col min-[440px]:flex-row min-[440px]:items-center gap-3 pt-2">
               <Link
                 href="/contact"
                 className="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 bg-ink hover:bg-slate-900 text-white px-5 sm:px-7 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-bold shadow-md shadow-black/10 transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 active:scale-95 group min-h-[44px] sm:min-h-[48px] text-center"
@@ -251,14 +228,8 @@ export default function HeroSection() {
               </Link>
             </div>
 
-            {/* Trust Footer: Clean mobile list, inline on desktop with Staggered Fade-in */}
-            <div
-              className={`pt-3 border-t border-rule text-xs text-muted flex flex-col min-[520px]:flex-row min-[520px]:items-center gap-2 min-[520px]:gap-4 transition-all duration-700 ease-out delay-150 ${
-                !isMounted || revealedStep >= 3
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-2 pointer-events-none"
-              }`}
-            >
+            {/* Trust Footer: Clean mobile list, inline on desktop */}
+            <div className="pt-3 border-t border-rule text-xs text-muted flex flex-col min-[520px]:flex-row min-[520px]:items-center gap-2 min-[520px]:gap-4">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
                 <span>Direct access to lead engineers</span>
@@ -276,9 +247,7 @@ export default function HeroSection() {
 
           {/* Right Column (5 cols — Synchronized Live Project Proof Switcher) */}
           <div
-            className={`lg:col-span-5 relative flex flex-col items-center justify-center pt-2 lg:pt-0 transition-all duration-1000 ease-out ${
-              !isMounted || revealedStep >= 1 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            className="lg:col-span-5 relative flex flex-col items-center justify-center pt-2 lg:pt-0"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onTouchStart={handleTouchStart}
@@ -416,7 +385,8 @@ export default function HeroSection() {
                       alt={current.imageAlt}
                       fill
                       sizes="(max-width: 640px) 300px, 360px"
-                      priority
+                      loading="eager"
+                      fetchPriority="high"
                       className="object-cover object-top"
                     />
                   </div>
@@ -436,7 +406,8 @@ export default function HeroSection() {
                       alt={current.imageAlt}
                       fill
                       sizes="(max-width: 640px) 180px, 220px"
-                      priority
+                      loading="eager"
+                      fetchPriority="high"
                       className="object-cover object-top"
                     />
                   </div>

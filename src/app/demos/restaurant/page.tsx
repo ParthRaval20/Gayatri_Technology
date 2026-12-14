@@ -4,11 +4,11 @@ import JsonLd from "@/components/JsonLd";
 import { createPageMetadata, getDemoDetailSchema, siteConfig } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Omakase Restaurant Reservation Demo | Gayatri Tech",
+  title: "Omakase Restaurant Reservation Demo",
   description:
     "Test a live Japanese dining reservation prototype with real-time counter seating locks, multi-course menu ordering, and WhatsApp lead alerts.",
   path: "/demos/restaurant",
-  openGraphTitle: "Omakase Restaurant Reservation Prototype | Gayatri Technology",
+  openGraphTitle: "SHINSEI Omakase Restaurant Prototype | Gayatri Technology",
   openGraphDescription:
     "Functional Japanese dining prototype with counter seating reservation engine, seasonal menu ordering, and WhatsApp booking notifications.",
 });
@@ -16,7 +16,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function RestaurantDemoPage() {
   const demoSchema = getDemoDetailSchema({
     slug: "restaurant",
-    name: "SHIBUI (澁) Modern Edomae Dining Prototype",
+    name: "SHINSEI Japanese Cuisine & Omakase Prototype",
     description:
       "Interactive Next.js dining reservation and multi-course menu ordering prototype with real-time counter seating allocation and WhatsApp lead dispatch.",
     categoryLabel: "Hospitality & Dining",
@@ -33,7 +33,7 @@ export default function RestaurantDemoPage() {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     "@id": `${siteConfig.url}/demos/restaurant#restaurant`,
-    name: "SHIBUI (澁) Modern Edomae",
+    name: "SHINSEI Japanese Cuisine & Omakase",
     servesCuisine: "Japanese, Omakase, Sushi",
     priceRange: "₹₹₹₹",
     url: `${siteConfig.url}/demos/restaurant`,

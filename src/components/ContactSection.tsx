@@ -459,16 +459,16 @@ export default function ContactSection({ isPageHeading = true }: ContactSectionP
 
             {/* What happens after you reach out timeline */}
             <div className="bg-[#091C0F] text-white p-5 sm:p-6 rounded-2xl border border-[#163820] shadow-md space-y-4">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#86EFAC] font-bold block">
+              <h2 className="text-[11px] font-mono uppercase tracking-wider text-[#86EFAC] font-bold block">
                 What happens after you reach out:
-              </span>
+              </h2>
               <div className="space-y-3.5 text-xs">
                 <div className="flex items-start gap-3">
                   <span className="w-5 h-5 rounded-full bg-paper-dark text-accent-mint font-mono font-bold flex items-center justify-center shrink-0 text-[10px] border border-rule-dark">
                     1
                   </span>
                   <div>
-                    <h4 className="font-bold text-white text-xs">Same-day engineer response</h4>
+                    <h3 className="font-bold text-white text-xs">Same-day engineer response</h3>
                     <p className="text-paper-2 text-[11px] mt-0.5 leading-relaxed">
                       Directly from Parth Raval, never a commission salesperson or outsourced agent.
                     </p>
@@ -480,7 +480,7 @@ export default function ContactSection({ isPageHeading = true }: ContactSectionP
                     2
                   </span>
                   <div>
-                    <h4 className="font-bold text-white text-xs">15-minute workflow review</h4>
+                    <h3 className="font-bold text-white text-xs">15-minute workflow review</h3>
                     <p className="text-paper-2 text-[11px] mt-0.5 leading-relaxed">
                       On WhatsApp, phone, or in-person at your Rajkot/Saurashtra facility to audit sheets and challans.
                     </p>
@@ -492,7 +492,7 @@ export default function ContactSection({ isPageHeading = true }: ContactSectionP
                     3
                   </span>
                   <div>
-                    <h4 className="font-bold text-white text-xs">Fixed-scope roadmap &amp; quote</h4>
+                    <h3 className="font-bold text-white text-xs">Fixed-scope roadmap &amp; quote</h3>
                     <p className="text-paper-2 text-[11px] mt-0.5 leading-relaxed">
                       Clear milestone schedule, transparent cost breakdown, and 100% source code ownership.
                     </p>

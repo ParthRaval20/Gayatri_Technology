@@ -342,7 +342,8 @@ export default function RestaurantDemoClient() {
                   src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=80"
                   alt="Artisanal sushi platter in wooden boat at Shinsei"
                   fill
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                 />

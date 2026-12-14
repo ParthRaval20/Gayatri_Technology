@@ -171,7 +171,7 @@ export default function SolutionsBento() {
                     alt={currentModule.title}
                     fill
                     sizes="(max-width: 640px) 240px, 260px"
-                    priority
+                    loading="lazy"
                     className="object-cover"
                   />
                 </div>
@@ -222,8 +222,15 @@ export default function SolutionsBento() {
                   <span>Inspect All 10 Screens</span>
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/tools/steel-weight-calculator"
                   className="text-xs font-bold text-accent hover:text-ink inline-flex items-center justify-center min-[420px]:justify-start gap-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent min-h-[44px]"
+                >
+                  <span>Try Live Metal Weight Calculator</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="text-xs font-bold text-muted hover:text-ink inline-flex items-center justify-center min-[420px]:justify-start gap-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent min-h-[44px]"
                 >
                   <span>Discuss Your Custom Setup</span>
                   <ArrowRight className="w-3 h-3" />

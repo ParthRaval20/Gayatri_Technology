@@ -9,7 +9,17 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/dashboard/", "/_next/"],
+        disallow: ["/api/", "/admin/", "/dashboard/"],
+      },
+      {
+        userAgent: "Googlebot",
+        allow: ["/", "/_next/static/"],
+        disallow: ["/api/", "/admin/", "/dashboard/"],
+      },
+      {
+        userAgent: "Bingbot",
+        allow: ["/", "/_next/static/"],
+        disallow: ["/api/", "/admin/", "/dashboard/"],
       },
       // Explicitly allow AI Search & Citation Crawlers (GEO standards)
       {
@@ -21,7 +31,15 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
       {
+        userAgent: "GPTBot",
+        allow: "/",
+      },
+      {
         userAgent: "PerplexityBot",
+        allow: "/",
+      },
+      {
+        userAgent: "Perplexity-User",
         allow: "/",
       },
       {
@@ -30,6 +48,10 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "Claude-SearchBot",
+        allow: "/",
+      },
+      {
+        userAgent: "Claude-User",
         allow: "/",
       },
       {

@@ -185,7 +185,9 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
     <section id="portfolio" className="scroll-section py-16 sm:py-20 lg:py-24 bg-paper border-y border-rule relative overflow-hidden">
       <div className="screen-container">
         {/* Section Header */}
-        {!hideHeader && (
+        {hideHeader ? (
+          <h2 className="sr-only">Production Software &amp; ERP Case Studies</h2>
+        ) : (
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 scroll-reveal">
             <div>
               <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
@@ -899,7 +901,7 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
                         alt={activeProjectScreenshots[activeScreenshotIdx]?.title || ""}
                         width={1024}
                         height={575}
-                        priority
+                        loading="eager"
                         className="w-full h-full object-contain bg-slate-950 transition-opacity duration-150"
                       />
 
@@ -937,7 +939,7 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
                         alt={activeProjectScreenshots[activeScreenshotIdx]?.title || ""}
                         width={360}
                         height={780}
-                        priority
+                        loading="eager"
                         className="w-full h-full object-cover transition-opacity duration-150"
                       />
                     </div>

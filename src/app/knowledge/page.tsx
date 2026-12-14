@@ -14,7 +14,7 @@ import { getBreadcrumbSchema, getKnowledgeCollectionSchema, createPageMetadata }
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Practical Engineering & ERP Guides | Gayatri Technology",
+  title: "Practical ERP & Software Cost Guides",
   description:
     "Engineering guides for business owners: Excel to ERP transition, shop-floor operations, WhatsApp automation, and custom software costs in India.",
   path: "/knowledge",
@@ -146,7 +146,11 @@ export default function KnowledgePage() {
             </div>
 
             {/* 2. 2x2 Grid Below for Remaining 4 Guides */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <div className="pt-2">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#091C0F] font-display mb-5">
+                All Practical Operations &amp; Software Playbooks
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
               {gridArticles.map((article, idx) => (
                 <article
                   key={article.slug}
@@ -183,12 +187,13 @@ export default function KnowledgePage() {
                       href={`/knowledge/${article.slug}`}
                       className="inline-flex items-center gap-1.5 text-[#00875A] hover:text-[#091C0F] transition-colors"
                     >
-                      <span>Read Complete Guide</span>
+                      <span>Read: {article.seoTitle}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </div>
                 </article>
               ))}
+              </div>
             </div>
 
             {/* Direct WhatsApp Ask CTA */}
@@ -212,6 +217,12 @@ export default function KnowledgePage() {
                   <MessageSquare className="w-4 h-4" />
                   <span>Ask Parth on WhatsApp</span>
                 </a>
+                <Link
+                  href="/tools"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-full text-sm font-bold border border-white/20 transition-all min-h-[44px]"
+                >
+                  <span>Explore Free Calculators</span>
+                </Link>
                 <Link
                   href="/contact"
                   className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-full text-sm font-bold border border-white/20 transition-all min-h-[44px]"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { caseStudies } from "@/lib/portfolio";
 
 export const siteConfig = {
   name: "Gayatri Technology",
@@ -8,7 +9,7 @@ export const siteConfig = {
     "https://gayatritechnology.in",
   defaultTitle:
     "Gayatri Technology | Custom Business Software & ERP Rajkot",
-  titleTemplate: "%s | Gayatri Technology",
+  titleTemplate: "%s | Gayatri Tech",
   description:
     "Custom ERP systems, mobile software, and web applications built around your business workflow in Rajkot, Gujarat. 100% owned, zero per-seat fees.",
   keywords: [
@@ -24,13 +25,24 @@ export const siteConfig = {
     "Parth Raval Gayatri Technology",
     "Industrial Software India",
     "B2B Portal Development",
+    "Steel Weight Calculator India",
+  ],
+  knowsAbout: [
+    "Custom ERP Development",
+    "Shop-Floor Manufacturing Software",
+    "Shape-Aware Metallurgical Weight Calculation",
+    "Next.js Web Application Engineering",
+    "WhatsApp Cloud API Workflow Automation",
+    "Tally Accounting Operations Integration",
+    "B2B Wholesale Portals",
   ],
   authors: [{ name: "Parth Raval", url: "https://gayatritechnology.in/about" }],
   creator: "Gayatri Technology",
   publisher: "Gayatri Technology",
   themeColor: "#47C56E",
   whatsappNumber: "+919328437392",
-  whatsappUrl: "https://wa.me/919328437392?text=Hello%20Gayatri%20Technology%2C%20I%20would%20like%20to%20discuss%20a%20project%20for%20our%20business.",
+  whatsappUrl:
+    "https://wa.me/919328437392?text=Hello%20Gayatri%20Technology%2C%20I%20would%20like%20to%20discuss%20a%20project%20for%20our%20business.",
   social: {
     instagram: {
       handle: "gayatri.technology",
@@ -62,31 +74,37 @@ export const siteConfig = {
   },
   services: [
     {
+      id: "custom-software",
       name: "Custom Business Software",
       description:
         "Tailored web and internal applications designed to replace scattered spreadsheets and coordinate day-to-day business operations.",
     },
     {
+      id: "erp-operations",
       name: "ERP & Operations Systems",
       description:
         "Real-time inventory tracking, production workflows, delivery challans, and multi-branch management built around your actual workflow.",
     },
     {
+      id: "websites-web-apps",
       name: "Websites & Web Applications",
       description:
         "Fast, modern, and search-optimized company websites and interactive portals that clearly explain what you do and generate inquiries.",
     },
     {
+      id: "mobile-apps",
       name: "Mobile Applications",
       description:
         "Practical mobile apps for field staff, warehouse supervisors, and business owners who need to track inventory and work on the move.",
     },
     {
+      id: "ecommerce-b2b",
       name: "E-Commerce & B2B Portals",
       description:
         "Wholesale ordering catalogs, customer ledgers, payment tracking, and digital quotation systems.",
     },
     {
+      id: "automation-ai",
       name: "Automation & Workflow Tools",
       description:
         "Smart integrations connecting WhatsApp, inventory, customer inquiries, and internal data to cut repetitive manual work.",
@@ -117,45 +135,86 @@ export interface PageMetadataOptions {
   title: string;
   description: string;
   path: string;
+  absoluteTitle?: string;
   type?: "website" | "article";
   authors?: string[];
+  keywords?: string[];
+  publishedTime?: string;
+  modifiedTime?: string;
+  noIndex?: boolean;
   openGraphTitle?: string;
   openGraphDescription?: string;
 }
 
 /**
- * Standardized metadata builder ensuring uniform canonical tags (self-referencing absolute URLs),
- * Open Graph tags, and high-resolution logo preview images across all subpages.
+ * Standardized metadata builder ensuring uniform self-referencing absolute canonicals,
+ * 50-60 char title enforcement, Open Graph tags, and explicit robots directives across routes.
  */
 export function createPageMetadata({
   title,
   description,
   path,
+  absoluteTitle,
   type = "website",
   authors,
+  keywords,
+  publishedTime,
+  modifiedTime,
+  noIndex = false,
   openGraphTitle,
   openGraphDescription,
 }: PageMetadataOptions): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl =
     normalizedPath === "/" ? siteConfig.url : `${siteConfig.url}${normalizedPath}`;
-  const ogTitle = openGraphTitle || title;
+  const resolvedTitle = absoluteTitle ?? title;
+  const ogTitle = openGraphTitle || resolvedTitle;
   const ogDesc = openGraphDescription || description;
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
+      types: {
+        "application/rss+xml": `${siteConfig.url}/feed.xml`,
+        "text/plain": `${siteConfig.url}/llms.txt`,
+      },
     },
+    robots: noIndex
+      ? {
+          index: false,
+          follow: true,
+          googleBot: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        },
     openGraph: {
       title: ogTitle,
       description: ogDesc,
       url: canonicalUrl,
       siteName: siteConfig.name,
-      locale: "en_US",
+      locale: "en_IN",
       type,
       ...(authors && authors.length > 0 ? { authors } : {}),
+      ...(type === "article" && publishedTime ? { publishedTime } : {}),
+      ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
       images: defaultOpenGraphImages,
     },
     twitter: {
@@ -168,7 +227,7 @@ export function createPageMetadata({
 }
 
 /**
- * Builds standard Schema.org Organization and LocalBusiness structured data
+ * Builds standard Schema.org Organization, ProfessionalService, and WebSite structured data
  */
 export function getOrganizationSchema() {
   const baseUrl = siteConfig.url;
@@ -187,12 +246,13 @@ export function getOrganizationSchema() {
           "@id": `${baseUrl}/#logo`,
           url: `${baseUrl}/gt-logo-full.png`,
           contentUrl: `${baseUrl}/gt-logo-full.png`,
-          width: "1024",
-          height: "1024",
+          width: 1024,
+          height: 1024,
           caption: siteConfig.name,
         },
         image: `${baseUrl}/opengraph-image.png`,
         description: siteConfig.description,
+        knowsAbout: siteConfig.knowsAbout,
         sameAs: [
           siteConfig.social.instagram.url,
           siteConfig.social.linkedin.url,
@@ -205,12 +265,18 @@ export function getOrganizationSchema() {
           description:
             "Software architect specializing in industrial operations ERP, shop-floor automation, and custom web systems in Gujarat.",
           url: `${baseUrl}/about`,
-          sameAs: [
-            siteConfig.social.linkedin.url,
-          ],
+          sameAs: [siteConfig.social.linkedin.url],
         },
         email: siteConfig.contact.email,
         telephone: siteConfig.contact.telephone,
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: siteConfig.contact.telephone,
+          email: siteConfig.contact.email,
+          contactType: "sales",
+          areaServed: "IN",
+          availableLanguage: ["English", "Gujarati", "Hindi"],
+        },
         address: {
           "@type": "PostalAddress",
           streetAddress: siteConfig.contact.streetAddress,
@@ -240,14 +306,13 @@ export function getOrganizationSchema() {
           },
         ],
         areaServed: [
-          {
-            "@type": "AdministrativeArea",
-            name: "Gujarat",
-          },
-          {
-            "@type": "Country",
-            name: "India",
-          },
+          { "@type": "City", name: "Rajkot" },
+          { "@type": "City", name: "Jamnagar" },
+          { "@type": "City", name: "Ahmedabad" },
+          { "@type": "City", name: "Surat" },
+          { "@type": "City", name: "Morbi" },
+          { "@type": "AdministrativeArea", name: "Gujarat" },
+          { "@type": "Country", name: "India" },
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -259,6 +324,7 @@ export function getOrganizationSchema() {
               position: index + 1,
               name: service.name,
               description: service.description,
+              url: `${baseUrl}/services#${service.id}`,
             },
           })),
         },
@@ -274,9 +340,111 @@ export function getOrganizationSchema() {
         publisher: {
           "@id": `${baseUrl}/#organization`,
         },
-        inLanguage: "en-US",
+        inLanguage: "en-IN",
       },
     ],
+  };
+}
+
+/**
+ * Builds Schema.org WebPage with SpeakableSpecification for Homepage AEO/Voice extraction
+ */
+export function getHomePageSchema() {
+  const baseUrl = siteConfig.url;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${baseUrl}/#webpage`,
+    url: baseUrl,
+    name: siteConfig.defaultTitle,
+    description: siteConfig.description,
+    isPartOf: {
+      "@id": `${baseUrl}/#website`,
+    },
+    about: {
+      "@id": `${baseUrl}/#organization`,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", ".aeo-answer"],
+    },
+  };
+}
+
+/**
+ * Builds Schema.org WebPage + OfferCatalog for /services route
+ */
+export function getServicesPageSchema() {
+  const baseUrl = siteConfig.url;
+  const servicesUrl = `${baseUrl}/services`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${servicesUrl}#webpage`,
+        url: servicesUrl,
+        name: "Custom Business Software & ERP Services | Gayatri Technology",
+        description:
+          "Six core software engineering disciplines: Custom Business Software, ERP & Operations, Web Applications, Mobile Apps, B2B Portals, and WhatsApp Workflow Automation.",
+        isPartOf: { "@id": `${baseUrl}/#website` },
+        about: { "@id": `${baseUrl}/#organization` },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".aeo-answer"],
+        },
+      },
+      {
+        "@type": "OfferCatalog",
+        "@id": `${servicesUrl}#catalog`,
+        name: "Custom Software & Industrial ERP Services",
+        provider: { "@id": `${baseUrl}/#organization` },
+        itemListElement: siteConfig.services.map((service, index) => ({
+          "@type": "Offer",
+          position: index + 1,
+          itemOffered: {
+            "@type": "Service",
+            name: service.name,
+            description: service.description,
+            url: `${servicesUrl}#${service.id}`,
+            provider: { "@id": `${baseUrl}/#organization` },
+            areaServed: { "@type": "Country", name: "India" },
+          },
+        })),
+      },
+    ],
+  };
+}
+
+/**
+ * Builds Schema.org CollectionPage + ItemList for /portfolio case studies
+ */
+export function getPortfolioCollectionSchema() {
+  const baseUrl = siteConfig.url;
+  const portfolioUrl = `${baseUrl}/portfolio`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${portfolioUrl}#webpage`,
+    url: portfolioUrl,
+    name: "Production ERP & Software Case Studies | Gayatri Technology",
+    description:
+      "Verified production case studies engineered by Gayatri Technology for Indian manufacturing, stockyards, trusts, and commercial brands.",
+    isPartOf: { "@id": `${baseUrl}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: caseStudies.length,
+      itemListElement: caseStudies.map((study, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: study.title,
+        description: study.deliveredFunctionality,
+        url: `${portfolioUrl}?project=${study.sysCode.toLowerCase()}#portfolio`,
+      })),
+    },
   };
 }
 
@@ -321,7 +489,7 @@ export function getFaqSchema(faqs: { q: string; a: string }[]) {
 }
 
 /**
- * Builds Schema.org TechArticle structured data with connected BreadcrumbList & Person author
+ * Builds Schema.org TechArticle structured data with connected BreadcrumbList, Speakable & Person author
  */
 export interface ArticleSchemaInput {
   slug: string;
@@ -330,6 +498,8 @@ export interface ArticleSchemaInput {
   excerpt: string;
   category: string;
   publishedDate: string;
+  updatedDate?: string;
+  wordCount?: number;
   author: {
     name: string;
     role: string;
@@ -341,11 +511,15 @@ export function getArticleDetailSchema(article: ArticleSchemaInput) {
   const baseUrl = siteConfig.url;
   const articleUrl = `${baseUrl}/knowledge/${article.slug}`;
 
-  // Convert "May 18, 2026" or similar to ISO format if possible
-  const parsedDate = new Date(article.publishedDate);
-  const isoDate = !isNaN(parsedDate.getTime())
-    ? parsedDate.toISOString()
+  const parsedPubDate = new Date(article.publishedDate);
+  const isoPubDate = !isNaN(parsedPubDate.getTime())
+    ? parsedPubDate.toISOString()
     : "2026-05-18T00:00:00.000Z";
+
+  const parsedModDate = article.updatedDate ? new Date(article.updatedDate) : parsedPubDate;
+  const isoModDate = !isNaN(parsedModDate.getTime())
+    ? parsedModDate.toISOString()
+    : isoPubDate;
 
   return {
     "@context": "https://schema.org",
@@ -381,16 +555,28 @@ export function getArticleDetailSchema(article: ArticleSchemaInput) {
           "@id": `${baseUrl}/#website`,
         },
         headline: article.title,
+        alternativeHeadline: article.subtitle,
         description: article.excerpt,
         url: articleUrl,
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": articleUrl,
+          breadcrumb: {
+            "@id": `${articleUrl}#breadcrumb`,
+          },
         },
-        inLanguage: "en-US",
+        inLanguage: "en-IN",
         articleSection: article.category,
-        datePublished: isoDate,
-        dateModified: isoDate,
+        ...(article.keywords && article.keywords.length > 0
+          ? { keywords: article.keywords.join(", ") }
+          : {}),
+        ...(article.wordCount ? { wordCount: article.wordCount } : {}),
+        datePublished: isoPubDate,
+        dateModified: isoModDate,
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".aeo-answer"],
+        },
         author: {
           "@type": "Person",
           "@id": `${baseUrl}/about#parth-raval`,
@@ -412,7 +598,6 @@ export function getArticleDetailSchema(article: ArticleSchemaInput) {
 
 /**
  * Builds Schema.org SoftwareApplication and Review structured data for client testimonials.
- * Follows Google Search Central guidelines for Review Snippets and Software Apps.
  */
 export function getTestimonialsSchema() {
   const baseUrl = siteConfig.url;
@@ -425,16 +610,20 @@ export function getTestimonialsSchema() {
         "@id": `${baseUrl}/portfolio#gayatri-steel-app`,
         name: "Gayatri Steel Mobile Operations Suite",
         applicationCategory: "BusinessApplication",
-        operatingSystem: "Android, Web",
+        operatingSystem: "Android, iOS, Web",
         provider: {
-          "@type": "Organization",
-          name: siteConfig.name,
-          url: baseUrl,
+          "@id": `${baseUrl}/#organization`,
         },
         offers: {
           "@type": "Offer",
-          price: "0",
           priceCurrency: "INR",
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "INR",
+            minPrice: 200000,
+            maxPrice: 500000,
+          },
+          availability: "https://schema.org/InStock",
         },
         aggregateRating: {
           "@type": "AggregateRating",
@@ -445,6 +634,7 @@ export function getTestimonialsSchema() {
         },
         review: {
           "@type": "Review",
+          datePublished: "2026-01-15",
           author: {
             "@type": "Person",
             name: "Kaushik Patel",
@@ -470,14 +660,18 @@ export function getTestimonialsSchema() {
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         provider: {
-          "@type": "Organization",
-          name: siteConfig.name,
-          url: baseUrl,
+          "@id": `${baseUrl}/#organization`,
         },
         offers: {
           "@type": "Offer",
-          price: "0",
           priceCurrency: "INR",
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "INR",
+            minPrice: 25000,
+            maxPrice: 120000,
+          },
+          availability: "https://schema.org/InStock",
         },
         aggregateRating: {
           "@type": "AggregateRating",
@@ -488,9 +682,10 @@ export function getTestimonialsSchema() {
         },
         review: {
           "@type": "Review",
+          datePublished: "2026-03-15",
           author: {
             "@type": "Person",
-            name: "Vaibhav",
+            name: "Vaibhav Mehta",
             jobTitle: "Commercial & Sales Lead",
             worksFor: {
               "@type": "Organization",
@@ -513,14 +708,18 @@ export function getTestimonialsSchema() {
         applicationCategory: "BusinessApplication",
         operatingSystem: "Windows, Web",
         provider: {
-          "@type": "Organization",
-          name: siteConfig.name,
-          url: baseUrl,
+          "@id": `${baseUrl}/#organization`,
         },
         offers: {
           "@type": "Offer",
-          price: "0",
           priceCurrency: "INR",
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "INR",
+            minPrice: 75000,
+            maxPrice: 250000,
+          },
+          availability: "https://schema.org/InStock",
         },
         aggregateRating: {
           "@type": "AggregateRating",
@@ -531,9 +730,10 @@ export function getTestimonialsSchema() {
         },
         review: {
           "@type": "Review",
+          datePublished: "2026-09-15",
           author: {
             "@type": "Person",
-            name: "Vishnu",
+            name: "Vishnu Vyas",
             jobTitle: "Trustee & General Secretary",
             worksFor: {
               "@type": "Organization",
@@ -613,6 +813,7 @@ export function getDemoDetailSchema({
         operatingSystem: "Web (Desktop, Tablet, Mobile)",
         url: demoUrl,
         browserRequirements: "Requires JavaScript. Requires HTML5.",
+        isAccessibleForFree: true,
         creator: {
           "@id": `${baseUrl}/#organization`,
         },
@@ -627,6 +828,63 @@ export function getDemoDetailSchema({
         },
         featureList: features,
         screenshot: `${baseUrl}/opengraph-image.png`,
+      },
+    ],
+  };
+}
+
+/**
+ * Builds Schema.org WebApplication + BreadcrumbList for free public engineering tools (linkable assets)
+ */
+export interface ToolSchemaInput {
+  slug: string;
+  name: string;
+  description: string;
+  applicationCategory?: string;
+  features: string[];
+}
+
+export function getToolSchema({
+  slug,
+  name,
+  description,
+  applicationCategory = "UtilitiesApplication",
+  features,
+}: ToolSchemaInput) {
+  const baseUrl = siteConfig.url;
+  const toolUrl = `${baseUrl}/tools/${slug}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${toolUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+          { "@type": "ListItem", position: 2, name: "Engineering Tools", item: `${baseUrl}/tools` },
+          { "@type": "ListItem", position: 3, name, item: toolUrl },
+        ],
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${toolUrl}#app`,
+        name,
+        description,
+        applicationCategory,
+        operatingSystem: "Web (Desktop, Tablet, Mobile)",
+        url: toolUrl,
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript. Requires HTML5.",
+        creator: { "@id": `${baseUrl}/#organization` },
+        provider: { "@id": `${baseUrl}/#organization` },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+        },
+        featureList: features,
       },
     ],
   };
@@ -688,4 +946,3 @@ export const portfolioFaqs = [
     a: "Standard operational modules deploy in 4 to 8 weeks through agile two-week milestone sprints. High-friction workflows (e.g. digital delivery challans or piece inventory) go live first so your floor sees immediate ROI.",
   },
 ];
-

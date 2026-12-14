@@ -95,88 +95,105 @@ export default function RealProblemsSection() {
             Has your business outgrown Excel, WhatsApp and disconnected tools?
           </h2>
           {/* Standalone 40-60 Word Direct Answer Block for AEO */}
-          <p className="text-[length:var(--text-lead)] text-ink-2 leading-relaxed">
-            Most growing industrial businesses do not hit a growth ceiling because of demand—they stall because manual spreadsheets, paper registers, and chaotic WhatsApp groups create duplicate data entry, conflicting stock counts, and delayed customer dispatches. Custom operational software replaces disconnected tools with one centralized system built around your team&apos;s exact workflow.
+          <p className="aeo-answer text-[length:var(--text-lead)] text-ink-2 leading-relaxed">
+            Most growing industrial businesses stall not because of weak demand, but because manual spreadsheets, paper registers, and disorganized WhatsApp threads create duplicate data entry, conflicting stock counts, and delayed dispatches. Custom operational software replaces fragmented tools with one centralized database tailored to your team&apos;s exact daily workflow.
           </p>
         </div>
 
-        {/* 2-Column Split Ledger Comparison Table */}
+        {/* Native Semantic HTML Table for Search & Answer Engine Extraction */}
         <div className="bg-paper rounded-2xl sm:rounded-3xl border border-rule shadow-xs overflow-hidden scroll-reveal-scale delay-150">
-          {/* Table Header */}
-          <div className="hidden lg:grid lg:grid-cols-12 bg-ink text-white py-3.5 px-6 sm:px-8 text-xs font-mono font-bold tracking-wider uppercase border-b border-rule-dark">
-            <div className="col-span-5 text-rose-300 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-rose-400" />
-              <span>How It Runs Today (Excel + WhatsApp + Diary)</span>
-            </div>
-            <div className="col-span-2 text-center text-rule">
-              Workflow Friction
-            </div>
-            <div className="col-span-5 text-accent-mint flex items-center gap-2 justify-end">
-              <span className="w-2 h-2 rounded-full bg-accent-light" />
-              <span>How It Runs On A Custom Engineered System</span>
-            </div>
-          </div>
-
-          {/* Comparison Rows */}
-          <div className="divide-y divide-rule">
-            {comparisonRows.map((row, idx) => {
-              const Icon = row.icon;
-              return (
-                <div
-                  key={idx}
-                  className="p-4 sm:p-7 lg:py-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 lg:gap-6 items-stretch lg:items-center hover:bg-paper-2 transition-colors"
-                >
-                  {/* Center: Workflow Pillar Badge (Rendered First on Mobile for Instant Context) */}
-                  <div className="order-1 lg:order-2 lg:col-span-2 flex flex-row lg:flex-col items-center justify-start lg:justify-center text-left lg:text-center gap-2.5 lg:gap-0 pb-1 lg:py-0 border-b lg:border-b-0 lg:border-x border-rule lg:px-2">
-                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shrink-0 lg:mb-1.5 shadow-2xs">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <span className="text-xs sm:text-[11px] font-bold text-ink font-display">
-                      {row.title}
-                    </span>
-                  </div>
-
-                  {/* Left: How It Runs Today (Muted Red/Slate) */}
-                  <div className="order-2 lg:order-1 lg:col-span-5 space-y-1.5 bg-rose-50/60 lg:bg-transparent p-3.5 sm:p-4 lg:p-0 rounded-xl border border-rose-100 lg:border-0">
-                    <div className="flex items-center gap-2 text-rose-800 lg:text-ink-2 flex-wrap">
-                      <span className="lg:hidden text-[11px] font-semibold text-rose-700 bg-rose-200/70 border border-rose-300/60 px-2 py-0.5 rounded-full inline-flex items-center gap-1 font-mono">
-                        <XCircle className="w-3 h-3 text-rose-700 shrink-0" />
-                        <span>Today&apos;s manual bottleneck</span>
-                      </span>
-                      <div className="hidden lg:flex items-center gap-1.5 text-rose-600">
-                        <XCircle className="w-4 h-4 shrink-0" />
+          <table className="w-full text-left border-collapse block lg:table">
+            <caption className="sr-only">
+              Comparison of manual Excel and WhatsApp workflows versus custom operational software built by Gayatri Technology
+            </caption>
+            <thead className="hidden lg:table-header-group">
+              <tr className="bg-ink text-white text-xs font-mono font-bold tracking-wider uppercase border-b border-rule-dark">
+                <th scope="col" className="py-3.5 px-6 sm:px-8 w-[18%] text-rule">
+                  Workflow Friction
+                </th>
+                <th scope="col" className="py-3.5 px-6 sm:px-8 w-[41%] text-rose-300">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-rose-400" />
+                    <span>How It Runs Today (Excel + WhatsApp + Diary)</span>
+                  </span>
+                </th>
+                <th scope="col" className="py-3.5 px-6 sm:px-8 w-[41%] text-accent-mint">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-accent-light" />
+                    <span>How It Runs On A Custom Engineered System</span>
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-rule block lg:table-row-group">
+              {comparisonRows.map((row, idx) => {
+                const Icon = row.icon;
+                return (
+                  <tr
+                    key={idx}
+                    className="p-4 sm:p-7 lg:p-0 grid grid-cols-1 gap-3.5 sm:gap-5 lg:table-row hover:bg-paper-2 transition-colors align-middle"
+                  >
+                    {/* Pillar Title */}
+                    <th
+                      scope="row"
+                      className="lg:py-6 lg:px-6 lg:border-r lg:border-rule text-left font-normal block lg:table-cell"
+                    >
+                      <div className="flex flex-row lg:flex-col items-center justify-start lg:justify-center text-left lg:text-center gap-2.5 lg:gap-0 pb-1 lg:pb-0 border-b lg:border-b-0 border-rule">
+                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shrink-0 lg:mb-1.5 shadow-2xs">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <span className="text-xs sm:text-[11px] font-bold text-ink font-display">
+                          {row.title}
+                        </span>
                       </div>
-                      <span className="text-xs font-bold font-mono uppercase tracking-wide truncate">
-                        {row.before.tool}
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-muted leading-relaxed lg:pl-5">
-                      {row.before.description}
-                    </p>
-                  </div>
+                    </th>
 
-                  {/* Right: How It Runs on Unified System (Crisp Dark/Green) */}
-                  <div className="order-3 lg:order-3 lg:col-span-5 space-y-1.5 bg-emerald-50/70 lg:bg-transparent p-3.5 sm:p-4 lg:p-0 rounded-xl border border-emerald-100 lg:border-0">
-                    <div className="flex items-center gap-2 text-accent flex-wrap">
-                      <span className="lg:hidden text-[11px] font-semibold text-emerald-800 bg-emerald-200/70 border border-emerald-300/60 px-2 py-0.5 rounded-full inline-flex items-center gap-1 font-mono">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-800 shrink-0" />
-                        <span>Custom system fix</span>
-                      </span>
-                      <div className="hidden lg:flex items-center gap-1.5 text-accent">
-                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    {/* Before State */}
+                    <td className="lg:py-6 lg:px-7 block lg:table-cell">
+                      <div className="space-y-1.5 bg-rose-50/60 lg:bg-transparent p-3.5 sm:p-4 lg:p-0 rounded-xl border border-rose-100 lg:border-0">
+                        <div className="flex items-center gap-2 text-rose-800 lg:text-ink-2 flex-wrap">
+                          <span className="lg:hidden text-[11px] font-semibold text-rose-700 bg-rose-200/70 border border-rose-300/60 px-2 py-0.5 rounded-full inline-flex items-center gap-1 font-mono">
+                            <XCircle className="w-3 h-3 text-rose-700 shrink-0" />
+                            <span>Today&apos;s manual bottleneck</span>
+                          </span>
+                          <div className="hidden lg:flex items-center gap-1.5 text-rose-600">
+                            <XCircle className="w-4 h-4 shrink-0" />
+                          </div>
+                          <span className="text-xs font-bold font-mono uppercase tracking-wide">
+                            {row.before.tool}
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-muted leading-relaxed lg:pl-5">
+                          {row.before.description}
+                        </p>
                       </div>
-                      <span className="text-xs font-bold font-mono uppercase tracking-wide truncate">
-                        {row.after.system}
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-ink font-medium leading-relaxed lg:pl-5">
-                      {row.after.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                    </td>
+
+                    {/* After State */}
+                    <td className="lg:py-6 lg:px-7 block lg:table-cell">
+                      <div className="space-y-1.5 bg-emerald-50/70 lg:bg-transparent p-3.5 sm:p-4 lg:p-0 rounded-xl border border-emerald-100 lg:border-0">
+                        <div className="flex items-center gap-2 text-accent flex-wrap">
+                          <span className="lg:hidden text-[11px] font-semibold text-emerald-800 bg-emerald-200/70 border border-emerald-300/60 px-2 py-0.5 rounded-full inline-flex items-center gap-1 font-mono">
+                            <CheckCircle2 className="w-3 h-3 text-emerald-800 shrink-0" />
+                            <span>Custom system fix</span>
+                          </span>
+                          <div className="hidden lg:flex items-center gap-1.5 text-accent">
+                            <CheckCircle2 className="w-4 h-4 shrink-0" />
+                          </div>
+                          <span className="text-xs font-bold font-mono uppercase tracking-wide">
+                            {row.after.system}
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-ink font-medium leading-relaxed lg:pl-5">
+                          {row.after.description}
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

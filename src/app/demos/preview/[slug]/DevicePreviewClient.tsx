@@ -243,6 +243,7 @@ export default function DevicePreviewClient({ demo }: DevicePreviewClientProps) 
 
       {/* Simulator Viewport Container */}
       <main className="flex-1 bg-[#06140A] flex items-center justify-center overflow-auto p-0 md:p-4">
+        <h1 className="sr-only">{demo.title} — Interactive Device Preview</h1>
         <div
           className={`transition-all duration-300 ease-in-out bg-white overflow-hidden relative ${getDeviceStyle()}`}
         >

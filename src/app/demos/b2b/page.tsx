@@ -4,7 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { createPageMetadata, getDemoDetailSchema, siteConfig } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "B2B Wholesale Portal & Merchandise Demo | Gayatri Tech",
+  title: "B2B Wholesale Portal & Pricing Demo",
   description:
     "Test live B2B wholesale merchandise portal with automated MOQ volume tier discounts, real-time custom branding preview, and WhatsApp RFQ.",
   path: "/demos/b2b",

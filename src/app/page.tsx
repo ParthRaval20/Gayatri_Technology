@@ -13,31 +13,21 @@ import FaqAccordion from "@/components/FaqAccordion";
 import CtaBanner from "@/components/CtaBanner";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
-import { siteConfig, getTestimonialsSchema, getFaqSchema } from "@/lib/seo";
+import {
+  siteConfig,
+  createPageMetadata,
+  getHomePageSchema,
+  getTestimonialsSchema,
+  getFaqSchema,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Gayatri Technology | Custom Business Software & ERP Rajkot",
-  description:
-    "Custom ERP systems, mobile software, and web applications built around your business workflow in Rajkot, Gujarat. 100% owned, zero per-seat fees.",
-  alternates: {
-    canonical: siteConfig.url,
-  },
-  openGraph: {
-    title: "Gayatri Technology | Custom Business Software & ERP Rajkot",
-    description:
-      "Custom ERP systems, mobile software, and web applications built around your business workflow in Rajkot, Gujarat. 100% owned, zero per-seat fees.",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Gayatri Technology | Custom Business Software & ERP Rajkot",
-    description:
-      "Custom ERP systems, mobile software, and web applications built around your business workflow in Rajkot, Gujarat. 100% owned, zero per-seat fees.",
-  },
-};
+export const metadata: Metadata = createPageMetadata({
+  title: siteConfig.defaultTitle,
+  absoluteTitle: siteConfig.defaultTitle,
+  description: siteConfig.description,
+  path: "/",
+  keywords: siteConfig.keywords,
+});
 
 const homepageFaqs = [
   {
@@ -63,11 +53,13 @@ const homepageFaqs = [
 ];
 
 export default function Home() {
+  const homePageSchema = getHomePageSchema();
   const testimonialsSchema = getTestimonialsSchema();
   const faqSchema = getFaqSchema(homepageFaqs);
 
   return (
     <div className="flex min-h-screen min-h-[100dvh] flex-col bg-paper overflow-x-clip w-full">
+      <JsonLd data={homePageSchema} id="homepage-webpage-schema" />
       <JsonLd data={testimonialsSchema} id="testimonials-schema" />
       <JsonLd data={faqSchema} id="homepage-faq-schema" />
       <Navbar />
@@ -93,7 +85,7 @@ export default function Home() {
                 Questions Business Owners Ask Before Building Custom Software
               </h2>
               {/* Standalone 40-60 Word Direct Answer Block for AEO */}
-              <p className="text-sm sm:text-base text-ink-2 leading-relaxed">
+              <p className="aeo-answer text-sm sm:text-base text-ink-2 leading-relaxed">
                 Gayatri Technology designs tailored software and ERP systems in Rajkot, Gujarat. We replace fragmented spreadsheets and high-cost SaaS tools with 100% owned, mobile-friendly applications engineered around how your production, stockyard, and commercial teams actually work, backed by fixed-milestone pricing and direct engineer access.
               </p>
             </div>

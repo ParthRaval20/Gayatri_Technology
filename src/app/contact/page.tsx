@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { siteConfig, getBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact Us | Custom Software Studio in Rajkot, Gujarat",
+  title: "Contact Custom Software Studio Rajkot",
   description:
     "Contact Parth Raval and the Gayatri Technology software studio in Rajkot, Gujarat. Discuss your operational bottlenecks, custom ERP, or web apps.",
   path: "/contact",
