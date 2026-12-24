@@ -1,0 +1,41 @@
+.measure {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  user-select: none;
+}
+
+.measure::before {
+  content: attr(data-copy);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The zero-width word joiner keeps the caret on the last letter's line. */
+  .cursor::before {
+    content: "\2060";
+  }
+
+  .cursor::after {
+    content: "";
+    display: inline-block;
+    vertical-align: -0.04em;
+    margin-inline: 0.035em -0.08em;
+    width: 0.045em;
+    height: 0.86em;
+    background: var(--color-accent);
+    animation: blink 850ms step-end infinite;
+  }
+
+  .progress {
+    transform-origin: left;
+    animation: fill linear both;
+  }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

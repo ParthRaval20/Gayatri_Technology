@@ -36,12 +36,12 @@ const compactPrinciples = [
 
 export default function WhyChooseUsSection() {
   return (
-    <section className="scroll-section py-16 sm:py-20 lg:py-24 bg-paper border-b border-rule">
+    <section className="py-16 sm:py-20 lg:py-24 bg-paper border-b border-rule">
       <div className="screen-container space-y-12 sm:space-y-16">
         {/* Founder Commitment: Signed Personal Letter on the Left + Direct Access */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Founder Letter */}
-          <div className="lg:col-span-7 bg-paper-2 p-6 sm:p-10 rounded-2xl sm:rounded-3xl border border-rule shadow-xs space-y-6 scroll-reveal">
+          <div data-motion="rise" className="lg:col-span-7 bg-paper-2 p-6 sm:p-10 rounded-2xl sm:rounded-3xl border border-rule shadow-xs space-y-6">
             <div className="flex items-center justify-between border-b border-rule pb-4">
               <span className="text-xs font-mono font-bold text-accent uppercase tracking-wider">
                 FOUNDER COMMITMENT &bull; DIRECT RESPONSIBILITY
@@ -97,7 +97,7 @@ export default function WhyChooseUsSection() {
           </div>
 
           {/* Right Column: High-Impact Reassurances */}
-          <div className="lg:col-span-5 space-y-4 scroll-reveal delay-150">
+          <div data-motion="rise" className="lg:col-span-5 space-y-4">
             <span className="text-xs font-mono font-bold text-accent uppercase tracking-wider block">
               DIRECT ACCOUNTABILITY &bull; ZERO AGENCY FLUFF
             </span>
@@ -127,7 +127,7 @@ export default function WhyChooseUsSection() {
         </div>
 
         {/* Four Principles Condensed: Compact 4-Column Horizontal Strip */}
-        <div className="pt-6 border-t border-rule scroll-reveal delay-100">
+        <div data-motion="rise" className="pt-6 border-t border-rule">
           <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span className="text-xs font-mono font-bold text-accent uppercase tracking-wider">

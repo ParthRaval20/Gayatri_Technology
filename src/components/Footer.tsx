@@ -10,7 +10,7 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-rule border-t border-rule-dark pb-32 sm:pb-12">
       <div className="screen-container pt-8 sm:pt-10 pb-4 sm:pb-5">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 pb-6 sm:pb-7 border-b border-rule-dark">
+        <div data-motion="cards" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 pb-6 sm:pb-7 border-b border-rule-dark">
           {/* Brand Summary Column */}
           <div className="sm:col-span-2 lg:col-span-2 space-y-3.5">
             <div className="flex items-center gap-2.5 sm:gap-3.5">

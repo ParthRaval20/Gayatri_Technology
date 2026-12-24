@@ -1,0 +1,49 @@
+.logo {
+  display: grid;
+  place-items: center;
+  height: clamp(3.25rem, 6vw, 3.875rem);
+  overflow: hidden;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+}
+
+.calipro { aspect-ratio: 455 / 172; }
+.vedant { aspect-ratio: 270 / 192; }
+
+/* The app artwork includes a blank lower margin. */
+.app {
+  aspect-ratio: 1.74;
+  align-items: start;
+}
+
+/* Frame the central steel emblem inside the site's square favicon. */
+.web {
+  position: relative;
+  aspect-ratio: 1.85;
+}
+
+.web img {
+  position: absolute;
+  width: 180%;
+  max-width: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -44%);
+}
+
+@keyframes slide {
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  }
+
+  .track > ul {
+    animation: slide 30s linear infinite;
+  }
+}

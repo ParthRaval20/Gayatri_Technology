@@ -1,9 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { caseStudies } from "@/lib/portfolio";
+import { motionQuery } from "@/lib/motion-preference";
 import HeroTypewriter from "./HeroTypewriter";
+import styles from "./HeroSection.module.css";
 import {
   ArrowRight,
   Eye,
@@ -51,7 +54,7 @@ const showcases: HeroShowcaseItem[] = [
   {
     id: "steel-app",
     tabLabel: "Gayatri Steel ERP",
-    shortTab: "01 Steel ERP",
+    shortTab: "Steel ERP",
     badge: "MOBILE ERP",
     deviceType: "phone",
     imageSrc: "/portfolio/gayatri-app/8-digital-challan.png",
@@ -81,7 +84,7 @@ const showcases: HeroShowcaseItem[] = [
   {
     id: "brahm-samaj",
     tabLabel: "Brahm Samaj ERP",
-    shortTab: "02 Samaj Portal",
+    shortTab: "Samaj Portal",
     badge: "GOVERNANCE ERP",
     deviceType: "desktop",
     imageSrc: "/portfolio/brahm-samaj/1-dashboard-portal.png",
@@ -111,7 +114,7 @@ const showcases: HeroShowcaseItem[] = [
   {
     id: "metals-web",
     tabLabel: "Metals B2B Platform",
-    shortTab: "03 Metals B2B",
+    shortTab: "Metals B2B",
     badge: "B2B CATALOG",
     deviceType: "phone",
     imageSrc: "/portfolio/gayatri-app/4-chemical-composition.png",
@@ -140,53 +143,79 @@ const showcases: HeroShowcaseItem[] = [
   },
 ];
 
+const swipeThreshold = 40;
+const previewDuration = 5500;
+
 export default function HeroSection() {
   const [activeIdx, setActiveIdx] = useState<number>(0);
-  const [isPaused, setIsPaused] = useState<boolean>(false);
-  const touchStartX = useRef<number | null>(null);
-  const touchEndX = useRef<number | null>(null);
+  const [canPlay, setCanPlay] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
+  const hero = useRef<HTMLElement>(null);
+  const touchStart = useRef<React.Touch | null>(null);
 
   const current = showcases[activeIdx];
   const CalloutIcon = current.callout.icon;
+  const rotating = canPlay && !keyboardFocus;
 
-  // Auto-cycle through project proofs every 5.5s
+  const previous = (activeIdx + showcases.length - 1) % showcases.length;
+  const next = (activeIdx + 1) % showcases.length;
+
   useEffect(() => {
-    if (isPaused) return;
+    const element = hero.current;
+    if (!element) return;
+    const preference = window.matchMedia(motionQuery);
+    let visible = false;
+    const sync = () => setCanPlay(visible && preference.matches && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(element);
+    preference.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      preference.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
 
-    const timer = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % showcases.length);
-    }, 5500);
+  useEffect(() => {
+    if (!rotating) return;
+    const timer = window.setTimeout(() => setActiveIdx(next), previewDuration);
+    return () => window.clearTimeout(timer);
+  }, [rotating, next]);
 
-    return () => clearInterval(timer);
-  }, [isPaused]);
+  function handleTouchEnd(event: React.TouchEvent) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    const end = event.changedTouches[0];
+    if (!start || start.identifier !== end.identifier) return;
+    const dx = start.clientX - end.clientX;
+    const dy = start.clientY - end.clientY;
+    // A diagonal page scroll should never switch the active preview.
+    if (Math.abs(dx) <= Math.max(swipeThreshold, Math.abs(dy))) return;
+    setActiveIdx(dx > 0 ? next : previous);
+  }
 
-  // Touch swipe support for mobile
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.targetTouches[0].clientX;
-    touchEndX.current = null;
-    setIsPaused(true);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.targetTouches[0].clientX;
-  };
-
-  const handleTouchEnd = () => {
-    setIsPaused(false);
-    if (!touchStartX.current || !touchEndX.current) return;
-    const distance = touchStartX.current - touchEndX.current;
-    if (distance > 40) {
-      // Swiped left -> next
-      setActiveIdx((prev) => (prev + 1) % showcases.length);
-    } else if (distance < -40) {
-      // Swiped right -> prev
-      setActiveIdx((prev) => (prev === 0 ? showcases.length - 1 : prev - 1));
-    }
-  };
+  function handleTabKey(event: React.KeyboardEvent<HTMLDivElement>) {
+    const destinations: Record<string, number> = {
+      ArrowLeft: previous,
+      ArrowRight: next,
+      Home: 0,
+      End: showcases.length - 1,
+    };
+    const index = destinations[event.key];
+    if (index === undefined) return;
+    event.preventDefault();
+    setActiveIdx(index);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[index]?.focus();
+  }
 
   return (
     <section
       id="hero"
+      ref={hero}
       className="relative overflow-hidden pt-6 pb-8 sm:pt-12 sm:pb-16 lg:py-16 bg-paper border-b border-rule"
     >
       <div className="screen-container">
@@ -199,8 +228,7 @@ export default function HeroSection() {
               <span>RAJKOT, GUJARAT &bull; CUSTOM ERP &amp; INDUSTRIAL SOFTWARE</span>
             </div>
 
-            {/* Main Headline with Industrial Typewriter Reveal Engine */}
-            <HeroTypewriter />
+            <HeroTypewriter playing={canPlay} />
 
             {/* Subtitle */}
             <p className="text-[length:var(--text-lead)] text-ink-2 max-w-2xl leading-relaxed">
@@ -224,7 +252,7 @@ export default function HeroSection() {
                 className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-paper text-ink border border-rule px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-bold hover:bg-paper-2 hover:border-ink transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 min-h-[44px] sm:min-h-[48px] text-center"
               >
                 <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent shrink-0" />
-                <span>Inspect Live Systems (4)</span>
+                <span>View Case Studies ({caseStudies.length})</span>
               </Link>
             </div>
 
@@ -248,10 +276,11 @@ export default function HeroSection() {
           {/* Right Column (5 cols — Synchronized Live Project Proof Switcher) */}
           <div
             className="lg:col-span-5 relative flex flex-col items-center justify-center pt-2 lg:pt-0"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
+            onFocus={(event) => setKeyboardFocus(event.target.matches(":focus-visible"))}
+            onBlur={() => setKeyboardFocus(false)}
+            onTouchStart={(event) => {
+              touchStart.current = event.touches.length === 1 ? event.touches[0] : null;
+            }}
             onTouchEnd={handleTouchEnd}
           >
             {/* Ambient subtle backdrop */}
@@ -263,12 +292,12 @@ export default function HeroSection() {
                 <span>Swipe or tap to preview</span>
                 <span className="text-muted">&rarr;</span>
               </span>
-              <span className="text-muted font-mono text-[11px]">3 live systems</span>
+              <span className="text-muted font-mono text-[11px]">{showcases.length} live systems</span>
             </div>
 
             {/* Top Carousel Navigation Micro-Pills */}
             <div className="w-full max-w-[460px] flex items-center justify-between gap-1.5 mb-3 px-1">
-              <div className="flex items-center gap-1 sm:gap-1.5" role="tablist" aria-label="System showcases">
+              <div className="flex items-center gap-1 sm:gap-1.5" role="tablist" aria-label="System showcases" onKeyDown={handleTabKey}>
                 {showcases.map((sc, sIdx) => {
                   const isActive = activeIdx === sIdx;
                   return (
@@ -276,19 +305,26 @@ export default function HeroSection() {
                       key={sc.id}
                       type="button"
                       role="tab"
+                      id={`preview-tab-${sc.id}`}
+                      tabIndex={isActive ? 0 : -1}
+                      aria-controls="system-preview"
                       aria-selected={isActive}
                       onClick={() => setActiveIdx(sIdx)}
-                      className={`relative px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-colors cursor-pointer min-h-[32px] flex items-center focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${isActive
+                      className={`relative px-1.5 min-[440px]:px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-colors cursor-pointer min-h-[32px] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${isActive
                           ? "bg-ink text-accent-mint shadow-xs"
                           : "bg-paper-2 text-ink-2 hover:bg-paper-3"
                         }`}
                       aria-label={`Show ${sc.tabLabel}`}
                     >
-                      <span>{sc.shortTab}</span>
+                      <span>
+                        <span className="hidden min-[440px]:inline">{String(sIdx + 1).padStart(2, "0")} </span>
+                        {sc.shortTab}
+                      </span>
                       {isActive && (
                         <span
-                          className={`absolute bottom-0 left-0 h-[2px] bg-accent-light rounded-full transition-transform motion-reduce:animate-none ${isPaused ? "w-full" : "w-full animate-progress"
-                            }`}
+                          aria-hidden="true"
+                          className={`absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-accent-light ${rotating ? styles.progress : ""}`}
+                          style={{ animationDuration: `${previewDuration}ms` }}
                         />
                       )}
                     </button>
@@ -300,7 +336,7 @@ export default function HeroSection() {
               <div className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
-                  onClick={() => setActiveIdx((prev) => (prev === 0 ? showcases.length - 1 : prev - 1))}
+                  onClick={() => setActiveIdx(previous)}
                   className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-paper-2 hover:bg-paper-3 text-ink flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
                   aria-label="Previous project proof"
                 >
@@ -308,7 +344,7 @@ export default function HeroSection() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveIdx((prev) => (prev + 1) % showcases.length)}
+                  onClick={() => setActiveIdx(next)}
                   className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-paper-2 hover:bg-paper-3 text-ink flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
                   aria-label="Next project proof"
                 >
@@ -318,11 +354,17 @@ export default function HeroSection() {
             </div>
 
             {/* Proof Composition Stage */}
-            <div className="relative w-full max-w-[460px] h-[340px] sm:h-[460px]">
+            <div
+              id="system-preview"
+              role="tabpanel"
+              aria-labelledby={`preview-tab-${current.id}`}
+              data-motion="showcase"
+              className="relative w-full max-w-[460px] h-[340px] sm:h-[460px]"
+            >
               {/* Back Sheet: Matching Physical / Official Document */}
               <div
                 key={`back-${current.id}`}
-                className="absolute top-1 sm:top-2 right-1 sm:right-3 w-[78%] min-[390px]:w-[80%] sm:w-[90%] bg-paper rounded-xl sm:rounded-2xl border border-rule shadow-sm p-3 sm:p-5 text-ink rotate-1.5 sm:rotate-3 translate-x-0 sm:translate-x-6 select-none transition-opacity duration-300 animate-fade-in"
+                className="absolute top-1 sm:top-2 right-1 sm:right-3 w-[78%] min-[390px]:w-[80%] sm:w-[90%] bg-paper rounded-xl sm:rounded-2xl border border-rule shadow-sm p-3 sm:p-5 text-ink rotate-1.5 sm:rotate-3 translate-x-0 sm:translate-x-6 select-none animate-fade-in"
               >
                 <div className="flex items-center justify-between border-b border-rule pb-1.5 sm:pb-2 mb-2">
                   <div className="flex items-center gap-1.5 sm:gap-2">
@@ -365,7 +407,7 @@ export default function HeroSection() {
                 /* Desktop / Tablet ERP Portal Window */
                 <div
                   key={`front-desktop-${current.id}`}
-                  className="absolute bottom-2 sm:bottom-6 left-1 sm:left-2 w-[84%] min-[390px]:w-[86%] sm:w-[360px] bg-paper-dark rounded-xl sm:rounded-2xl p-1.5 sm:p-2 border-2 sm:border-3 border-rule-dark ring-1 ring-white/10 -rotate-1 sm:-rotate-2 select-none z-20 transition-transform duration-300 animate-scale-in"
+                  className="absolute bottom-2 sm:bottom-6 left-1 sm:left-2 w-[84%] min-[390px]:w-[86%] sm:w-[360px] bg-paper-dark rounded-xl sm:rounded-2xl p-1.5 sm:p-2 border-2 sm:border-3 border-rule-dark ring-1 ring-white/10 -rotate-1 sm:-rotate-2 select-none z-20 animate-scale-in"
                 >
                   {/* Window Titlebar */}
                   <div className="h-5 sm:h-6 bg-ink rounded-t-lg px-2 sm:px-2.5 flex items-center justify-between border-b border-rule-dark text-[10px] font-sans text-paper-2 mb-1 shrink-0">
@@ -395,7 +437,7 @@ export default function HeroSection() {
                 /* Smartphone Bezel Frame */
                 <div
                   key={`front-phone-${current.id}`}
-                  className="absolute bottom-2 sm:bottom-6 left-1 sm:left-2 w-[148px] min-[390px]:w-[165px] sm:w-[205px] bg-black rounded-[24px] sm:rounded-[32px] p-1.5 sm:p-2.5 border-3 sm:border-4 border-rule-dark -rotate-1 sm:-rotate-2 select-none z-20 transition-transform duration-300 animate-scale-in"
+                  className="absolute bottom-2 sm:bottom-6 left-1 sm:left-2 w-[148px] min-[390px]:w-[165px] sm:w-[205px] bg-black rounded-[24px] sm:rounded-[32px] p-1.5 sm:p-2.5 border-3 sm:border-4 border-rule-dark -rotate-1 sm:-rotate-2 select-none z-20 animate-scale-in"
                 >
                   {/* Speaker pill / Dynamic island */}
                   <div className="absolute top-2 sm:top-3 left-1/2 -translate-x-1/2 w-10 sm:w-14 h-2 sm:h-3 bg-black rounded-full z-30 border border-neutral-900" />
@@ -417,7 +459,7 @@ export default function HeroSection() {
               {/* Desktop Synchronized Engineering Formula Callout Tag (Floats over lower-right of stage) */}
               <div
                 key={`callout-desktop-${current.id}`}
-                className="hidden sm:block absolute bottom-2 right-2 z-30 bg-ink text-paper p-2.5 sm:p-3 rounded-xl border border-rule-dark max-w-[240px] space-y-1 transition-opacity duration-300 animate-fade-in"
+                className="hidden sm:block absolute bottom-2 right-2 z-30 bg-ink text-paper p-2.5 sm:p-3 rounded-xl border border-rule-dark max-w-[240px] space-y-1 animate-fade-in"
               >
                 <div className="flex items-center gap-1.5 text-accent-mint text-[11px] font-mono font-bold">
                   <CalloutIcon className="w-3.5 h-3.5 shrink-0 text-accent-mint" />
@@ -434,7 +476,7 @@ export default function HeroSection() {
             {/* Mobile Synchronized Engineering Formula Callout Tag (Clean full-width flow below stage so it never collides with device frame) */}
             <div
               key={`callout-mobile-${current.id}`}
-              className="block sm:hidden w-full max-w-[460px] mt-3 bg-ink text-paper p-3 rounded-xl border border-rule-dark space-y-1 transition-opacity duration-300 animate-fade-in"
+              className="block sm:hidden w-full max-w-[460px] mt-3 bg-ink text-paper p-3 rounded-xl border border-rule-dark space-y-1 min-h-[5.25rem] animate-fade-in"
             >
               <div className="flex items-center gap-1.5 text-accent-mint text-[11px] font-mono font-bold">
                 <CalloutIcon className="w-3.5 h-3.5 shrink-0 text-accent-mint" />
@@ -448,15 +490,17 @@ export default function HeroSection() {
             </div>
 
             {/* Quick Link to inspect current system */}
-            <div className="w-full max-w-[460px] pt-3 flex items-center justify-between text-xs text-muted px-1">
-              <span className="text-[11px] text-muted truncate max-w-[150px] min-[380px]:max-w-none">
-                System {activeIdx + 1} of {showcases.length} | {current.badge}
+            <div className="w-full max-w-[460px] pt-3 flex items-center justify-between gap-2 text-xs text-muted pl-1 pr-14 sm:pr-1">
+              <span className="text-[11px] text-muted truncate">
+                System {activeIdx + 1} of {showcases.length}
+                <span className="hidden sm:inline"> | {current.badge}</span>
               </span>
               <Link
                 href={current.linkHref}
                 className="text-accent hover:text-ink font-bold inline-flex items-center gap-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent shrink-0"
               >
-                <span>Inspect full architecture</span>
+                <span className="sm:hidden">View case study</span>
+                <span className="hidden sm:inline">Inspect full architecture</span>
                 <ArrowRight className="w-3 h-3" />
               </Link>
             </div>

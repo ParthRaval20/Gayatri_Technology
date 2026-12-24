@@ -377,28 +377,6 @@ img, svg {
   }
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes scaleIn {
   from {
     opacity: 0;
@@ -410,26 +388,6 @@ img, svg {
   }
 }
 
-@keyframes floatGentle {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-@keyframes pulseSubtle {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(0.98);
-  }
-}
-
 .animate-fade-in {
   -webkit-animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -438,94 +396,12 @@ img, svg {
   will-change: opacity;
 }
 
-@keyframes progressBar {
-  0% {
-    width: 0%;
-  }
-  100% {
-    width: 100%;
-  }
-}
-
-.animate-progress {
-  animation: progressBar 5.5s linear forwards;
-}
-
-@keyframes cursorBlink {
-  0%, 48% {
-    opacity: 1;
-  }
-  50%, 98% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.animate-cursor-blink {
-  -webkit-animation: cursorBlink 0.85s infinite;
-  animation: cursorBlink 0.85s infinite;
-}
-
-.animate-fade-in-up {
-  -webkit-animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  will-change: opacity, transform;
-}
-
-.animate-fade-in-down {
-  -webkit-animation: fadeInDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation: fadeInDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  will-change: opacity, transform;
-}
-
 .animate-scale-in {
   -webkit-animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   will-change: opacity, transform;
-}
-
-.animate-float-gentle {
-  -webkit-animation: floatGentle 4s ease-in-out infinite;
-  animation: floatGentle 4s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-pulse-subtle {
-  -webkit-animation: pulseSubtle 3s ease-in-out infinite;
-  animation: pulseSubtle 3s ease-in-out infinite;
-}
-
-.delay-75 {
-  -webkit-animation-delay: 75ms;
-  animation-delay: 75ms;
-}
-
-.delay-150 {
-  -webkit-animation-delay: 150ms;
-  animation-delay: 150ms;
-}
-
-.delay-200 {
-  -webkit-animation-delay: 200ms;
-  animation-delay: 200ms;
-}
-
-.delay-300 {
-  -webkit-animation-delay: 300ms;
-  animation-delay: 300ms;
-}
-
-.delay-400 {
-  -webkit-animation-delay: 400ms;
-  animation-delay: 400ms;
 }
 
 /* Card hover lift & glow with GPU acceleration across all browsers */
@@ -591,127 +467,3 @@ img, svg {
     background-color: rgba(9, 28, 15, 0.98) !important;
   }
 }
-
-/* ==========================================================================
-   10. Scroll-Driven Popup Animations (Smooth & Tactile Across Every Page)
-   ========================================================================== */
-
-/* 1. Full-Section Popup: Smooth elevation and expansion as you scroll */
-html.has-scroll-reveal .scroll-section:not([data-revealed="true"]):not(.revealed),
-html.has-scroll-reveal main > section:not(#hero):not([data-revealed="true"]):not(.revealed) {
-  opacity: 0;
-  transform: scale(0.97) translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.18, 1.08, 0.32, 1);
-  will-change: opacity, transform;
-}
-
-html.has-scroll-reveal .scroll-section[data-revealed="true"],
-html.has-scroll-reveal .scroll-section.revealed,
-html.has-scroll-reveal main > section:not(#hero)[data-revealed="true"],
-html.has-scroll-reveal main > section:not(#hero).revealed {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-/* 2. Standard Header & Block Popup */
-html.has-scroll-reveal .scroll-reveal:not([data-revealed="true"]):not(.revealed) {
-  opacity: 0;
-  transform: scale(0.94) translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.2, 1.12, 0.35, 1);
-  will-change: opacity, transform;
-}
-
-html.has-scroll-reveal .scroll-reveal[data-revealed="true"],
-html.has-scroll-reveal .scroll-reveal.revealed {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-/* 3. The Signature Card / Tile / Article Popup: High-tactile pop from 0.91 with spring overshoot */
-html.has-scroll-reveal .scroll-popup:not([data-revealed="true"]):not(.revealed),
-html.has-scroll-reveal .scroll-reveal-card:not([data-revealed="true"]):not(.revealed),
-html.has-scroll-reveal .scroll-reveal-scale:not([data-revealed="true"]):not(.revealed) {
-  opacity: 0;
-  transform: scale(0.91) translateY(32px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.2, 1.15, 0.35, 1);
-  will-change: opacity, transform;
-}
-
-html.has-scroll-reveal .scroll-popup[data-revealed="true"],
-html.has-scroll-reveal .scroll-popup.revealed,
-html.has-scroll-reveal .scroll-reveal-card[data-revealed="true"],
-html.has-scroll-reveal .scroll-reveal-card.revealed,
-html.has-scroll-reveal .scroll-reveal-scale[data-revealed="true"],
-html.has-scroll-reveal .scroll-reveal-scale.revealed {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-/* 4. Smooth Slow Popup for Banners & Prominent Showcases */
-html.has-scroll-reveal .scroll-reveal-slow:not([data-revealed="true"]):not(.revealed) {
-  opacity: 0;
-  transform: scale(0.94) translateY(36px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.18, 1.1, 0.32, 1);
-  will-change: opacity, transform;
-}
-
-html.has-scroll-reveal .scroll-reveal-slow[data-revealed="true"],
-html.has-scroll-reveal .scroll-reveal-slow.revealed {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-/* Stagger delay classes for cascading popup waves */
-html.has-scroll-reveal .delay-75 {
-  transition-delay: 75ms;
-}
-
-html.has-scroll-reveal .delay-100 {
-  transition-delay: 100ms;
-}
-
-html.has-scroll-reveal .delay-150 {
-  transition-delay: 150ms;
-}
-
-html.has-scroll-reveal .delay-200 {
-  transition-delay: 200ms;
-}
-
-html.has-scroll-reveal .delay-250 {
-  transition-delay: 250ms;
-}
-
-html.has-scroll-reveal .delay-300 {
-  transition-delay: 300ms;
-}
-
-html.has-scroll-reveal .delay-350 {
-  transition-delay: 350ms;
-}
-
-html.has-scroll-reveal .delay-400 {
-  transition-delay: 400ms;
-}
-
-html.has-scroll-reveal .delay-500 {
-  transition-delay: 500ms;
-}
-
-/* Accessibility: Immediately reveal with no transition if user prefers reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  html.has-scroll-reveal .scroll-section,
-  html.has-scroll-reveal .scroll-reveal,
-  html.has-scroll-reveal .scroll-reveal-slow,
-  html.has-scroll-reveal .scroll-reveal-scale,
-  html.has-scroll-reveal .scroll-reveal-card,
-  html.has-scroll-reveal .scroll-popup,
-  html.has-scroll-reveal main > section:not(#hero) {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
-
-

@@ -54,10 +54,10 @@ const pillars: Pillar[] = [
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="scroll-section py-16 sm:py-20 lg:py-24 bg-paper border-b border-rule overflow-hidden">
+    <section id="services" className="py-16 sm:py-20 lg:py-24 bg-paper border-b border-rule overflow-hidden">
       <div className="screen-container">
         {/* Section Header */}
-        <div className="max-w-3xl mb-10 sm:mb-14 scroll-reveal">
+        <div data-motion="rise" className="max-w-3xl mb-10 sm:mb-14">
           <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
             WHAT WE ENGINEER &bull; 6 CORE DISCIPLINES
           </span>
@@ -71,14 +71,13 @@ export default function ServicesSection() {
         </div>
 
         {/* 3-Pillar Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 items-stretch">
+        <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 items-stretch">
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
-            const delayClass = idx === 1 ? "delay-100" : idx === 2 ? "delay-200" : "";
             return (
               <div
                 key={idx}
-                className={`scroll-reveal-card ${delayClass} bg-paper-2 rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-rule hover:border-accent-light/70 shadow-xs hover:shadow-md hover:-translate-y-1 transition-colors motion-safe:transition-transform duration-200 flex flex-col justify-between group`}
+                className="bg-paper-2 rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-rule hover:border-accent-light/70 shadow-xs hover:shadow-md hover:-translate-y-1 transition-colors motion-safe:transition-transform duration-200 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4 sm:mb-5">

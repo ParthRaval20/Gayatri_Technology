@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import { preferredScrollBehavior } from "@/lib/motion-preference";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface SwipeNavControlsProps {
@@ -79,10 +80,10 @@ export default function SwipeNavControls({
       const cardLeft = card.offsetLeft;
       const cardWidth = card.offsetWidth;
       const targetScroll = cardLeft - (containerWidth - cardWidth) / 2;
-      el.scrollTo({ left: Math.max(0, targetScroll), behavior: "smooth" });
+      el.scrollTo({ left: Math.max(0, targetScroll), behavior: preferredScrollBehavior() });
     } else {
       const cardWidth = el.firstElementChild?.clientWidth || el.clientWidth * 0.85;
-      el.scrollTo({ left: clampedIdx * (cardWidth + 16), behavior: "smooth" });
+      el.scrollTo({ left: clampedIdx * (cardWidth + 16), behavior: preferredScrollBehavior() });
     }
     setActiveIdx(clampedIdx);
   };

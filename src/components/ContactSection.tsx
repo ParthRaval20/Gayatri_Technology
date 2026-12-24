@@ -93,9 +93,9 @@ export default function ContactSection({ isPageHeading = true }: ContactSectionP
   };
 
   return (
-    <section id="contact" className="scroll-section py-12 sm:py-16 lg:py-24 bg-white border-t border-[#E2E8F0]">
+    <section id="contact" className="py-12 sm:py-16 lg:py-24 bg-white border-t border-[#E2E8F0]">
       <div className="screen-container">
-        <div className="max-w-3xl mb-8 sm:mb-14 scroll-reveal">
+        <div data-motion="rise" className="max-w-3xl mb-8 sm:mb-14">
           <span className="text-[#00875A] font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
             DIRECT FOUNDER &amp; TEAM ACCESS
           </span>
@@ -115,7 +115,7 @@ export default function ContactSection({ isPageHeading = true }: ContactSectionP
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Requirement Form Column */}
-          <div className="lg:col-span-7 bg-[#F8FAFC] p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xs scroll-popup">
+          <div className="lg:col-span-7 bg-[#F8FAFC] p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xs">
             {/* Mobile-Only Quick Connect Strip */}
             <div className="grid grid-cols-2 gap-3 lg:hidden mb-6">
               <a
@@ -360,7 +360,7 @@ export default function ContactSection({ isPageHeading = true }: ContactSectionP
           </div>
 
           {/* Direct Contact Info Cards */}
-          <div className="lg:col-span-5 space-y-4 sm:space-y-5 scroll-popup delay-150">
+          <div data-motion="panel" className="lg:col-span-5 space-y-4 sm:space-y-5">
             <div className="bg-[#F8FAFC] p-4 sm:p-6 rounded-2xl border border-[#E2E8F0] shadow-xs flex items-start gap-3.5 sm:gap-4 hover:border-[#47C56E]/60 transition-colors">
               <div className="w-10 sm:w-12 h-10 sm:h-12 rounded-xl bg-white flex items-center justify-center text-[#00875A] shrink-0 shadow-xs">
                 <Phone className="w-4 sm:w-5 h-4 sm:h-5" />

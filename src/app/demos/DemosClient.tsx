@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { preferredScrollBehavior } from "@/lib/motion-preference";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -57,7 +58,7 @@ export default function DemosClient() {
     if (!carouselRef.current) return;
     const card = carouselRef.current.children[index] as HTMLElement | undefined;
     if (card) {
-      card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      card.scrollIntoView({ behavior: preferredScrollBehavior(), inline: "center", block: "nearest" });
       setActiveCarouselIndex(index);
     }
   };
@@ -66,7 +67,7 @@ export default function DemosClient() {
     setSelectedCategory(catId);
     setActiveCarouselIndex(0);
     if (carouselRef.current) {
-      carouselRef.current.scrollTo({ left: 0, behavior: "smooth" });
+      carouselRef.current.scrollTo({ left: 0, behavior: preferredScrollBehavior() });
     }
   };
 
@@ -604,7 +605,7 @@ export default function DemosClient() {
             {filteredDemos.length > 1 && (
               <div className="flex md:hidden items-center justify-between mb-3 px-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#00875A] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#00875A]" />
                   <span className="text-xs font-mono font-bold text-slate-800">
                     Prototype {activeCarouselIndex + 1} of {filteredDemos.length}
                   </span>

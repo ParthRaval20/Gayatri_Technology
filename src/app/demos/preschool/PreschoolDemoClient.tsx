@@ -221,7 +221,7 @@ export default function PreschoolDemoClient() {
       {/* SECTION 2: STATS STRIP (SITTING IN THE WHITE CLOUD) */}
       <section className="bg-white py-6 sm:py-8 border-b border-[#F0EBE5]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-3 gap-4 text-center">
+          <div data-motion="cards" className="grid grid-cols-3 gap-4 text-center">
             <div>
               <div className="text-3xl sm:text-5xl font-black text-[#0284C7] font-display">10</div>
               <div className="text-xs sm:text-sm font-bold text-[#64748B] mt-1">Years of Care</div>
@@ -317,7 +317,7 @@ export default function PreschoolDemoClient() {
           </div>
 
           {/* 3 Pastel Program Cards with Exact Reference Cutouts */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+          <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
             {/* Card 1: Little Explorers (Soft Aqua/Mint + Circular Cutout + Fox Mascot) */}
             <div className="bg-[#CEF0E3] rounded-3xl p-6 sm:p-7 border border-emerald-200/60 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between relative group">
               {/* Mascot perched on circular frame */}
@@ -618,7 +618,7 @@ export default function PreschoolDemoClient() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Activity 1: Art & Creativity */}
             <div className="bg-white rounded-3xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
               <div>
@@ -715,7 +715,7 @@ export default function PreschoolDemoClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Card 1: Mint */}
             <div className="bg-[#D6F4E8] rounded-3xl p-6 sm:p-7 border border-emerald-200/50 shadow-2xs flex flex-col justify-between space-y-4">
               <div className="space-y-3">

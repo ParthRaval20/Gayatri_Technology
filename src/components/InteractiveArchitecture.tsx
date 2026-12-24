@@ -220,7 +220,7 @@ export default function InteractiveArchitecture() {
 
       <div className="screen-container">
         {/* Section Header */}
-        <div className="max-w-3xl mb-10 sm:mb-12 scroll-reveal">
+        <div data-motion="rise" className="max-w-3xl mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#091C0F] text-white text-xs font-semibold shadow-2xs mb-3">
             <Terminal className="w-3.5 h-3.5 text-[#86EFAC]" />
             <span className="font-mono uppercase tracking-wider">System Architecture &amp; Workflow Inspection</span>
@@ -234,13 +234,13 @@ export default function InteractiveArchitecture() {
         </div>
 
         {/* Mobile Swipe Hint */}
-        <div className="flex sm:hidden items-center justify-between text-xs text-accent font-semibold mb-2.5 px-1 scroll-reveal">
+        <div className="flex sm:hidden items-center justify-between text-xs text-accent font-semibold mb-2.5 px-1">
           <span>← Swipe tabs to switch systems →</span>
           <span className="font-mono text-muted text-[11px]">3 Systems</span>
         </div>
 
         {/* Interactive Tab Switcher */}
-        <div className="flex overflow-x-auto no-scrollbar items-center gap-2 sm:gap-3 p-1.5 bg-paper-2 rounded-2xl mb-8 -mx-4 px-4 sm:mx-0 sm:px-1.5 sm:flex-wrap max-w-full sm:max-w-fit border border-rule scroll-reveal delay-100">
+        <div className="flex overflow-x-auto no-scrollbar items-center gap-2 sm:gap-3 p-1.5 bg-paper-2 rounded-2xl mb-8 -mx-4 px-4 sm:mx-0 sm:px-1.5 sm:flex-wrap max-w-full sm:max-w-fit border border-rule">
           {architectureSystems.map((sys) => {
             const isActive = activeTab === sys.id;
             return (
@@ -268,7 +268,7 @@ export default function InteractiveArchitecture() {
         </div>
 
         {/* Active Architecture Display Canvas */}
-        <div key={activeTab} className="bg-paper rounded-2xl sm:rounded-3xl border border-rule shadow-sm overflow-hidden animate-scale-in scroll-reveal delay-150">
+        <div key={activeTab} data-motion="panel" className="bg-paper rounded-2xl sm:rounded-3xl border border-rule shadow-sm overflow-hidden">
           {/* Top Banner Meta */}
           <div className="p-4 sm:p-6 sm:p-8 bg-ink text-white border-b border-rule-dark">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">

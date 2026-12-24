@@ -6,6 +6,8 @@ import RealProblemsSection from "@/components/RealProblemsSection";
 import ServicesSection from "@/components/ServicesSection";
 import SolutionsBento from "@/components/SolutionsBento";
 import PortfolioSection from "@/components/PortfolioSection";
+import ClientRibbon from "@/components/ClientRibbon";
+import { getReviews } from "@/lib/get-reviews";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import WhyChooseUsSection from "@/components/WhyChooseUsSection";
 import KnowledgePreviewSection from "@/components/KnowledgePreviewSection";
@@ -17,9 +19,13 @@ import {
   siteConfig,
   createPageMetadata,
   getHomePageSchema,
-  getTestimonialsSchema,
+  getPortfolioSoftwareSchema,
   getFaqSchema,
 } from "@/lib/seo";
+
+// Regenerate the public HTML on traffic. OAuth requests themselves are never cached.
+export const dynamic = "force-static";
+export const revalidate = 900;
 
 export const metadata: Metadata = createPageMetadata({
   title: siteConfig.defaultTitle,
@@ -52,30 +58,32 @@ const homepageFaqs = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
   const homePageSchema = getHomePageSchema();
-  const testimonialsSchema = getTestimonialsSchema();
+  const softwareSchema = getPortfolioSoftwareSchema();
+  const feed = await getReviews();
   const faqSchema = getFaqSchema(homepageFaqs);
 
   return (
     <div className="flex min-h-screen min-h-[100dvh] flex-col bg-paper overflow-x-clip w-full">
       <JsonLd data={homePageSchema} id="homepage-webpage-schema" />
-      <JsonLd data={testimonialsSchema} id="testimonials-schema" />
+      <JsonLd data={softwareSchema} id="software-schema" />
       <JsonLd data={faqSchema} id="homepage-faq-schema" />
       <Navbar />
       <main className="flex-1 w-full overflow-x-clip">
         <HeroSection />
+        <ClientRibbon />
         <TrustValueStrip />
         <RealProblemsSection />
-        <PortfolioSection />
+        <PortfolioSection reviews={feed.reviews} />
         <SolutionsBento />
         <ServicesSection />
-        <TestimonialsSection />
+        <TestimonialsSection feed={feed} />
         <WhyChooseUsSection />
         <KnowledgePreviewSection />
 
         {/* Home Page Synchronized FAQ Section (AEO Standard) */}
-        <section className="scroll-section py-14 sm:py-20 bg-paper border-b border-rule">
+        <section className="py-14 sm:py-20 bg-paper border-b border-rule">
           <div className="screen-container max-w-4xl mx-auto">
             <div className="mb-10 text-left">
               <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">

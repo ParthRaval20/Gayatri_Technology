@@ -110,10 +110,10 @@ export default function SolutionsBento() {
   const currentModule = modules.find((m) => m.id === activeTab) || modules[0];
 
   return (
-    <section id="solutions" className="scroll-section py-16 sm:py-20 lg:py-24 bg-paper-2 border-b border-rule overflow-hidden">
+    <section id="solutions" className="py-16 sm:py-20 lg:py-24 bg-paper-2 border-b border-rule overflow-hidden">
       <div className="screen-container">
         {/* Section Header */}
-        <div className="max-w-3xl mb-6 sm:mb-12 scroll-reveal">
+        <div data-motion="rise" className="max-w-3xl mb-6 sm:mb-12">
           <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
             INTERACTIVE SYSTEM SHOWCASE &bull; 5 DEPLOYED WORKFLOW MODULES
           </span>
@@ -126,13 +126,13 @@ export default function SolutionsBento() {
         </div>
 
         {/* Mobile Swipe Hint */}
-        <div className="flex sm:hidden items-center justify-between text-xs text-accent font-semibold mb-2.5 px-1 scroll-reveal">
+        <div className="flex sm:hidden items-center justify-between text-xs text-accent font-semibold mb-2.5 px-1">
           <span>&larr; Swipe to switch modules &rarr;</span>
           <span className="text-muted font-mono text-[11px]">5 modules</span>
         </div>
 
         {/* Horizontal Tab Bar */}
-        <div className="flex overflow-x-auto no-scrollbar gap-2 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap mb-6 sm:mb-8 scroll-reveal delay-100">
+        <div className="flex overflow-x-auto no-scrollbar gap-2 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap mb-6 sm:mb-8">
           {modules.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -156,7 +156,8 @@ export default function SolutionsBento() {
         {/* Tab Showcase Card: 1 Real Screenshot + 3 Bullet Points */}
         <div
           key={activeTab}
-          className="bg-paper rounded-2xl sm:rounded-3xl border border-rule shadow-sm p-4 sm:p-7 md:p-10 motion-safe:animate-fade-in motion-reduce:animate-none scroll-reveal-scale delay-150"
+          data-motion="panel"
+          className="bg-paper rounded-2xl sm:rounded-3xl border border-rule shadow-sm p-4 sm:p-7 md:p-10"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
             {/* Left Column: Real UI Screenshot in Phone Frame */}

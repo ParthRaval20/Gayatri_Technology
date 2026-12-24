@@ -75,7 +75,7 @@ export default function DemosPage() {
           <div className="screen-container">
             <div className="max-w-3xl space-y-3 sm:space-y-4">
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#DCFCE7] border border-emerald-200">
-                <span className="w-2 h-2 rounded-full bg-[#00875A] animate-pulse shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#00875A] shrink-0" />
                 <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#00875A]">
                   HAND-CODED PROTOTYPES &bull; INTERACT BEFORE YOU COMMIT
                 </span>
@@ -125,7 +125,7 @@ export default function DemosPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
               {/* Card 1: Real Lighthouse 100/100 Gauge & Core Web Vitals */}
               <div className="p-4 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col justify-between space-y-4 sm:space-y-5 hover:border-slate-300 transition-colors">
                 <div className="space-y-4">
@@ -283,7 +283,7 @@ export default function DemosPage() {
         </section>
 
         {/* Synchronized FAQ Section (AEO Standards & Zero-Click Snippets) */}
-        <section className="scroll-section py-12 sm:py-16 lg:py-20 bg-white border-t border-[#E2E8F0]">
+        <section className="py-12 sm:py-16 lg:py-20 bg-white border-t border-[#E2E8F0]">
           <div className="screen-container max-w-4xl mx-auto">
             <div className="mb-10 text-left">
               <span className="text-[#00875A] font-bold text-xs uppercase tracking-wider block mb-2 font-mono">

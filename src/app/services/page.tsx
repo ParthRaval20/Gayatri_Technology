@@ -212,7 +212,7 @@ export default function ServicesPage() {
 
       <main className="flex-1">
         {/* Architectural Header - Centered with Engineering Grid Texture */}
-        <section className="scroll-section relative pt-12 pb-14 sm:pt-16 sm:pb-20 bg-paper border-b border-rule overflow-hidden">
+        <section className="relative pt-12 pb-14 sm:pt-16 sm:pb-20 bg-paper border-b border-rule overflow-hidden">
           {/* Subtle Engineering Grid Background with Radial Edge Fade */}
           <div
             className="absolute inset-0 pointer-events-none select-none"
@@ -230,7 +230,7 @@ export default function ServicesPage() {
           </div>
 
           <div className="screen-container relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center scroll-reveal">
+            <div data-motion="rise" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Column: Left-Aligned Editorial Architecture (Col 1-7/8) */}
               <div className="lg:col-span-7 xl:col-span-8 text-left space-y-5 sm:space-y-6">
                 {/* Eyebrow Pill */}
@@ -283,7 +283,7 @@ export default function ServicesPage() {
                   {/* Card Header Rail */}
                   <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-rule">
                     <div className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-wider uppercase text-muted">
-                      <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-accent" />
                       <span>DEPLOYMENT SPEC SHEET</span>
                     </div>
                     <span className="font-mono text-[10px] font-semibold text-accent bg-accent/10 border border-accent/20 px-2 py-0.5 rounded">
@@ -344,7 +344,7 @@ export default function ServicesPage() {
         </section>
 
         {/* Detailed Services Grid (With Buyer-Relevant Delivery Specs) */}
-        <section className="scroll-section py-10 sm:py-14 lg:py-18 bg-paper-2 border-b border-rule overflow-hidden">
+        <section className="py-10 sm:py-14 lg:py-18 bg-paper-2 border-b border-rule overflow-hidden">
           <div className="screen-container">
             <div className="max-w-3xl mb-8 sm:mb-10">
               <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
@@ -366,16 +366,16 @@ export default function ServicesPage() {
 
             <div
               id="services-card-slider"
+              data-motion="cards"
               className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar pb-4 md:pb-0 items-stretch"
             >
-              {detailedServices.map((service, idx) => {
+              {detailedServices.map((service) => {
                 const Icon = service.icon;
-                const delayClass = (idx % 3) === 1 ? "delay-100" : (idx % 3) === 2 ? "delay-200" : "";
                 return (
                   <div
                     key={service.id}
                     id={service.id}
-                    className={`scroll-popup ${delayClass} w-[88vw] max-w-[360px] md:w-auto shrink-0 md:shrink snap-center md:snap-align-none bg-paper rounded-2xl p-5 sm:p-7 sm:p-8 border border-rule hover:border-accent-light/70 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between group`}
+                    className="w-[88vw] max-w-[360px] md:w-auto shrink-0 md:shrink snap-center md:snap-align-none bg-paper rounded-2xl p-5 sm:p-7 sm:p-8 border border-rule hover:border-accent-light/70 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between group"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-5">
@@ -461,7 +461,7 @@ export default function ServicesPage() {
         <TechStackSection />
 
         {/* AEO / GEO Architectural Comparison Matrix Section */}
-        <section className="scroll-section py-14 sm:py-20 bg-paper-2 border-t border-rule overflow-hidden">
+        <section className="py-14 sm:py-20 bg-paper-2 border-t border-rule overflow-hidden">
           <div className="screen-container">
             <div className="max-w-3xl mb-8 sm:mb-12">
               <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
@@ -608,7 +608,7 @@ export default function ServicesPage() {
         </section>
 
         {/* FAQ Section */}
-        <section className="scroll-section py-12 sm:py-16 lg:py-20 bg-paper border-y border-rule">
+        <section className="py-12 sm:py-16 lg:py-20 bg-paper border-y border-rule">
           <div className="screen-container max-w-4xl mx-auto">
             <div className="mb-10">
               <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">

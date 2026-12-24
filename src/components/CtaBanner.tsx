@@ -7,9 +7,9 @@ import { siteConfig } from "@/lib/seo";
 
 export default function CtaBanner() {
   return (
-    <section className="scroll-section py-12 sm:py-16 bg-paper-2">
+    <section className="py-12 sm:py-16 bg-paper-2">
       <div className="screen-container">
-        <div className="bg-ink text-rule rounded-2xl sm:rounded-3xl p-5 sm:p-10 lg:p-14 shadow-lg relative overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8 border border-rule-dark scroll-reveal-scale">
+        <div data-motion="panel" className="bg-ink text-rule rounded-2xl sm:rounded-3xl p-5 sm:p-10 lg:p-14 shadow-lg relative overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8 border border-rule-dark">
           <div className="max-w-2xl space-y-2">
             <span className="text-accent-mint font-bold text-xs uppercase tracking-wider block font-mono">
               LET&apos;S TALK

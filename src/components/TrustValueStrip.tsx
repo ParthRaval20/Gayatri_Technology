@@ -33,9 +33,9 @@ const valueProps = [
 
 export default function TrustValueStrip() {
   return (
-    <section className="scroll-section bg-paper py-8 sm:py-12 border-b border-rule shadow-xs">
+    <section className="bg-paper py-8 sm:py-12 border-b border-rule shadow-xs">
       <div className="screen-container">
-        <div className="text-center mb-6 sm:mb-8 scroll-reveal max-w-2xl mx-auto space-y-1.5">
+        <div data-motion="rise" className="text-center mb-6 sm:mb-8 max-w-2xl mx-auto space-y-1.5">
           <span className="text-accent font-bold text-xs uppercase tracking-wider block font-mono">
             THE GAYATRI STANDARD &bull; DIRECT RESPONSIBILITY
           </span>
@@ -47,14 +47,13 @@ export default function TrustValueStrip() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 min-[340px]:grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4 md:gap-5 text-center">
+        <div data-motion="cards" className="grid grid-cols-1 min-[340px]:grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4 md:gap-5 text-center">
           {valueProps.map((item, idx) => {
             const Icon = item.icon;
-            const delayClass = idx === 1 ? "delay-100" : idx === 2 ? "delay-200" : idx === 3 ? "delay-300" : idx === 4 ? "delay-400" : "";
             return (
               <div
                 key={idx}
-                className={`scroll-reveal ${delayClass} flex flex-col items-center gap-2 p-3 sm:p-3.5 rounded-xl bg-paper-2 border border-rule hover:border-accent-light/50 hover:bg-emerald-50/50 hover:-translate-y-0.5 transition-colors motion-safe:transition-transform motion-reduce:transform-none duration-200 group ${
+                className={`flex flex-col items-center gap-2 p-3 sm:p-3.5 rounded-xl bg-paper-2 border border-rule hover:border-accent-light/50 hover:bg-emerald-50/50 hover:-translate-y-0.5 transition-colors motion-safe:transition-transform motion-reduce:transform-none duration-200 group ${
                   idx === 4 ? "min-[340px]:col-span-2 md:col-span-1" : ""
                 }`}
               >

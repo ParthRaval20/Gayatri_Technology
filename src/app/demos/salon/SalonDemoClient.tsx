@@ -354,7 +354,7 @@ export default function SalonDemoClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div data-motion="cards" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {SERVICES.map((srv) => (
               <div
                 key={srv.id}
@@ -496,7 +496,7 @@ export default function SalonDemoClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {STYLISTS.map((st) => (
               <div
                 key={st.id}
@@ -620,7 +620,7 @@ export default function SalonDemoClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+          <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
             {PACKAGES.map((pkg) => (
               <div
                 key={pkg.id}
@@ -689,7 +689,7 @@ export default function SalonDemoClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {REVIEWS.map((rev, rIdx) => (
               <div
                 key={rIdx}
@@ -726,7 +726,7 @@ export default function SalonDemoClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div data-motion="cards" className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             {GALLERY_IMAGES.map((img, idx) => (
               <div
                 key={idx}

@@ -9,10 +9,11 @@ export interface ProjectScreenshot {
 }
 
 export type ProjectSector =
+  | "FREIGHT & LOGISTICS"
+  | "CALIBRATION SERVICES"
   | "METALS & MANUFACTURING"
   | "ENTERPRISE MOBILITY & ERP"
-  | "INSTITUTIONAL & TRUST ERP"
-  | "CREATIVE & DIGITAL PRODUCTION";
+  | "INSTITUTIONAL & TRUST ERP";
 
 export type ProjectRelationship =
   | "Client Project"
@@ -25,6 +26,7 @@ export interface CaseStudy {
   sector: ProjectSector;
   title: string;
   shortLabel?: string;
+  cover?: { src: string; alt: string; location: string };
   tagline: string;
   problem: string;
   existingWorkflow: string;
@@ -43,13 +45,6 @@ export interface CaseStudy {
     value: string;
     label: string;
   }[];
-  testimonial?: {
-    name: string;
-    fullName: string;
-    role: string;
-    quote: string;
-    rating: number;
-  };
 }
 
 export const gayatriAppScreenshots: ProjectScreenshot[] = [
@@ -168,6 +163,77 @@ export const brahmSamajScreenshots: ProjectScreenshot[] = [
 
 export const caseStudies: CaseStudy[] = [
   {
+    sysCode: "VEDANT-LOGISTICS",
+    relationship: "Client Project",
+    sector: "FREIGHT & LOGISTICS",
+    title: "Vedant Logistics",
+    cover: {
+      src: "/portfolio/vedant-logistics/haulage.webp",
+      alt: "Vedant Logistics truck hauling a shipping container",
+      location: "Rajkot, India",
+    },
+    tagline: "A freight planning website that helps shippers compare cargo options and prepare a quote request.",
+    problem:
+      "A shipper with a few pallets needs different information from an exporter moving oversized machinery. Both need to know which service fits and what details to send the freight team.",
+    existingWorkflow:
+      "To request a quote, a shipper needs to describe the route, cargo and handling requirements in an email.",
+    whatWeBuilt:
+      "We connected service pages, a 3D cargo planner and a map of Indian freight gateways to one enquiry form. The form carries the selected service into the request.",
+    keyFeatures: [
+      "Compare a full container, shared space and oversized cargo in the interactive planner.",
+      "Find seaports, air cargo terminals and an inland depot on the gateway map.",
+      "Enter the route and cargo details, then review the email draft before sending it to Vedant.",
+    ],
+    deliveredFunctionality:
+      "A shipper can move from comparing freight options to a ready-to-send enquiry with the service, route and cargo details in one place.",
+    tech: "Next.js • TypeScript • Three.js • GSAP",
+    techBadges: ["Next.js", "TypeScript", "Three.js", "GSAP"],
+    url: "https://vedantlogistics.co.in/",
+    badge: "CLIENT PROJECT • LIVE",
+    isLive: true,
+    type: "web",
+    category: "web",
+    highlightMetrics: [
+      { value: "5", label: "Freight services" },
+      { value: "6", label: "Indian gateways" },
+    ],
+  },
+  {
+    sysCode: "CALIPRO-CALIBRATION",
+    relationship: "Client Project",
+    sector: "CALIBRATION SERVICES",
+    title: "CaliPro Calibration Solutions",
+    cover: {
+      src: "/portfolio/calipro-calibration/electrical-instruments.jpg",
+      alt: "Electrical calibration instruments on a laboratory bench",
+      location: "Australia",
+    },
+    tagline: "A searchable instrument directory and quote form, with a content editor for the calibration team.",
+    problem:
+      "A customer may know they need a multimeter calibrated without knowing which service to choose. The laboratory also needs the instrument count and timing to prepare a quote.",
+    existingWorkflow:
+      "Customers identify the instrument, check the service specifications and tell the laboratory how many units they need calibrated and when.",
+    whatWeBuilt:
+      "We built a directory that customers can search by instrument. A quote form carries the service, quantity and turnaround into the enquiry. Staff can update specifications, photos and FAQs in a private editor.",
+    keyFeatures: [
+      "Search for an instrument or browse six categories, from electrical testing to biomedical equipment.",
+      "Enter the number of instruments and choose standard or express turnaround.",
+      "Check the prefilled details, submit the enquiry and receive a reference number for follow-up.",
+    ],
+    deliveredFunctionality:
+      "Customers enter their quote details once. The laboratory receives a numbered enquiry, and staff can keep instrument listings current without changing code.",
+    tech: "Next.js • TypeScript • Tailwind CSS • Supabase",
+    techBadges: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+    badge: "CLIENT PROJECT • WEBSITE & CMS",
+    isLive: false,
+    type: "web",
+    category: "web",
+    highlightMetrics: [
+      { value: "6", label: "Service categories" },
+      { value: "2", label: "Turnaround options" },
+    ],
+  },
+  {
     sysCode: "GAYATRI-STEEL-APP",
     relationship: "Client Project",
     sector: "ENTERPRISE MOBILITY & ERP",
@@ -201,14 +267,6 @@ export const caseStudies: CaseStudy[] = [
       { value: "<30s", label: "Challan Generation" },
       { value: "0", label: "Handwritten Errors" },
     ],
-    testimonial: {
-      name: "Kaushik Patel",
-      fullName: "Kaushik Patel",
-      role: "Operations Partner & Dispatch Head, Gayatri Steel Group",
-      quote:
-        "Our supervisors calculate bar weights and generate delivery challans on their phones in 20-30 seconds. Trucks don't wait in line anymore.",
-      rating: 5,
-    },
   },
   {
     sysCode: "BRAHM-SAMAJ-ERP",
@@ -245,14 +303,6 @@ export const caseStudies: CaseStudy[] = [
       { value: "Bilingual", label: "Gujarati & English" },
       { value: "0", label: "Cloud Lock-in Dependencies" },
     ],
-    testimonial: {
-      name: "Vishnu Vyas",
-      fullName: "Vishnu Vyas",
-      role: "Trustee & General Secretary, Shree Samast Gujarat Brahm Samaj",
-      quote:
-        "Entering a member, recording the ₹500 receipt, and printing an official photo ID card happens in under a minute in Gujarati right on our office computer.",
-      rating: 5,
-    },
   },
   {
     sysCode: "GAYATRI-STEEL-WEB",
@@ -288,71 +338,29 @@ export const caseStudies: CaseStudy[] = [
       { value: "100%", label: "Mobile Responsive" },
       { value: "<1s", label: "Page Load Time" },
     ],
-    testimonial: {
-      name: "Vaibhav Mehta",
-      fullName: "Vaibhav Mehta",
-      role: "Commercial & Sales Lead, Gayatri Steel Group",
-      quote:
-        "Buyers browse 28+ grades with chemical specs on their phones and send exact inquiries on WhatsApp with one click. Saves us hours of phone calls every day.",
-      rating: 5,
-    },
-  },
-  {
-    sysCode: "TDR-STUDIO-FORGE",
-    relationship: "Client Project",
-    sector: "CREATIVE & DIGITAL PRODUCTION",
-    title: "The Divine Roar Studio",
-    shortLabel: "DIVINE ROAR",
-    tagline: "High-Performance Interactive Agency Web Platform",
-    problem:
-      "A creative media studio needed an authoritative web platform showcasing high-fidelity production work without heavy loading delays or mobile stutters.",
-    existingWorkflow:
-      "Relying on standard video portfolios that took 10+ seconds to buffer on mobile devices.",
-    whatWeBuilt:
-      "A custom interactive web platform featuring optimized WebGL canvas effects, rapid media delivery pipelines, and fluid page micro-interactions.",
-    keyFeatures: [
-      "Custom 3D canvas and WebGL interactive shaders",
-      "Lightning-fast media streaming and responsive asset delivery",
-      "Client inquiry pipeline connected to lead notifications",
-    ],
-    deliveredFunctionality:
-      "Instant-loading portfolio experience with smooth high-frame-rate visual storytelling across mobile and desktop devices.",
-    tech: "React • Canvas & 3D • Tailwind CSS • Vite",
-    techBadges: ["React", "WebGL / Canvas", "Tailwind CSS", "Vite", "Edge Streaming"],
-    url: "https://tdrstudio.vercel.app/",
-    badge: "CLIENT PROJECT • LIVE",
-    isLive: true,
-    type: "web",
-    category: "web",
-    highlightMetrics: [
-      { value: "60 FPS", label: "Canvas Frame Rate" },
-      { value: "<800ms", label: "Initial Interactive" },
-      { value: "100%", label: "Cross-Device Fluidity" },
-      { value: "Global", label: "CDN Edge Delivery" },
-    ],
   },
 ];
 
 export const portfolioMetrics = [
   {
-    metric: "4",
-    label: "Production Deployments",
-    sub: "Enterprise ERPs, mobile suites & commercial platforms",
+    metric: String(caseStudies.length),
+    label: "Client Projects",
+    sub: "India and Australia",
   },
   {
-    metric: "12+",
-    label: "Verified Software Screens",
-    sub: "Authentic production UIs across industrial & institutional systems",
+    metric: String(caseStudies.filter((study) => study.category === "web").length),
+    label: "Business Websites",
+    sub: "Freight, calibration and steel",
   },
   {
-    metric: "28+",
-    label: "Industrial Grades & Standards",
-    sub: "Chemical formulas, carbon ratios & physical tolerances",
+    metric: String(caseStudies.filter((study) => study.category === "erp").length),
+    label: "ERP Systems",
+    sub: "Mobile and desktop",
   },
   {
-    metric: "100%",
-    label: "Built For Actual Workflow",
-    sub: "Zero generic templates — engineered for factory floor, trust office & dispatch",
+    metric: String(caseStudies.reduce((count, study) => count + (study.screenshots?.length ?? 0), 0)),
+    label: "Software Screens",
+    sub: "Explore the ERP interfaces",
   },
 ];
 

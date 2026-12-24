@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { preferredScrollBehavior } from "@/lib/motion-preference";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -17,22 +18,34 @@ import {
   ChevronUp,
   Layers,
   Monitor,
-  Star,
 } from "lucide-react";
 import {
   caseStudies,
   gayatriAppScreenshots,
   brahmSamajScreenshots,
-  ProjectScreenshot,
+  type CaseStudy,
+  type ProjectScreenshot,
 } from "@/lib/portfolio";
 import SwipeNavControls from "./SwipeNavControls";
+import ProjectReview from "./ProjectReview";
+import WebsiteCaseStudy from "./WebsiteCaseStudy";
+import type { Review } from "@/lib/testimonials";
+
+const categories = [
+  { id: "all", label: "All Projects", short: "All" },
+  { id: "erp", label: "Enterprise ERP", short: "ERP" },
+  { id: "web", label: "Commercial Web", short: "Web" },
+] as const;
+
+const cardLayout = "w-[88vw] max-w-[360px] sm:w-[380px] md:w-auto md:max-w-none md:min-w-0 snap-center shrink-0 md:shrink";
 
 interface PortfolioSectionProps {
   hideHeader?: boolean;
+  reviews: Review[];
 }
 
-export default function PortfolioSection({ hideHeader = false }: PortfolioSectionProps) {
-  const [selectedCategory, setSelectedCategory] = useState<"all" | "erp" | "web">("all");
+export default function PortfolioSection({ hideHeader = false, reviews }: PortfolioSectionProps) {
+  const [selectedCategory, setSelectedCategory] = useState<CaseStudy["category"]>("all");
   const [expandedCode, setExpandedCode] = useState<string | null>(null);
   const [activeProjectScreenshots, setActiveProjectScreenshots] = useState<ProjectScreenshot[]>(gayatriAppScreenshots);
   const [activeProjectTitle, setActiveProjectTitle] = useState<string>("Gayatri Steel Operations Suite");
@@ -42,6 +55,14 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
   const [touchEndX, setTouchEndX] = useState<number | null>(null);
   const thumbnailContainerRef = React.useRef<HTMLDivElement>(null);
   const modalScrollRef = React.useRef<HTMLDivElement>(null);
+  const sliderRef = React.useRef<HTMLDivElement>(null);
+
+  const selectCategory = (category: CaseStudy["category"]) => {
+    if (category === selectedCategory) return;
+    setSelectedCategory(category);
+    setExpandedCode(null);
+    sliderRef.current?.scrollTo({ left: 0 });
+  };
 
   const toggleExpandCode = (code: string) => {
     setExpandedCode((prev) => (prev === code ? null : code));
@@ -79,11 +100,17 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
     return item.category === selectedCategory;
   });
 
-  const activeCaseStudy = caseStudies.find(
-    (item) =>
-      item.title.toLowerCase().includes(activeProjectTitle.toLowerCase().slice(0, 10)) ||
-      (item.screenshots && item.screenshots === activeProjectScreenshots)
-  );
+  // Review links can open a project beyond the first visible mobile card.
+  const expandedIndex = filteredCaseStudies.findIndex((study) => study.sysCode === expandedCode);
+  React.useEffect(() => {
+    const slider = sliderRef.current;
+    if (!slider || expandedIndex < 0 || slider.scrollWidth <= slider.clientWidth) return;
+    const card = slider.children[expandedIndex] as HTMLElement;
+    slider.scrollTo({ left: card.offsetLeft - (slider.clientWidth - card.offsetWidth) / 2 });
+  }, [expandedIndex]);
+
+  const activeCaseStudy = caseStudies.find((item) => item.screenshots === activeProjectScreenshots);
+  const activeReview = activeCaseStudy && reviews.find((review) => review.project === activeCaseStudy.sysCode);
 
   const openScreenshotModal = (
     screenshots: ProjectScreenshot[],
@@ -144,7 +171,7 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
     if (!container) return;
     const activeThumb = container.children[activeScreenshotIdx] as HTMLElement;
     if (activeThumb) {
-      activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      activeThumb.scrollIntoView({ behavior: preferredScrollBehavior(), inline: "center", block: "nearest" });
     }
   }, [activeScreenshotIdx]);
 
@@ -182,23 +209,23 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
   }, [activeScreenshotIdx]);
 
   return (
-    <section id="portfolio" className="scroll-section py-16 sm:py-20 lg:py-24 bg-paper border-y border-rule relative overflow-hidden">
+    <section id="portfolio" className={`bg-paper border-y border-rule relative overflow-clip ${hideHeader ? "pt-2 pb-14" : "py-16 sm:py-20 lg:py-24"}`}>
       <div className="screen-container">
         {/* Section Header */}
         {hideHeader ? (
-          <h2 className="sr-only">Production Software &amp; ERP Case Studies</h2>
+          <h2 className="sr-only">Software &amp; Website Case Studies</h2>
         ) : (
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 scroll-reveal">
+          <div data-motion="rise" className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12">
             <div>
               <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
-                PRODUCTION DEPLOYMENTS &bull; 4 REAL-WORLD INDUSTRIAL CASE STUDIES
+                CLIENT PROJECTS &bull; {caseStudies.length} CASE STUDIES
               </span>
               <h2 className="text-[length:var(--text-section)] tracking-[var(--tracking-display)] leading-[1.12] font-bold text-ink tracking-tight font-display">
                 Real Work That Solves Business Problems
               </h2>
               <p className="text-muted text-xs sm:text-sm md:text-base mt-2 max-w-xl">
-                Authentic software and web platforms built for businesses in Gujarat. Inspect actual screens,
-                problem breakdowns, and delivered functionality.
+                See how clients in India and Australia handle freight quotes, calibration requests,
+                steel orders and community records.
               </p>
             </div>
             <Link
@@ -212,66 +239,65 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
         )}
 
         {/* Sticky Filter Tabs & Category Bar */}
-        <div className="sticky top-16 md:top-20 z-30 bg-paper/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 mb-8 border-b border-rule shadow-xs flex flex-wrap items-center justify-between gap-3 transition-colors">
-          <div className="flex overflow-x-auto sm:flex-wrap items-center gap-1.5 sm:gap-2 p-1 bg-paper-2 rounded-xl border border-rule no-scrollbar max-w-full">
-            <button
-              onClick={() => setSelectedCategory("all")}
-              className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer shrink-0 min-h-[36px] focus-visible:outline-2 focus-visible:outline-accent ${
-                selectedCategory === "all"
-                  ? "bg-ink text-white shadow-xs"
-                  : "text-ink-2 hover:text-ink"
-              }`}
-            >
-              All Projects ({caseStudies.length})
-            </button>
-            <button
-              onClick={() => setSelectedCategory("erp")}
-              className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer shrink-0 min-h-[36px] focus-visible:outline-2 focus-visible:outline-accent ${
-                selectedCategory === "erp"
-                  ? "bg-ink text-white shadow-xs"
-                  : "text-ink-2 hover:text-ink"
-              }`}
-            >
-              Enterprise ERP ({caseStudies.filter((c) => c.type === "erp").length})
-            </button>
-            <button
-              onClick={() => setSelectedCategory("web")}
-              className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer shrink-0 min-h-[36px] focus-visible:outline-2 focus-visible:outline-accent ${
-                selectedCategory === "web"
-                  ? "bg-ink text-white shadow-xs"
-                  : "text-ink-2 hover:text-ink"
-              }`}
-            >
-              Commercial Web ({caseStudies.filter((c) => c.type === "web").length})
-            </button>
+        <div className="md:sticky md:top-20 z-30 bg-paper/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 mb-4 md:mb-6 border-b border-rule shadow-xs flex flex-wrap items-center justify-between gap-3 transition-colors">
+          <div role="group" aria-label="Filter case studies" className="flex w-full items-center gap-1.5 rounded-xl border border-rule bg-paper-2 p-1 sm:w-auto sm:gap-2">
+            {categories.map(({ id, label, short }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={selectedCategory === id}
+                onClick={() => selectCategory(id)}
+                className="min-h-11 flex-1 cursor-pointer rounded-lg px-2 py-1.5 text-xs font-bold whitespace-nowrap text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-accent aria-pressed:bg-ink aria-pressed:text-white aria-pressed:shadow-xs sm:px-3.5"
+              >
+                <span className="sm:hidden">{short}</span>
+                <span className="hidden sm:inline">{label}</span>
+                {" "}({id === "all" ? caseStudies.length : caseStudies.filter((study) => study.category === id).length})
+              </button>
+            ))}
           </div>
 
           <div className="hidden sm:flex items-center gap-2 text-xs text-muted">
-            <span className="w-2 h-2 rounded-full bg-accent-light motion-safe:animate-pulse motion-reduce:animate-none" />
-            <span>4 production systems documented</span>
+            <span className="w-2 h-2 rounded-full bg-accent-light" />
+            <span>{filteredCaseStudies.length} of {caseStudies.length} projects</span>
           </div>
         </div>
 
         {/* Mobile Swipe Hint */}
-        <div className="flex md:hidden items-center justify-between text-xs text-accent font-semibold mb-3 px-1 scroll-reveal">
-          <span>&larr; Swipe horizontally to view case studies &rarr;</span>
-          <span className="text-muted font-mono text-[11px]">{filteredCaseStudies.length} deployments</span>
+        <div className="flex md:hidden items-center justify-between text-xs text-accent font-semibold mb-3 px-1">
+          <span>&larr; Swipe for more projects &rarr;</span>
+          <span className="text-muted font-mono text-[11px]">{filteredCaseStudies.length} projects</span>
         </div>
 
         {/* Case Studies Card Grid */}
         <div
           id="portfolio-card-slider"
-          className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar pb-3 md:pb-0 items-start scroll-reveal delay-150"
+          ref={sliderRef}
+          data-motion="cards"
+          className="relative flex md:grid overflow-x-auto md:overflow-visible [overflow-anchor:none] snap-x snap-mandatory gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-6 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar pb-3 md:pb-0 items-start"
         >
-          {filteredCaseStudies.map((item, idx) => {
+          {filteredCaseStudies.map((item) => {
+            const review = reviews.find((entry) => entry.project === item.sysCode);
             const isExpanded = expandedCode === item.sysCode;
+            if (item.cover) {
+              return (
+                <WebsiteCaseStudy
+                  key={item.sysCode}
+                  study={item}
+                  cover={item.cover}
+                  review={review}
+                  expanded={isExpanded}
+                  onToggle={() => toggleExpandCode(item.sysCode)}
+                  className={`${cardLayout} ${selectedCategory === "web" ? "lg:col-span-2" : "lg:col-span-3"} ${expandedCode ? "" : "md:self-stretch"}`}
+                />
+              );
+            }
 
             return (
               <article
-                key={idx}
+                key={item.sysCode}
                 onClick={() => toggleExpandCode(item.sysCode)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
+                  if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
                     e.preventDefault();
                     toggleExpandCode(item.sysCode);
                   }
@@ -279,7 +305,7 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
                 role="button"
                 tabIndex={0}
                 aria-expanded={isExpanded}
-                className={`w-[88vw] max-w-[360px] sm:w-[380px] md:w-auto md:min-w-0 snap-center rounded-2xl border overflow-hidden flex flex-col justify-between transition-colors duration-200 group shrink-0 md:shrink cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-accent ${
+                className={`${cardLayout} ${selectedCategory === "erp" ? "lg:col-span-3" : "lg:col-span-2"} rounded-2xl border overflow-hidden flex flex-col justify-between transition-colors duration-200 group cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-accent ${
                   isExpanded
                     ? "border-accent shadow-lg ring-1 ring-accent/30 bg-paper h-auto min-h-[515px] sm:min-h-[520px]"
                     : "bg-paper-2 border-rule shadow-xs hover:border-accent hover:shadow-md hover:bg-paper h-[515px] sm:h-[520px]"
@@ -305,7 +331,7 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
                     <div className="flex items-center gap-2">
                       {item.isLive && (
                         <span className="flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rule-dark text-accent-mint border border-emerald-900">
-                          <span className="w-1.5 h-1.5 rounded-full bg-accent-light motion-safe:animate-pulse motion-reduce:animate-none"></span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-accent-light"></span>
                           LIVE
                         </span>
                       )}
@@ -492,7 +518,7 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
 
                             <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-[10px] text-slate-400 h-6">
                               <span className="flex items-center gap-1.5 text-accent-mint font-medium">
-                                <span className="w-1.5 h-1.5 rounded-full bg-accent-light motion-safe:animate-pulse motion-reduce:animate-none"></span>
+                                <span className="w-1.5 h-1.5 rounded-full bg-accent-light"></span>
                                 Shop-Floor Ready
                               </span>
                               <button
@@ -561,7 +587,7 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
 
                             <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-[10px] text-slate-400 h-6">
                               <span className="flex items-center gap-1.5 text-amber-400 font-medium">
-                                <span className="w-1.5 h-1.5 rounded-full bg-accent-light motion-safe:animate-pulse motion-reduce:animate-none"></span>
+                                <span className="w-1.5 h-1.5 rounded-full bg-accent-light"></span>
                                 Online · v1.0 Live
                               </span>
                               <button
@@ -624,58 +650,10 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
 
                             <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-[10px] text-slate-400 h-6">
                               <span className="flex items-center gap-1.5 text-accent-mint font-medium">
-                                <span className="w-1.5 h-1.5 rounded-full bg-accent-light motion-safe:animate-pulse motion-reduce:animate-none"></span>
+                                <span className="w-1.5 h-1.5 rounded-full bg-accent-light"></span>
                                 Production Ready
                               </span>
                               <span>Multi-Facility Sync</span>
-                            </div>
-                          </div>
-                        )}
-
-                        {item.sysCode === "TDR-STUDIO-FORGE" && (
-                          <div className="h-[192px] bg-surface-terminal rounded-xl p-3 sm:p-3.5 border border-rule-dark flex flex-col justify-between shrink-0">
-                            <div className="flex items-center justify-between text-xs h-6">
-                              <span className="text-accent-mint font-semibold flex items-center gap-1.5 text-[11px]">
-                                <Layers className="w-3.5 h-3.5 shrink-0" />
-                                <span>Creative Digital Studio</span>
-                              </span>
-                              <a
-                                href="https://tdrstudio.vercel.app/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                className="text-[10px] text-accent-mint hover:underline font-medium flex items-center gap-1 shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
-                              >
-                                <span>Live Site</span>
-                                <ExternalLink className="w-3 h-3" />
-                              </a>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-1.5 my-auto">
-                              <div className="bg-surface-terminal-card border border-surface-terminal-card-border rounded-lg p-2 text-[10px] sm:text-[11px] text-slate-200">
-                                <span className="text-accent-mint font-semibold text-[9px] block">CINEMATIC 3D</span>
-                                <span className="truncate block font-medium">WebGL &amp; Canvas</span>
-                              </div>
-                              <div className="bg-surface-terminal-card border border-surface-terminal-card-border rounded-lg p-2 text-[10px] sm:text-[11px] text-slate-200">
-                                <span className="text-accent-mint font-semibold text-[9px] block">AI PRODUCTION</span>
-                                <span className="truncate block font-medium">Storytelling</span>
-                              </div>
-                              <div className="bg-surface-terminal-card border border-surface-terminal-card-border rounded-lg p-2 text-[10px] sm:text-[11px] text-slate-200">
-                                <span className="text-accent-mint font-semibold text-[9px] block">TECH STACK</span>
-                                <span className="truncate block font-medium">React &amp; Vite</span>
-                              </div>
-                              <div className="bg-surface-terminal-card border border-surface-terminal-card-border rounded-lg p-2 text-[10px] sm:text-[11px] text-slate-200">
-                                <span className="text-accent-mint font-semibold text-[9px] block">PERFORMANCE</span>
-                                <span className="truncate block font-medium text-emerald-300">Sub-Second Load</span>
-                              </div>
-                            </div>
-
-                            <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-[10px] text-slate-400 h-6">
-                              <span className="flex items-center gap-1.5 text-accent-mint font-medium">
-                                <span className="w-1.5 h-1.5 rounded-full bg-accent-light motion-safe:animate-pulse motion-reduce:animate-none"></span>
-                                Live Platform
-                              </span>
-                              <span>Creative Agency</span>
                             </div>
                           </div>
                         )}
@@ -699,27 +677,7 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
                           </div>
                         )}
 
-                        {/* Client Feedback Quote snippet */}
-                        {item.testimonial && (
-                          <div className="bg-paper-2 p-3 rounded-xl border border-rule text-xs">
-                            <div className="flex items-center justify-between mb-1.5">
-                              <div className="flex items-center gap-1.5">
-                                <span className="font-bold text-ink text-xs">{item.testimonial.name}</span>
-                                <span className="text-[10px] text-accent font-medium bg-accent/10 px-1.5 py-0.2 rounded border border-accent/20">
-                                  Verified Client
-                                </span>
-                              </div>
-                              <div className="flex text-amber-400">
-                                {[...Array(item.testimonial.rating)].map((_, i) => (
-                                  <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />
-                                ))}
-                              </div>
-                            </div>
-                            <p className="text-ink-2 italic text-[11px] leading-relaxed">
-                              &ldquo;{item.testimonial.quote.trim()}&rdquo;
-                            </p>
-                          </div>
-                        )}
+                        {review && <ProjectReview review={review} />}
 
                         {/* Micro-Badges Row */}
                         <div className="flex flex-wrap gap-1 pt-1">
@@ -740,9 +698,11 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
                 {/* 3. Bottom Footer & Toggle Strip - Pinned cleanly to the bottom */}
                 <div className="mt-auto px-4 sm:px-5 pt-3.5 pb-4 sm:pb-5 border-t border-rule flex flex-col justify-end shrink-0 bg-paper-2 group-hover:bg-paper transition-colors">
                   <div className="flex items-center justify-between text-[11px] text-muted leading-tight mb-3 h-5 shrink-0">
-                    <span className="text-[11px] font-sans text-muted font-medium">
-                      {item.relationship}
-                    </span>
+                    {review && !isExpanded ? (
+                      <ProjectReview review={review} compact />
+                    ) : (
+                      <span>{item.relationship}</span>
+                    )}
                     <span className="text-accent font-sans font-semibold text-xs shrink-0 flex items-center gap-1 hover:text-ink transition-colors">
                       {isExpanded ? (
                         <>
@@ -758,7 +718,7 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
                     </span>
                   </div>
 
-                  {/* Primary CTA - Guaranteed same height, padding, margin across all 4 cards */}
+                  {/* Primary CTA - Guaranteed same height, padding, margin across all cards */}
                   <div onClick={(e) => e.stopPropagation()} className="w-full">
                     {item.url ? (
                       <a
@@ -1028,21 +988,9 @@ export default function PortfolioSection({ hideHeader = false }: PortfolioSectio
                     </div>
                   </div>
 
-                  {/* Verified Client Feedback Callout */}
-                  {activeCaseStudy?.testimonial && (
-                    <div className="bg-surface-terminal-card rounded-xl p-3 sm:p-3.5 border border-rule-dark space-y-1.5 shadow-2xs">
-                      <div className="flex items-center justify-between text-xs flex-wrap gap-1">
-                        <div className="flex items-center gap-1.5 text-accent-mint font-bold">
-                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" />
-                          <span>Client Feedback: {activeCaseStudy.testimonial.name}</span>
-                        </div>
-                        <span className="text-[10px] text-slate-400 font-medium">
-                          {activeCaseStudy.testimonial.role.split(",")[0]}
-                        </span>
-                      </div>
-                      <p className="text-[11px] sm:text-xs text-slate-300 italic leading-relaxed">
-                        &ldquo;{activeCaseStudy.testimonial.quote.trim()}&rdquo;
-                      </p>
+                  {activeReview && (
+                    <div className="text-slate-200">
+                      <ProjectReview review={activeReview} />
                     </div>
                   )}
                 </div>

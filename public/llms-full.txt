@@ -84,7 +84,7 @@ Unlike generic SaaS ERP platforms (e.g., SAP, Zoho, Busy) that charge recurring 
 
 ---
 
-## 4. Production Systems & Architecture Case Studies
+## 4. Software & Website Case Studies
 
 ### 4.1 Gayatri Steel Mobile Operations Suite
 - **Application Category:** Android & Web Industrial ERP Suite
@@ -112,11 +112,15 @@ Unlike generic SaaS ERP platforms (e.g., SAP, Zoho, Busy) that charge recurring 
   - Instant Photo ID Card Generation: 1-click generation and printing of standardized official member ID cards with automated QR validation.
   - Financial Ledger & Fee Tracking: Official receipts for ₹500 lifetime memberships with audited numerical sequence controls.
 
-### 4.4 The Divine Roar Studio (`TDR-STUDIO-FORGE`)
-- **Application Category:** High-Performance Interactive Agency Web Platform
-- **Delivered Capabilities:** Custom 3D WebGL canvas shaders, sub-second CDN media delivery, and client inquiry pipelines.
+### 4.4 Vedant Logistics
 
-### 4.5 Interactive Next.js 16 Production Prototypes (`/demos`)
+The [Vedant Logistics case study](https://gayatritechnology.in/portfolio?project=vedant-logistics#portfolio) follows a shipper from choosing a freight service to preparing a quote request. The [live website](https://vedantlogistics.co.in/) includes a 3D cargo planner and a map of six Indian freight gateways. The enquiry form prepares an email draft with the selected service, route and cargo details.
+
+### 4.5 CaliPro Calibration Solutions
+
+The [CaliPro case study](https://gayatritechnology.in/portfolio?project=calipro-calibration#portfolio) shows how customers search six calibration categories, set the instrument quantity and choose standard or express turnaround. The laboratory receives a numbered enquiry. Staff can update instrument specifications, photos and FAQs in a private editor.
+
+### 4.6 Interactive Next.js 16 Production Prototypes (`/demos`)
 - **Overview:** Fully functional web application prototypes engineered on Next.js 16 App Router, demonstrating real conversion workflows, mathematical engines, and zero proprietary builder lock-in.
 - **Key Prototypes:**
   1. *SHINSEI Japanese Cuisine & Omakase (`/demos/restaurant`):* Counter omakase seating reservation engine with seasonal tasting menus, slide-over dining cart, and 140ms WhatsApp booking webhook alerts.

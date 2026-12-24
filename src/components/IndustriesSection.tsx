@@ -98,9 +98,9 @@ const industries: IndustryItem[] = [
 
 export default function IndustriesSection() {
   return (
-    <section id="industries" className="scroll-section py-16 sm:py-20 lg:py-24 bg-white border-t border-[#E2E8F0] overflow-hidden">
+    <section id="industries" className="py-16 sm:py-20 lg:py-24 bg-white border-t border-[#E2E8F0] overflow-hidden">
       <div className="screen-container">
-        <div className="max-w-3xl mb-10 sm:mb-14 scroll-reveal">
+        <div data-motion="rise" className="max-w-3xl mb-10 sm:mb-14">
           <span className="text-[#00875A] font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
             BUSINESS SECTORS
           </span>
@@ -114,22 +114,22 @@ export default function IndustriesSection() {
         </div>
 
         {/* Mobile Swipe Hint */}
-        <div className="flex md:hidden items-center justify-between text-xs text-accent font-semibold mb-3 px-1 scroll-reveal">
+        <div className="flex md:hidden items-center justify-between text-xs text-accent font-semibold mb-3 px-1">
           <span>← Swipe horizontally across sectors →</span>
           <span className="font-mono text-muted text-[11px]">5 Sectors</span>
         </div>
 
         <div
           id="industries-card-slider"
+          data-motion="cards"
           className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar pb-3 md:pb-0 items-stretch"
         >
           {industries.map((item, idx) => {
             const Icon = item.icon;
-            const delayClass = (idx % 3 === 1) ? "delay-100" : (idx % 3 === 2) ? "delay-200" : "";
             return (
               <div
                 key={idx}
-                className={`scroll-popup ${delayClass} w-[85vw] max-w-[340px] md:w-auto shrink-0 md:shrink snap-center p-6 sm:p-7 rounded-2xl bg-paper-2 border border-rule hover:border-accent-light/60 transition-all duration-200 flex flex-col justify-between group shadow-2xs h-auto ${
+                className={`w-[85vw] max-w-[340px] md:w-auto shrink-0 md:shrink snap-center p-6 sm:p-7 rounded-2xl bg-paper-2 border border-rule hover:border-accent-light/60 transition-all duration-200 flex flex-col justify-between group shadow-2xs h-auto ${
                   idx === 4 ? "md:col-span-2 lg:col-span-1" : ""
                 }`}
               >

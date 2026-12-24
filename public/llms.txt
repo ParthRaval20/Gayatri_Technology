@@ -6,7 +6,7 @@
 - [Home](https://gayatritechnology.in/): Software built around how your business works. Overview of custom ERP, case studies, and engineering philosophy.
 - [About Studio & Founder](https://gayatritechnology.in/about): Founder story of Parth Raval, Rajkot engineering studio mission, and core operational principles.
 - [Engineering Capabilities & Services](https://gayatritechnology.in/services): Breakdown of 6 core disciplines: Custom Business Software, ERP & Operations, Web Applications, Mobile Applications, B2B Portals, and WhatsApp Workflow Automation.
-- [Production Systems & Case Studies](https://gayatritechnology.in/portfolio): Live case studies of Gayatri Steel Mobile Operations Suite, Gujarat Brahm Samaj Management Suite, Gayatri Steel Chemical Spec Web Portal, and The Divine Roar Studio.
+- [Software & Website Case Studies](https://gayatritechnology.in/portfolio) covers Vedant Logistics, CaliPro Calibration Solutions, Gayatri Steel’s app and web portal, and Gujarat Brahm Samaj’s ERP.
 - [Interactive Website Demos & Prototypes](https://gayatritechnology.in/demos): Hands-on Next.js 16 production prototypes for dining, wholesale, salons, and education.
 - [Practical Engineering Guides](https://gayatritechnology.in/knowledge): Actionable playbooks on ERP transition, software costs, manufacturing operations, and Excel migration.
 - [Contact & Project Evaluation](https://gayatritechnology.in/contact): Direct access to lead engineer for technical scope evaluation and milestone quotations.
@@ -40,7 +40,9 @@
 - **Primary Geographies:** Rajkot, Jamnagar, Ahmedabad, Surat, Morbi, Gujarat, India, and Global Remote
 - **Core Technology Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Node.js, Python, FastAPI, PostgreSQL, SQLite, Android, WhatsApp Cloud API
 - **Commercial Model:** Fixed-price milestone contracts, 100% source code ownership upon delivery, zero monthly per-seat licensing fees
-- **Delivered Production Highlights:**
+- **Client project highlights**
+  - [Vedant Logistics](https://gayatritechnology.in/portfolio?project=vedant-logistics#portfolio) connects a 3D cargo planner and a gateway map to freight quote requests.
+  - [CaliPro Calibration Solutions](https://gayatritechnology.in/portfolio?project=calipro-calibration#portfolio) helps customers find instruments and request calibration quotes with a choice of turnaround times.
   - Gayatri Steel Mobile ERP: Shape-aware theoretical weight calculator across rounds, flats, and pipes with <15ms latency and 30-second digital delivery challans.
   - Gujarat Brahm Samaj Management Suite: Census and trust administration running locally with zero monthly cloud rent, offline SQLite autonomy, and instant Gujarati photo ID printing.
   - Metals B2B Portal: 28+ tool steel grades with DIN, AISI, and chemical composition matrices and 1-tap WhatsApp RFQ triggers.

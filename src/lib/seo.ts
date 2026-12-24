@@ -430,9 +430,9 @@ export function getPortfolioCollectionSchema() {
     "@type": "CollectionPage",
     "@id": `${portfolioUrl}#webpage`,
     url: portfolioUrl,
-    name: "Production ERP & Software Case Studies | Gayatri Technology",
+    name: "Software & Website Case Studies | Gayatri Technology",
     description:
-      "Verified production case studies engineered by Gayatri Technology for Indian manufacturing, stockyards, trusts, and commercial brands.",
+      "Website and ERP case studies from Gayatri Technology for logistics, calibration, steel and community organisations in India and Australia.",
     isPartOf: { "@id": `${baseUrl}/#website` },
     mainEntity: {
       "@type": "ItemList",
@@ -597,9 +597,9 @@ export function getArticleDetailSchema(article: ArticleSchemaInput) {
 }
 
 /**
- * Builds Schema.org SoftwareApplication and Review structured data for client testimonials.
+ * Describes the software featured in the case studies.
  */
-export function getTestimonialsSchema() {
+export function getPortfolioSoftwareSchema() {
   const baseUrl = siteConfig.url;
 
   return {
@@ -625,33 +625,6 @@ export function getTestimonialsSchema() {
           },
           availability: "https://schema.org/InStock",
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "5",
-          reviewCount: "1",
-          bestRating: "5",
-          worstRating: "1",
-        },
-        review: {
-          "@type": "Review",
-          datePublished: "2026-01-15",
-          author: {
-            "@type": "Person",
-            name: "Kaushik Patel",
-            jobTitle: "Operations Partner & Dispatch Head",
-            worksFor: {
-              "@type": "Organization",
-              name: "Gayatri Steel Group",
-            },
-          },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-          reviewBody:
-            "Our supervisors work on the stockyard floor with lorries waiting outside. The app calculates exact weights the moment diameter and length are selected, and delivery challans are done on phone in 20-30 seconds. Trucks don't wait in line anymore.",
-        },
       },
       {
         "@type": "SoftwareApplication",
@@ -673,33 +646,6 @@ export function getTestimonialsSchema() {
           },
           availability: "https://schema.org/InStock",
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "5",
-          reviewCount: "1",
-          bestRating: "5",
-          worstRating: "1",
-        },
-        review: {
-          "@type": "Review",
-          datePublished: "2026-03-15",
-          author: {
-            "@type": "Person",
-            name: "Vaibhav Mehta",
-            jobTitle: "Commercial & Sales Lead",
-            worksFor: {
-              "@type": "Organization",
-              name: "Gayatri Steel Group",
-            },
-          },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-          reviewBody:
-            "All 28+ tool steel grades are neatly listed with DIN and AISI standards. Now clients browse chemical specs on their phones and send exact inquiries on WhatsApp with one click. Saves us hours of calls every day.",
-        },
       },
       {
         "@type": "SoftwareApplication",
@@ -720,33 +666,6 @@ export function getTestimonialsSchema() {
             maxPrice: 250000,
           },
           availability: "https://schema.org/InStock",
-        },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "5",
-          reviewCount: "1",
-          bestRating: "5",
-          worstRating: "1",
-        },
-        review: {
-          "@type": "Review",
-          datePublished: "2026-09-15",
-          author: {
-            "@type": "Person",
-            name: "Vishnu Vyas",
-            jobTitle: "Trustee & General Secretary",
-            worksFor: {
-              "@type": "Organization",
-              name: "Shree Samast Gujarat Brahm Samaj",
-            },
-          },
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: "5",
-            bestRating: "5",
-          },
-          reviewBody:
-            "Entering a member, recording the ₹500 fee receipt, and printing an official photo ID card happens with one click in clean Gujarati. It runs right on our Idar office computer with zero monthly software fees.",
         },
       },
     ],

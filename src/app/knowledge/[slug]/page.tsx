@@ -205,7 +205,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           </header>
 
           {/* Key Takeaways Callout Box */}
-          <div className="scroll-popup bg-accent/10 border-2 border-accent/25 rounded-2xl p-4 sm:p-6 sm:p-8 mb-8 sm:mb-12 shadow-xs">
+          <div data-motion="panel" className="bg-accent/10 border-2 border-accent/25 rounded-2xl p-4 sm:p-6 sm:p-8 mb-8 sm:mb-12 shadow-xs">
             <div className="flex items-center gap-2.5 mb-3">
               <Terminal className="w-5 h-5 text-accent" />
               <h2 className="text-sm font-bold uppercase tracking-wider text-accent font-mono">
@@ -361,7 +361,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           />
 
           {/* E-E-A-T Full Author Bio Card */}
-          <div className="scroll-popup my-8 p-5 sm:p-7 bg-paper-2 border border-rule rounded-2xl shadow-xs space-y-3.5">
+          <div data-motion="panel" className="my-8 p-5 sm:p-7 bg-paper-2 border border-rule rounded-2xl shadow-xs space-y-3.5">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-ink text-accent-mint font-bold flex items-center justify-center font-mono text-base shrink-0">
@@ -416,7 +416,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           </div>
 
           {/* Founder Quote & Reflection */}
-          <div className="scroll-popup mt-8 sm:mt-12 p-4 sm:p-6 sm:p-8 bg-paper-2 border border-rule rounded-2xl shadow-xs space-y-4">
+          <div data-motion="panel" className="mt-8 sm:mt-12 p-4 sm:p-6 sm:p-8 bg-paper-2 border border-rule rounded-2xl shadow-xs space-y-4">
             <h3 className="text-base sm:text-lg font-bold text-ink font-display">
               A Personal Note from Parth Raval
             </h3>
@@ -441,7 +441,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           </div>
 
           {/* Related Articles Strip with Contextual Internal Links */}
-          <div className="scroll-popup delay-100 mt-12 sm:mt-16 pt-8 border-t border-rule space-y-6">
+          <div data-motion="panel" className="mt-12 sm:mt-16 pt-8 border-t border-rule space-y-6">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-ink font-display">
                 More Practical Guides for Business Owners

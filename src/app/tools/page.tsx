@@ -141,7 +141,7 @@ export default function ToolsHubPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
               {toolsList.map((tool) => {
                 const Icon = tool.icon;
                 return (

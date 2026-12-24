@@ -95,7 +95,7 @@ export default function DevicePreviewClient({ demo }: DevicePreviewClientProps) 
               aria-label={`Current demo: ${demo.title}. Click to switch demo.`}
               className="min-h-[44px] flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-xl bg-[#122E1A]/90 hover:bg-[#1C4D29] text-white text-xs font-semibold border border-[#1C4D29] transition-all cursor-pointer truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
               <span className="truncate max-w-[110px] min-[380px]:max-w-[150px] sm:max-w-[220px] md:max-w-[280px] font-bold">
                 {demo.title}
               </span>

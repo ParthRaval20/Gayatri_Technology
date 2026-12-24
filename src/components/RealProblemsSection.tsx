@@ -84,10 +84,10 @@ const comparisonRows: ComparisonRow[] = [
 
 export default function RealProblemsSection() {
   return (
-    <section className="scroll-section py-16 sm:py-20 lg:py-24 bg-paper-2 border-b border-rule overflow-hidden">
+    <section className="py-16 sm:py-20 lg:py-24 bg-paper-2 border-b border-rule overflow-hidden">
       <div className="screen-container">
         {/* Section Header */}
-        <div className="max-w-3xl mb-10 sm:mb-14 scroll-reveal">
+        <div data-motion="rise" className="max-w-3xl mb-10 sm:mb-14">
           <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
             OPERATIONAL REALITIES &bull; BEFORE VS. AFTER
           </span>
@@ -101,7 +101,7 @@ export default function RealProblemsSection() {
         </div>
 
         {/* Native Semantic HTML Table for Search & Answer Engine Extraction */}
-        <div className="bg-paper rounded-2xl sm:rounded-3xl border border-rule shadow-xs overflow-hidden scroll-reveal-scale delay-150">
+        <div className="bg-paper rounded-2xl sm:rounded-3xl border border-rule shadow-xs overflow-hidden">
           <table className="w-full text-left border-collapse block lg:table">
             <caption className="sr-only">
               Comparison of manual Excel and WhatsApp workflows versus custom operational software built by Gayatri Technology
@@ -125,7 +125,7 @@ export default function RealProblemsSection() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-rule block lg:table-row-group">
+            <tbody data-motion="cards" className="divide-y divide-rule block lg:table-row-group">
               {comparisonRows.map((row, idx) => {
                 const Icon = row.icon;
                 return (

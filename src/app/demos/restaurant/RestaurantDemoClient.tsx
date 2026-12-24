@@ -417,7 +417,7 @@ export default function RestaurantDemoClient() {
             </div>
           ) : (
             /* 6-Card Grid */
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div data-motion="cards" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredMenu.map((item) => {
                 const qtyInCart = cart[item.id] || 0;
 
@@ -571,7 +571,7 @@ export default function RestaurantDemoClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          <div data-motion="cards" className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
             {FEATURED_CREATIONS.map((creation, idx) => (
               <div
                 key={idx}
@@ -663,7 +663,7 @@ export default function RestaurantDemoClient() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {REVIEWS.map((review, idx) => (
               <div
                 key={idx}
@@ -929,7 +929,7 @@ export default function RestaurantDemoClient() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div data-motion="cards" className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             {GALLERY_IMAGES.map((img, idx) => (
               <div
                 key={idx}
@@ -993,7 +993,7 @@ export default function RestaurantDemoClient() {
                       onClick={() => {
                         setIsCartOpen(false);
                         const selectionEl = document.getElementById("selection");
-                        if (selectionEl) selectionEl.scrollIntoView({ behavior: "smooth" });
+                        if (selectionEl) selectionEl.scrollIntoView();
                       }}
                       className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#19191B] hover:bg-[#2C2C2E] text-white text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F7B67]"
                     >

@@ -511,7 +511,7 @@ export default function B2BDemoClient() {
               <button
                 onClick={() => {
                   const el = document.getElementById("swag-box-calculator");
-                  el?.scrollIntoView({ behavior: "smooth" });
+                  el?.scrollIntoView();
                 }}
                 className="px-3 py-1.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200/80 hover:bg-amber-100 transition-colors flex items-center gap-1 cursor-pointer"
               >
@@ -521,7 +521,7 @@ export default function B2BDemoClient() {
               <button
                 onClick={() => {
                   const el = document.getElementById("quote-calculator");
-                  el?.scrollIntoView({ behavior: "smooth" });
+                  el?.scrollIntoView();
                 }}
                 className="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200/80 hover:bg-emerald-100 transition-colors flex items-center gap-1 cursor-pointer"
               >
@@ -540,7 +540,7 @@ export default function B2BDemoClient() {
             {/* Left Hero Column */}
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#5B4DFB]/30 text-[#4338CA] text-xs font-bold shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-[#5B4DFB] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#5B4DFB]" />
                 <span>B2B Promotional Merchandise &amp; Custom Swag</span>
               </div>
 
@@ -557,7 +557,7 @@ export default function B2BDemoClient() {
                 <button
                   onClick={() => {
                     const el = document.getElementById("catalog-section");
-                    el?.scrollIntoView({ behavior: "smooth" });
+                    el?.scrollIntoView();
                   }}
                   className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-full bg-[#5B4DFB] hover:bg-[#4F46E5] text-white text-sm sm:text-base font-bold transition-all shadow-lg shadow-[#5B4DFB]/30 hover:shadow-xl hover:shadow-[#5B4DFB]/40 active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
@@ -655,7 +655,7 @@ export default function B2BDemoClient() {
       {/* 5. Four Key Value Props Pillars Strip */}
       <section className="bg-white border-b border-slate-200 py-6 sm:py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
+          <div data-motion="cards" className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
             <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex items-start gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-indigo-50 text-[#5B4DFB] flex items-center justify-center shrink-0">
                 <Flame className="w-5 h-5" />
@@ -723,7 +723,7 @@ export default function B2BDemoClient() {
               onClick={() => {
                 setActiveCategory("all");
                 const el = document.getElementById("catalog-section");
-                el?.scrollIntoView({ behavior: "smooth" });
+                el?.scrollIntoView();
               }}
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#5B4DFB] hover:text-[#4338CA] transition-colors cursor-pointer shrink-0"
             >
@@ -733,13 +733,13 @@ export default function B2BDemoClient() {
           </div>
 
           {/* 6 Pastel Bento Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Card 1: Drinkware */}
             <div
               onClick={() => {
                 setActiveCategory("drinkware");
                 const el = document.getElementById("catalog-section");
-                el?.scrollIntoView({ behavior: "smooth" });
+                el?.scrollIntoView();
               }}
               className="bg-[#E0F2FE] hover:bg-[#BAE6FD] p-6 sm:p-8 rounded-3xl border border-sky-200 transition-all hover:shadow-md cursor-pointer flex flex-col justify-between group"
             >
@@ -775,7 +775,7 @@ export default function B2BDemoClient() {
               onClick={() => {
                 setActiveCategory("bags");
                 const el = document.getElementById("catalog-section");
-                el?.scrollIntoView({ behavior: "smooth" });
+                el?.scrollIntoView();
               }}
               className="bg-[#EEF2FF] hover:bg-[#E0E7FF] p-6 sm:p-8 rounded-3xl border border-indigo-200 transition-all hover:shadow-md cursor-pointer flex flex-col justify-between group"
             >
@@ -811,7 +811,7 @@ export default function B2BDemoClient() {
               onClick={() => {
                 setActiveCategory("eco");
                 const el = document.getElementById("catalog-section");
-                el?.scrollIntoView({ behavior: "smooth" });
+                el?.scrollIntoView();
               }}
               className="bg-[#F3E8FF] hover:bg-[#E9D5FF] p-6 sm:p-8 rounded-3xl border border-purple-200 transition-all hover:shadow-md cursor-pointer flex flex-col justify-between group"
             >
@@ -847,7 +847,7 @@ export default function B2BDemoClient() {
               onClick={() => {
                 setActiveCategory("apparel");
                 const el = document.getElementById("catalog-section");
-                el?.scrollIntoView({ behavior: "smooth" });
+                el?.scrollIntoView();
               }}
               className="bg-[#FEF3C7] hover:bg-[#FDE68A] p-6 sm:p-8 rounded-3xl border border-amber-200 transition-all hover:shadow-md cursor-pointer flex flex-col justify-between group"
             >
@@ -883,7 +883,7 @@ export default function B2BDemoClient() {
               onClick={() => {
                 setActiveCategory("tech");
                 const el = document.getElementById("catalog-section");
-                el?.scrollIntoView({ behavior: "smooth" });
+                el?.scrollIntoView();
               }}
               className="bg-[#DBEAFE] hover:bg-[#BFDBFE] p-6 sm:p-8 rounded-3xl border border-blue-200 transition-all hover:shadow-md cursor-pointer flex flex-col justify-between group"
             >
@@ -919,7 +919,7 @@ export default function B2BDemoClient() {
               onClick={() => {
                 setActiveCategory("apparel");
                 const el = document.getElementById("catalog-section");
-                el?.scrollIntoView({ behavior: "smooth" });
+                el?.scrollIntoView();
               }}
               className="bg-[#FFE4E6] hover:bg-[#FECDD3] p-6 sm:p-8 rounded-3xl border border-rose-200 transition-all hover:shadow-md cursor-pointer flex flex-col justify-between group"
             >
@@ -1030,7 +1030,7 @@ export default function B2BDemoClient() {
       {/* 8. Three Colored Service Cards (Blue, Purple, Green) */}
       <section id="swag-box-calculator" className="py-12 sm:py-16 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Card 1: Sample Kit */}
             <div className="bg-[#E0F2FE] p-6 sm:p-8 rounded-3xl border border-sky-200 flex flex-col justify-between">
               <div>
@@ -1097,7 +1097,7 @@ export default function B2BDemoClient() {
                   onClick={() => {
                     setActiveCategory("eco");
                     const el = document.getElementById("catalog-section");
-                    el?.scrollIntoView({ behavior: "smooth" });
+                    el?.scrollIntoView();
                   }}
                   className="w-full py-2.5 px-4 rounded-xl bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold transition-colors cursor-pointer text-center"
                 >
@@ -1148,7 +1148,7 @@ export default function B2BDemoClient() {
           </div>
 
           {/* Product Cards Grid */}
-          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div data-motion="cards" className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {filteredProducts.map((product) => (
               <div
                 key={product.id}
@@ -1429,7 +1429,7 @@ export default function B2BDemoClient() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic">
                 &ldquo;We ordered 450 custom new-hire welcome boxes with insulated tumblers and heavy hoodies sent directly to employees&apos; homes across 18 Indian cities. Not a single damaged item, and the packaging was flawless.&rdquo;
@@ -1593,7 +1593,7 @@ export default function B2BDemoClient() {
       {/* 16. BrandSurge Complete Footer */}
       <footer className="bg-slate-950 text-slate-400 text-xs py-12 sm:py-16 border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-800">
+          <div data-motion="cards" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-800">
             {/* Col 1: Brand Info */}
             <div className="lg:col-span-2 space-y-3">
               <span className="text-xl font-black text-white font-display flex items-center gap-1">

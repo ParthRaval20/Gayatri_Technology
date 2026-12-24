@@ -64,7 +64,7 @@ export default function DemoTopBanner({
 
           <div className="flex items-center gap-1.5 sm:gap-2 truncate">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 font-mono text-[10px] font-bold border border-emerald-800/60 shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
               <span>LIVE DEMO</span>
             </span>
             <span className="font-bold text-white truncate max-w-[200px] min-[380px]:max-w-[260px] sm:max-w-[420px]">

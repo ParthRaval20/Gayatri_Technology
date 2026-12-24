@@ -57,7 +57,7 @@ export default function CitationBox({
   };
 
   return (
-    <div className="scroll-popup my-8 p-5 sm:p-6 bg-paper-2 border border-rule rounded-2xl shadow-2xs space-y-4">
+    <div data-motion="panel" className="my-8 p-5 sm:p-6 bg-paper-2 border border-rule rounded-2xl shadow-2xs space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-rule pb-3.5">
         <div className="flex items-center gap-2">
           <Quote className="w-4 h-4 text-accent shrink-0" />

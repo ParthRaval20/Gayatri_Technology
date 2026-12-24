@@ -24,7 +24,7 @@ export default function FaqAccordion({
   };
 
   return (
-    <div className="space-y-3 sm:space-y-4">
+    <div data-motion="cards" className="space-y-3 sm:space-y-4">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
 

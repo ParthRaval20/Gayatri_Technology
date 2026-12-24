@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { siteConfig, getOrganizationSchema, defaultOpenGraphImages, defaultTwitterImages } from "@/lib/seo";
 import MobileQuickBar from "@/components/MobileQuickBar";
-import ScrollObserver from "@/components/ScrollObserver";
+import ScrollMotion from "@/components/ScrollMotion";
 import BackToTopButton from "@/components/BackToTopButton";
 
 export const metadata: Metadata = {
@@ -92,7 +92,7 @@ export default function RootLayout({
   const organizationSchema = getOrganizationSchema();
 
   return (
-    <html lang="en" className="scroll-smooth overflow-x-hidden">
+    <html lang="en" data-scroll-behavior="smooth" className="overflow-x-hidden">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -108,7 +108,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans bg-surface text-on-surface antialiased overflow-x-hidden min-h-screen min-h-[100dvh] selection:bg-[#47C56E] selection:text-[#091C0F]">
-        <ScrollObserver />
+        <ScrollMotion />
         {children}
         <BackToTopButton />
         <MobileQuickBar />

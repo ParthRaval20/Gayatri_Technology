@@ -8,9 +8,9 @@ export default function KnowledgePreviewSection() {
   const featuredArticles = articles.slice(0, 3);
 
   return (
-    <section className="scroll-section py-14 sm:py-20 bg-paper border-t border-rule overflow-hidden">
+    <section className="py-14 sm:py-20 bg-paper border-t border-rule overflow-hidden">
       <div className="screen-container">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14 scroll-reveal">
+        <div data-motion="rise" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div className="max-w-2xl space-y-3">
             <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
               OPERATIONAL PLAYBOOKS &bull; B2B KNOWLEDGE BASE
@@ -33,22 +33,22 @@ export default function KnowledgePreviewSection() {
         </div>
 
         {/* Mobile Swipe Hint */}
-        <div className="flex md:hidden items-center justify-between text-xs text-accent font-semibold mb-3 px-1 scroll-reveal">
+        <div className="flex md:hidden items-center justify-between text-xs text-accent font-semibold mb-3 px-1">
           <span>&larr; Swipe horizontally to browse guides &rarr;</span>
           <span className="text-muted font-mono text-[11px]">3 practical guides</span>
         </div>
 
         <div
           id="knowledge-card-slider"
+          data-motion="cards"
           className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 md:grid-cols-3 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar pb-3 md:pb-0 items-stretch"
         >
-          {featuredArticles.map((article, idx) => {
-            const delayClass = idx === 0 ? "delay-100" : idx === 1 ? "delay-200" : "delay-300";
+          {featuredArticles.map((article) => {
 
             return (
               <article
                 key={article.slug}
-                className={`w-[85vw] max-w-[340px] md:w-auto shrink-0 md:shrink snap-center bg-paper-2 rounded-2xl border border-rule p-6 hover:border-accent-light/70 hover:shadow-md hover:-translate-y-1 transition-colors motion-safe:transition-transform duration-250 group flex flex-col justify-between h-auto min-h-[360px] scroll-reveal ${delayClass}`}
+                className="w-[85vw] max-w-[340px] md:w-auto shrink-0 md:shrink snap-center bg-paper-2 rounded-2xl border border-rule p-6 hover:border-accent-light/70 hover:shadow-md hover:-translate-y-1 transition-colors motion-safe:transition-transform duration-250 group flex flex-col justify-between h-auto min-h-[360px]"
               >
               <div>
                 <div className="flex items-center justify-between text-xs text-muted mb-3">
