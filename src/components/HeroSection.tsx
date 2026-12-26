@@ -63,7 +63,7 @@ const showcases: HeroShowcaseItem[] = [
       title: "TAX DELIVERY CHALLAN",
       badge: "DISPATCHED",
       meta1Label: "Entity",
-      meta1Val: "Gayatri Steel (Rajkot)",
+      meta1Val: "Gayatri Steel Group",
       meta2Label: "Vehicle No",
       meta2Val: "GJ-03-BW-8419",
       itemLabel: "Item • Specification",
@@ -225,16 +225,15 @@ export default function HeroSection() {
             {/* Small monospace eyebrow */}
             <div className="inline-flex items-center gap-1.5 min-[380px]:gap-2 font-mono text-[10px] min-[380px]:text-[11px] font-bold tracking-wider uppercase text-accent bg-accent/10 border border-accent/25 px-2.5 min-[380px]:px-3 py-1 rounded-full max-w-full">
               <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
-              <span>RAJKOT, GUJARAT &bull; CUSTOM ERP &amp; INDUSTRIAL SOFTWARE</span>
+              <span>GLOBAL IT AGENCY &bull; SERVING ALL NICHES WORLDWIDE</span>
             </div>
 
             <HeroTypewriter playing={canPlay} />
 
             {/* Subtitle */}
             <p className="text-[length:var(--text-lead)] text-ink-2 max-w-2xl leading-relaxed">
-              We build custom websites, ERP systems, business applications and digital products for
-              growing businesses. Instead of forcing your workflow into generic software, we build
-              around the way your team actually works.
+              We are your dedicated technology partner building custom websites, mobile applications,
+              SaaS platforms, ERP systems, and workflow automation for ambitious businesses in every niche.
             </p>
 
             {/* Buttons (2 Max: Solid dark/green + Clean outline) */}
@@ -268,7 +267,7 @@ export default function HeroSection() {
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
-                <span>Built for mobile and shop floor</span>
+                <span>Delivering worldwide across all niches</span>
               </span>
             </div>
           </div>

@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Factory,
+  Building2,
   Smartphone,
   Globe,
   ArrowRight,
@@ -21,34 +21,34 @@ interface Pillar {
 
 const pillars: Pillar[] = [
   {
-    title: "Custom ERP & Multi-Branch Operations",
-    tag: "MANUFACTURING & STOCK",
-    icon: Factory,
-    description:
-      "Replaces scattered Excel sheets with centralized piece-by-piece inventory, live godown reservations, and isolated GST accounting across all sister entities. Everything connects directly to your dispatch gate.",
-    linkText: "See how Gayatri Steel runs 5 companies on 1 mobile app",
-    linkHref: "/portfolio?project=gayatri-steel-app#case-studies",
-    metrics: ["Live Piece & Tonnage Counts", "Multi-Company Switcher", "Zero Per-Seat Monthly Fees"],
-  },
-  {
-    title: "Shop-Floor Mobile & WhatsApp Automation",
-    tag: "MOBILE & DISPATCH",
-    icon: Smartphone,
-    description:
-      "Rugged, touch-friendly mobile tools engineered for warehouse staff wearing gloves in noisy bays. Calculate alloy weights in milliseconds and dispatch GST-compliant PDF delivery challans straight to customer WhatsApp.",
-    linkText: "See how delivery challans print on phone in 30 seconds",
-    linkHref: "/portfolio?project=gayatri-steel-app#case-studies",
-    metrics: ["<15ms Math Formula Engine", "Instant WhatsApp PDF Delivery", "Offline-Tolerant Cache"],
-  },
-  {
-    title: "Technical B2B Portals & Dealer Catalogs",
-    tag: "COMMERCIAL & SALES",
+    title: "Web Platforms, SaaS & B2B Portals",
+    tag: "WEB & DIGITAL GROWTH",
     icon: Globe,
     description:
-      "High-speed digital product portals that display chemical compositions, international standard cross-references (DIN, AISI, JIS), and custom dealer pricing tiers. Stop WhatsApping blurry brochure photos.",
-    linkText: "See how 28+ steel grades are cataloged with chem specs",
-    linkHref: "/portfolio?project=gayatri-steel-web#case-studies",
-    metrics: ["Interactive Metallurgy Specs", "One-Tap WhatsApp RFQs", "Sub-second Page Speeds"],
+      "Fast, conversion-focused Next.js websites, SaaS MVPs, interactive booking calendars, and searchable B2B catalogs built to establish authority and generate qualified inquiries worldwide.",
+    linkText: "Explore live logistics, calibration & commerce websites",
+    linkHref: "/portfolio?filter=web#portfolio",
+    metrics: ["Sub-Second Core Web Vitals", "Interactive Quote & Booking Flows", "Structured SEO & AEO Ready"],
+  },
+  {
+    title: "Custom ERPs, CRMs & Business Systems",
+    tag: "OPERATIONS & MULTI-BRANCH",
+    icon: Building2,
+    description:
+      "Replaces scattered Excel spreadsheets and costly per-seat SaaS with centralized inventory, client ledgers, invoicing, and multi-entity accounting tailored to any industry.",
+    linkText: "Explore multi-entity ERP & management systems",
+    linkHref: "/portfolio?filter=erp#portfolio",
+    metrics: ["Unified Stock & Client Records", "Multi-Entity Switcher", "Zero Per-Seat Monthly Fees"],
+  },
+  {
+    title: "Mobile Apps & AI Workflow Automation",
+    tag: "MOBILE & AUTOMATION",
+    icon: Smartphone,
+    description:
+      "Intuitive Android and iOS apps for customers and field or operations teams—connected with automated PDF generation, official WhatsApp Cloud API triggers, and third-party APIs.",
+    linkText: "See live interactive app prototypes & mobile workflows",
+    linkHref: "/demos",
+    metrics: ["Real-Time Mobile & Offline Sync", "Instant WhatsApp Cloud Triggers", "100% Owned Codebase"],
   },
 ];
 
@@ -59,14 +59,14 @@ export default function ServicesSection() {
         {/* Section Header */}
         <div data-motion="rise" className="max-w-3xl mb-10 sm:mb-14">
           <span className="text-accent font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
-            WHAT WE ENGINEER &bull; 6 CORE DISCIPLINES
+            GLOBAL IT CAPABILITIES &bull; 6 CORE DISCIPLINES
           </span>
           <h2 className="text-[length:var(--text-section)] tracking-[var(--tracking-display)] leading-[1.12] font-extrabold text-ink mb-3 font-display">
-            Three pillars engineered for industrial workflows
+            Technology pillars engineered for every growing business
           </h2>
           <p className="text-[length:var(--text-lead)] text-ink-2">
-            We don&apos;t build generic software. Every system is built around the exact physical steps,
-            measurements, and customer communications your team handles every day.
+            We partner with ambitious brands in any industry worldwide—building software around your exact
+            customer journeys, data models, and revenue goals.
           </p>
         </div>
 

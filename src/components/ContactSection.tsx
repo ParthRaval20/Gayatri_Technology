@@ -429,13 +429,13 @@ export default function ContactSection({ isPageHeading = true }: ContactSectionP
               </div>
               <div>
                 <span className="text-[11px] sm:text-xs font-bold text-[#475569] uppercase tracking-wider block">
-                  Office Location
+                  Global Delivery Hub
                 </span>
                 <p className="text-sm sm:text-base font-bold text-[#091C0F]">
-                  1st Floor, Gayatri Technology, Street No. 7, above Gayatri Industries, Panchsheel Wadi, Samrat Industrial Area, Rajkot, Gujarat 360004
+                  Remote-First IT Agency &bull; Gujarat, India
                 </p>
                 <p className="text-xs text-[#475569] mt-0.5 sm:mt-1">
-                  Rooted in Rajkot — serving businesses across Gujarat &amp; India
+                  Delivering globally for startups, SMBs, and enterprises in every niche
                 </p>
               </div>
             </div>
@@ -480,9 +480,9 @@ export default function ContactSection({ isPageHeading = true }: ContactSectionP
                     2
                   </span>
                   <div>
-                    <h3 className="font-bold text-white text-xs">15-minute workflow review</h3>
+                    <h3 className="font-bold text-white text-xs">15-minute discovery session</h3>
                     <p className="text-paper-2 text-[11px] mt-0.5 leading-relaxed">
-                      On WhatsApp, phone, or in-person at your Rajkot/Saurashtra facility to audit sheets and challans.
+                      Over WhatsApp, phone, Google Meet, or Zoom to review your workflows, ideas, or spreadsheets.
                     </p>
                   </div>
                 </div>

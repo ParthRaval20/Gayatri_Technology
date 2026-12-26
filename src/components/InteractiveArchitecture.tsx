@@ -185,8 +185,8 @@ const architectureSystems: ArchitectureSystem[] = [
       },
       {
         step: "03",
-        title: "Multi-Yard Depot Locator",
-        desc: "Direct coordination routes connecting Rajkot main yard and Jamnagar depot for same-day cutting and truck collection.",
+        title: "Multi-Hub Depot Locator",
+        desc: "Direct coordination routes connecting main supply hubs and regional depots for same-day cutting and fulfillment.",
         badge: "DEPOT DISPATCH",
         icon: Layers,
       },

@@ -166,7 +166,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
                     </span>
                   </div>
                   <span className="text-[11px] text-muted block">
-                    B.Tech Computer Engineering &bull; Industrial ERP Architect
+                    B.Tech Computer Engineering &bull; Lead Software Architect
                   </span>
                   <div className="flex items-center gap-3 pt-0.5 text-[11px]">
                     <Link
@@ -386,7 +386,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
               </div>
             </div>
             <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
-              Parth Raval is a software engineer based in Rajkot, Gujarat. He designs and deploys custom manufacturing ERPs, shape-aware metallurgy weight calculation engines, and shop-floor mobile tools for Indian industrial companies.
+              Parth Raval is Founder &amp; Lead Software Architect at Gayatri Technology, a global IT agency partnering with businesses across every niche to design websites, mobile apps, custom ERPs, and AI workflow automations.
             </p>
             <div className="pt-2 border-t border-rule flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex flex-wrap items-center gap-3 text-muted">
@@ -421,7 +421,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
               A Personal Note from Parth Raval
             </h3>
             <p className="text-sm sm:text-base text-ink-2 leading-relaxed italic">
-              &quot;We see many business owners in Rajkot and Gujarat get burned by massive software promises that end up gathering dust because they don&apos;t fit the daily routine of the people on the floor. Start small, solve the real operational bottleneck first, and let your software grow with your workflow.&quot;
+              &quot;Too many ambitious businesses get burned by bloated software promises that gather dust because they don&apos;t match how their team actually works. Start with clear architecture, solve your core bottleneck first, and partner with engineers who build technology that grows with your business.&quot;
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-rule">
               <span className="text-xs text-muted">

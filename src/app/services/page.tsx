@@ -31,13 +31,13 @@ import {
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Custom Business Software & ERP Services",
+  title: "Global IT & Custom Software Engineering Services",
   description:
-    "We engineer custom business software, industrial ERPs, mobile dispatch tools, and B2B portals in Rajkot, Gujarat. 100% owned, zero per-seat fees.",
+    "We partner with businesses worldwide to build custom software, web applications, mobile apps, ERPs, B2B portals, and AI automation. 100% owned, zero seat fees.",
   path: "/services",
-  openGraphTitle: "Custom Business Software & ERP Services | Gayatri Technology",
+  openGraphTitle: "Global IT & Custom Software Services | Gayatri Technology",
   openGraphDescription:
-    "Custom business software, ERP systems, web applications, and mobile tools built around your actual workflow.",
+    "Custom web platforms, mobile apps, ERP/CRM systems, and AI workflow automation engineered around any business niche.",
 });
 
 interface ServiceVertical {
@@ -79,12 +79,12 @@ const detailedServices: ServiceVertical[] = [
     id: "erp-operations",
     icon: Cpu,
     title: "ERP & Operations Systems",
-    tag: "Manufacturing & Yard",
+    tag: "Operations & Multi-Branch",
     badge: "Live Inventory & Dispatch",
-    whoNeedsIt: "Manufacturers, metal suppliers, fabricators, and multi-branch industrial groups.",
-    problem: "Stock counts are constantly out of date, and issuing delivery challans involves manual calculations.",
-    whatWeBuild: "Piece-by-piece and batch inventory tracking, shape-aware auto weight engines, and digital challans.",
-    useCase: "A steel wholesaler tracking tonnes across Rajkot and Jamnagar facilities with instant challan printing.",
+    whoNeedsIt: "Service businesses, distributors, multi-branch groups, logistics providers, and manufacturers.",
+    problem: "Stock, client orders, and financial tallies fall out of sync across departments and locations.",
+    whatWeBuild: "Real-time inventory tracking, automated calculation engines, custom CRMs, and digital invoicing or dispatch workflows.",
+    useCase: "A multi-branch wholesaler synchronizing stock across multiple locations with instant mobile order and dispatch printing.",
     deliverables: [
       "Multi-facility stock synchronization with low-stock alerts",
       "Shape-aware weight formula engine (Round, Flat, Pipe, Sheet)",
@@ -97,16 +97,16 @@ const detailedServices: ServiceVertical[] = [
   {
     id: "websites-web-apps",
     icon: Globe,
-    title: "Websites & Web Applications",
-    tag: "Brand & Inquiries",
+    title: "Websites, SaaS & Web Applications",
+    tag: "Global Brand & Growth",
     badge: "Search & Conversion",
-    whoNeedsIt: "Businesses that want an authoritative web presence that brings in real buyer inquiries.",
-    problem: "Outdated, slow website templates that fail to explain technical capability or rank on Google.",
-    whatWeBuild: "Fast company websites, interactive product catalogs, specification search, and inquiry forms.",
-    useCase: "An industrial manufacturer showcasing 30+ technical specifications with 1-click WhatsApp quote buttons.",
+    whoNeedsIt: "Startups, SaaS companies, agencies, healthcare, hospitality, and B2B firms wanting high-converting web platforms.",
+    problem: "Slow website templates or clunky SaaS tools that fail to showcase authority, rank on search, or convert global traffic.",
+    whatWeBuild: "High-speed company websites, interactive booking or catalog engines, SaaS MVPs, and intelligent quote forms.",
+    useCase: "A B2B services company launching an interactive searchable catalog with 1-click quotation requests and express turnaround selection.",
     deliverables: [
-      "Custom responsive design tailored to your company identity",
-      "Fast page load optimized for mobile networks across India",
+      "Custom responsive design tailored to your brand identity",
+      "Sub-second page load optimized for global users on mobile and desktop",
       "Structured SEO schema and local business search optimization",
       "Direct integration with WhatsApp and inquiry notification emails",
     ],
@@ -117,15 +117,15 @@ const detailedServices: ServiceVertical[] = [
     id: "mobile-apps",
     icon: Smartphone,
     title: "Mobile Applications",
-    tag: "Floor & Field Operations",
-    badge: "Shop-Floor Ready",
-    whoNeedsIt: "Companies with warehouse supervisors, delivery drivers, or field sales agents.",
-    problem: "Workers on factory floors or delivery trucks cannot carry laptops to record stock or orders.",
-    whatWeBuild: "Fast, rugged mobile applications with large buttons, barcode support, and offline-friendly data.",
-    useCase: "Warehouse supervisors recording incoming stock and verifying piece weights directly on mobile.",
+    tag: "Customer & Field Apps",
+    badge: "iOS & Android",
+    whoNeedsIt: "Businesses empowering customers, field teams, remote technicians, retail managers, or logistics staff.",
+    problem: "Desktop-bound software slows down mobile teams, field agents, and customers trying to act in real time.",
+    whatWeBuild: "Fast, intuitive Android and iOS mobile apps with offline resilience, barcode/QR scanning, and push workflows.",
+    useCase: "Field personnel and operations supervisors updating records, capturing orders, and issuing receipts on their phones.",
     deliverables: [
       "Cross-platform Android and iOS application",
-      "Offline-friendly architecture for poor-network warehouse zones",
+      "Offline-friendly architecture for remote or low-connectivity zones",
       "Camera barcode and document scanning support",
       "Instant PDF challan generation and sharing",
     ],
@@ -186,8 +186,8 @@ const faqs = [
     a: "Yes, completely. Upon final milestone payment, you own 100% of the custom codebase and database. We deploy directly to your cloud account (e.g. AWS, DigitalOcean, Hetzner), ensuring zero vendor lock-in.",
   },
   {
-    q: "Can the software work for factory workers on their phones?",
-    a: "Yes. We design mobile and tablet-first screens specifically for warehouse and shop-floor conditions: large buttons, minimal typing, high-contrast layouts, and instant photo or barcode capture.",
+    q: "Can the software work for field, retail, or warehouse teams on mobile devices?",
+    a: "Yes. We design fast mobile and tablet-first experiences tailored for teams on the move—featuring intuitive touch UI, minimal typing, barcode/QR support, and offline-capable data capture.",
   },
   {
     q: "What support is provided after launch?",
@@ -242,19 +242,19 @@ export default function ServicesPage() {
                 {/* Main Headline - Left-aligned, 3 lines with color contrast */}
                 <h1 className="text-3xl min-[480px]:text-4xl sm:text-5xl lg:text-[48px] xl:text-[54px] font-extrabold tracking-tight font-display leading-[1.12] text-balance">
                   <span className="text-zinc-900">
-                    Custom software systems engineered<br className="hidden sm:inline" />{" "}
+                    Technology solutions engineered<br className="hidden sm:inline" />{" "}
                     for{" "}
                   </span>
                   <span className="text-emerald-800">
-                    factory floors, godowns,<br className="hidden sm:inline" />{" "}
-                    and growing teams.
+                    ambitious startups, brands,<br className="hidden sm:inline" />{" "}
+                    and global teams.
                   </span>
                 </h1>
 
                 {/* Subtitle */}
                 <p className="text-base sm:text-lg md:text-xl text-ink-2 max-w-2xl leading-relaxed">
-                  We build custom applications, industrial ERP systems, and web platforms designed to
-                  replace scattered spreadsheets and save hours of manual work every day.
+                  We partner with businesses across every niche worldwide to build custom web apps, mobile
+                  software, ERPs, and automations that replace manual chaos and scale revenue.
                 </p>
 
                 {/* Bordered Trust Pills with Checkmark Icons */}
@@ -354,7 +354,7 @@ export default function ServicesPage() {
                 What custom software and ERP systems does Gayatri Technology engineer?
               </h2>
               <p className="aeo-answer text-sm sm:text-base text-ink-2 leading-relaxed">
-                Gayatri Technology engineers six practical software disciplines in Rajkot: internal operations consoles, shop-floor manufacturing ERPs, fast Next.js company websites, rugged Android warehouse apps, B2B wholesale ordering portals, and official WhatsApp Cloud API workflow automations—all delivered with 100% client source code ownership.
+                Gayatri Technology engineers six practical IT &amp; software disciplines for global businesses in every niche: custom internal operations consoles, ERP/CRM platforms, fast Next.js company &amp; SaaS websites, Android &amp; iOS apps, e-commerce &amp; B2B portals, and AI &amp; WhatsApp Cloud API automations—all delivered with 100% client source code ownership.
               </p>
             </div>
 
@@ -472,7 +472,7 @@ export default function ServicesPage() {
               </h2>
               {/* Standalone 40-60 Word Direct Answer Block for AEO */}
               <p className="aeo-answer text-sm sm:text-base text-ink-2 leading-relaxed">
-                Custom business software is engineered around your specific operational workflows, giving you 100% source code ownership and zero monthly per-seat licensing fees. Unlike generic off-the-shelf SaaS packages that enforce rigid menus, custom systems streamline factory-floor dispatch and inventory tracking with sub-second execution speed.
+                Custom business software is engineered around your specific business model, giving you 100% source code ownership and zero monthly per-seat licensing fees. Unlike generic off-the-shelf SaaS packages that enforce rigid menus, custom systems unify customer experience, operations, and reporting with sub-second execution speed.
               </p>
             </div>
 
@@ -504,7 +504,7 @@ export default function ServicesPage() {
                       Workflow Adaptation
                     </th>
                     <td className="py-3.5 px-5 font-semibold text-accent bg-accent/5">
-                      Built 100% around your exact factory and stockyard procedures.
+                      Built 100% around your exact team, customer, and business workflows.
                     </td>
                     <td className="py-3.5 px-5">
                       Forces your team into rigid, foreign templates with mandatory fields.
@@ -552,10 +552,10 @@ export default function ServicesPage() {
                   </tr>
                   <tr className="hover:bg-paper-2/60 transition-colors">
                     <th scope="row" className="py-3.5 px-5 font-bold text-ink bg-paper font-sans">
-                      Shop-Floor Mobile Usability
+                      Mobile &amp; Cross-Device Usability
                     </th>
                     <td className="py-3.5 px-5 font-semibold text-accent bg-accent/5">
-                      2-tap touch screens designed for yard supervisors wearing work gloves.
+                      Fast, responsive interfaces built cleanly for phones, tablets, and desktops.
                     </td>
                     <td className="py-3.5 px-5">
                       Cluttered desktop forms requiring fine mouse clicks and excessive typing.
@@ -619,7 +619,7 @@ export default function ServicesPage() {
               </h2>
               {/* Standalone 40-60 Word Direct Answer Block for AEO */}
               <p className="aeo-answer text-sm sm:text-base text-ink-2 leading-relaxed">
-                We provide fixed-scope milestone contracts for custom business software and industrial ERP systems across Gujarat. Clients receive 100% source code ownership, zero recurring per-user licensing fees, direct lead engineer communication, mobile-first shop-floor interfaces, and a standard 30-day post-launch warranty covering all functional requirements.
+                We partner with businesses globally across every niche through fixed-scope milestone contracts for custom software, web platforms, and ERPs. Clients receive 100% source code ownership, zero recurring per-user licensing fees, direct senior engineer access, mobile-first interfaces, and a 30-day post-launch warranty.
               </p>
             </div>
 

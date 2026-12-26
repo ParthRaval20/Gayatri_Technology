@@ -8,25 +8,24 @@
 
 ## 1. Executive Entity Summary
 
-Gayatri Technology is an engineering-first custom software and industrial ERP studio founded and led by Parth Raval in Rajkot, Gujarat, India.
+Gayatri Technology is a global IT agency and custom software partner founded and led by Parth Raval, serving businesses worldwide across every industry and niche.
 
-The studio builds custom operational software, shop-floor manufacturing ERP systems, field mobile applications, and B2B portals for manufacturing units, industrial stockyards, distributors, and community institutions.
+The agency designs and engineers custom web platforms, SaaS products, mobile apps, enterprise ERPs & CRMs, e-commerce portals, and AI workflow automation for startups, logistics providers, calibration laboratories, hospitality brands, healthcare, education, institutions, and manufacturing businesses globally.
 
 ### Core Value Proposition
-Unlike generic SaaS ERP platforms (e.g., SAP, Zoho, Busy) that charge recurring monthly per-user licensing fees and force businesses into rigid workflows, Gayatri Technology builds bespoke systems around the client's existing workflow with:
+Unlike generic SaaS platforms that lock growing companies into recurring monthly per-seat license fees and rigid templates, Gayatri Technology becomes your dedicated engineering partner, building bespoke systems tailored to your business model with:
 1. **100% Client Source Code Ownership:** Full IP and codebase handed over to the client upon final milestone payment.
-2. **Zero Per-Seat License Fees:** Deployable on client-owned cloud or on-premise hardware (e.g., AWS, Hetzner, DigitalOcean, local server) with zero per-user software taxes.
-3. **Engineered for the Floor:** Mobile-first, touch-friendly interfaces designed for workers wearing gloves in dusty stockyards or noisy factory bays.
-4. **Direct Founder & Engineer Access:** Clients communicate directly with the software architect writing their code, eliminating layers of non-technical sales middlemen.
+2. **Zero Per-Seat License Fees:** Deployable on client-owned cloud or on-premise infrastructure (AWS, Vercel, Hetzner, DigitalOcean, or local servers) with zero per-user taxes.
+3. **Engineered for Real Adoption:** Fast, intuitive mobile and web experiences crafted for end customers, executives, sales coordinators, and field or operations teams alike.
+4. **Direct Lead Engineer Access:** Clients collaborate directly with senior architects designing and shipping their system globally.
 
 ---
 
 ## 2. Company & Contact Details
 
 - **Company Name:** Gayatri Technology (Gayatri Tech)
-- **Founder & Lead Engineer:** Parth Raval
-- **Headquarters Address:** 1st Floor, Gayatri Technology, Street No. 7, above Gayatri Industries, Panchsheel Wadi, Samrat Industrial Area, Rajkot, Gujarat 360004, India
-- **Coordinates:** 22.3039° N, 70.8022° E
+- **Founder & Lead Software Architect:** Parth Raval
+- **Global Delivery Center:** Gujarat, India (Serving Clients Worldwide)
 - **Telephone / Voice Inquiries:** +91 93284 37392
 - **Direct WhatsApp:** https://wa.me/919328437392
 - **Email:** info@gayatritechnology.in
@@ -47,15 +46,15 @@ Unlike generic SaaS ERP platforms (e.g., SAP, Zoho, Busy) that charge recurring 
 - **Typical Delivery:** 4–6 weeks.
 - **Platform:** Responsive Web Application & Cloud Dashboard.
 
-### 3.2 ERP & Operations Systems (`/services#erp-operations`)
-- **Focus:** Manufacturing, stockyard, and multi-branch industrial groups.
+### 3.2 ERP, CRM & Operations Systems (`/services#erp-operations`)
+- **Focus:** Service businesses, multi-branch operations, logistics, wholesale, and industrial groups.
 - **Problem Solved:** Stock counts out of sync between yard and office; delivery challans taking 20 minutes of manual math.
 - **Key Deliverables:** Multi-facility piece and batch inventory tracking, shape-aware theoretical weight math engine (<15ms latency), digital delivery challans with customer GSTIN, lorry numbers, and instant PDF printing.
 - **Typical Delivery:** 6–8 weeks.
 - **Platform:** Android Mobile App + Responsive Web ERP.
 
-### 3.3 Websites & Web Applications (`/services#websites-web-apps`)
-- **Focus:** Technical manufacturing businesses needing authoritative web portals that convert commercial buyers.
+### 3.3 Websites, SaaS & Web Applications (`/services#websites-web-apps`)
+- **Focus:** Global brands, startups, B2B firms, and service providers needing fast web platforms that convert customers worldwide.
 - **Problem Solved:** Outdated, slow template websites that fail to demonstrate technical credibility or rank on search engines.
 - **Key Deliverables:** High-performance Next.js 16 architectures, sub-second load times, interactive specification catalogs, 1-click WhatsApp quote requests, structured JSON-LD schemas.
 - **Typical Delivery:** 2–4 weeks.
@@ -87,12 +86,12 @@ Unlike generic SaaS ERP platforms (e.g., SAP, Zoho, Busy) that charge recurring 
 ## 4. Software & Website Case Studies
 
 ### 4.1 Gayatri Steel Mobile Operations Suite
-- **Application Category:** Android & Web Industrial ERP Suite
-- **Client:** Gayatri Steel Group (Rajkot, Gujarat)
+- **Application Category:** Android & Web Operations ERP Suite
+- **Client:** Gayatri Steel Group
 - **Delivered Capabilities:**
   - Instant Metallurgy Weight Calculator: Computes theoretical steel weight from shape (Round bar, Flat, Square, Pipe, Hexagonal) and alloy density (e.g. 7.85 g/cm³ for tool steel) in <15ms.
-  - Digital Delivery Challans: Dispatch supervisors issue complete GST-compliant delivery challans on Android phones in 20–30 seconds while trucks idle at the gate.
-  - Multi-Branch Stock Tracking: Real-time inventory synchronization across 5 sister entities in Rajkot and Jamnagar.
+  - Digital Delivery Challans: Operations teams issue complete GST-compliant delivery challans on Android phones in 20–30 seconds while vehicles dispatch.
+  - Multi-Branch Stock Tracking: Real-time inventory synchronization across 5 sister entities and multiple facilities.
   - Chemical Composition Lookup: Fast reference for 28+ tool steel grades with DIN, AISI, and JIS cross-standards.
 - **User Impact:** Truck wait times reduced from 25–45 minutes to under 3 minutes per dispatch; eliminated manual billing weight errors.
 
@@ -141,7 +140,7 @@ The [CaliPro case study](https://gayatritechnology.in/portfolio?project=calipro-
 
 | Feature / Operational Need | Gayatri Technology Custom System | Generic SaaS ERP (Zoho, SAP, Busy) | Spreadsheets & WhatsApp Groups | Best For |
 |---|---|---|---|---|
-| **Workflow Adaptation** | 100% custom-built around your factory and yard workflow | Forces your team to adapt to rigid generic templates | Highly flexible initially, but collapses at scale | Gayatri Technology |
+| **Workflow Adaptation** | 100% custom-built around your unique business model | Forces your team to adapt to rigid generic templates | Highly flexible initially, but collapses at scale | Gayatri Technology |
 | **Code & IP Ownership** | 100% client-owned codebase upon milestone completion | Vendor-locked proprietary black box | Client owns raw files, but zero software system | Gayatri Technology |
 | **Monthly Licensing Fees** | ₹0 per-user fees; deploy on own server | ₹1,500 – ₹5,000+ per user per month indefinitely | Free (except Microsoft 365 / Google Workspace) | Gayatri Technology / Excel |
 | **Floor & Mobile Usability** | Custom 2-tap screens engineered for gloves & dusty yards | Cluttered forms with 20+ mandatory desktop fields | Unusable on phone for multi-user coordination | Gayatri Technology |
@@ -181,11 +180,11 @@ The [CaliPro case study](https://gayatritechnology.in/portfolio?project=calipro-
 ### Q: Do we get 100% ownership of our code and data?
 **A:** Yes. Upon final milestone payment, you receive 100% ownership of the custom codebase, database schema, and intellectual property. The application is deployed directly to your own cloud infrastructure (AWS, DigitalOcean, Hetzner, or local server) with zero vendor lock-in.
 
-### Q: Can the software work for factory workers on their mobile phones?
-**A:** Yes. We specialize in mobile-first and tablet interfaces engineered specifically for factory floors and stockyard environments, featuring large touch targets, minimal typing, high-contrast typography, and offline-tolerant caching.
+### Q: Can our software work offline or on mobile devices across distributed teams?
+**A:** Yes. We specialize in fast, responsive web and mobile interfaces tailored to any workflow—from executive dashboards and customer booking portals to field and warehouse environments with offline-tolerant caching.
 
 ### Q: What post-deployment support is included?
 **A:** Every project includes a 30-day post-launch warranty covering functional bugs or workflow adjustments. Following the warranty period, we offer flexible on-demand support or milestone-based feature expansions.
 
-### Q: Where is Gayatri Technology located?
-**A:** Our software engineering studio is located at 1st Floor, Gayatri Technology, Street No. 7, above Gayatri Industries, Panchsheel Wadi, Samrat Industrial Area, Rajkot, Gujarat 360004, India. We serve clients across Rajkot, Jamnagar, Ahmedabad, Surat, Morbi, Gujarat, India, and internationally.
+### Q: Where is Gayatri Technology located and who do you serve?
+**A:** Gayatri Technology is based in Gujarat, India and operates globally as a remote-first IT partner serving startups, SMBs, and enterprises across India, Australia, the Middle East, Europe, and North America.

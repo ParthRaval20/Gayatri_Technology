@@ -21,27 +21,27 @@ import { LinkedinIcon } from "@/components/SocialIcons";
 import FounderPhoto from "@/components/FounderPhoto";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "About Parth Raval & Engineering Studio",
+  title: "About Parth Raval & Global IT Engineering Agency",
   description:
-    "Gayatri Technology is a founder-led software studio in Rajkot founded by Parth Raval. We engineer custom ERP and business tools for Indian manufacturing.",
+    "Gayatri Technology is a founder-led global IT & software engineering agency founded by Parth Raval, partnering with businesses across every niche worldwide.",
   path: "/about",
-  openGraphTitle: "About Gayatri Technology | Founder-Led Software Studio",
+  openGraphTitle: "About Gayatri Technology | Your Global Technology Partner",
   openGraphDescription:
-    "Custom software built around the way your business works. Founded in Rajkot, Gujarat.",
+    "Custom software, web platforms, mobile apps, ERPs, and automation engineered around how your business scales globally.",
 });
 
 const aboutFaqs = [
   {
-    q: "Who founded Gayatri Technology and who actually writes the software?",
-    a: "Gayatri Technology was founded by Parth Raval, Lead Software Engineer based in Rajkot, Gujarat. Unlike traditional agencies that outsource work after sales calls, Parth Raval directly designs the database schemas, writes production code, and oversees factory-floor deployment.",
+    q: "Who founded Gayatri Technology and who actually builds our software?",
+    a: "Gayatri Technology was founded by Parth Raval, Founder & Lead Software Architect based in Gujarat, India. Unlike agencies that pass projects to junior freelancers after a sales pitch, senior engineers architect your database, write production code, and ship every milestone directly with you.",
   },
   {
-    q: "Where is Gayatri Technology located and do you visit client factories?",
-    a: "Our studio is at 1st Floor, Street No. 7, above Gayatri Industries, Panchsheel Wadi, Samrat Industrial Area, Rajkot, Gujarat 360004. For clients across Rajkot, Jamnagar, Morbi, and Ahmedabad, we observe warehouse and dispatch operations on-site before building.",
+    q: "What kinds of businesses and industries do you partner with?",
+    a: "We serve businesses across every niche globally—from SaaS startups, global freight logistics, calibration labs, and B2B commerce to hospitality, salons, education, healthcare, institutions, and manufacturing operations.",
   },
   {
-    q: "Do you work with clients outside Rajkot and Gujarat?",
-    a: "Yes. While deeply rooted in Gujarat's manufacturing corridor, we deliver custom Next.js portals, operational web platforms, and remote industrial software engagements across India and internationally with transparent milestone demos.",
+    q: "Do you work with international clients remotely?",
+    a: "Yes. Operating remotely from Gujarat, India as a global technology partner, we deliver full-stack Next.js platforms, mobile applications, custom ERPs, and workflow automations for teams across India, Australia, UAE, Europe, and North America.",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function AboutPage() {
         url: `${siteConfig.url}/about`,
         name: "About Gayatri Technology",
         description:
-          "Gayatri Technology is an engineering-first custom software and industrial ERP studio founded by Parth Raval in Rajkot, Gujarat.",
+          "Gayatri Technology is a global IT & custom software engineering agency founded by Parth Raval, partnering with ambitious businesses worldwide.",
         isPartOf: {
           "@id": `${siteConfig.url}/#website`,
         },
@@ -96,9 +96,9 @@ export default function AboutPage() {
         "@type": "Person",
         "@id": `${siteConfig.url}/about#parth-raval`,
         name: "Parth Raval",
-        jobTitle: "Founder & Lead Software Engineer",
+        jobTitle: "Founder & Lead Software Architect",
         description:
-          "Software architect specializing in shop-floor manufacturing ERPs, shape-aware metallurgy weight calculation engines, and custom operational software in Gujarat.",
+          "Software architect helping businesses worldwide across every niche build custom web platforms, mobile applications, ERPs, SaaS, and workflow automations.",
         url: `${siteConfig.url}/about`,
         sameAs: [siteConfig.social.linkedin.url],
         worksFor: {
@@ -123,29 +123,28 @@ export default function AboutPage() {
               {/* Left Column: Mission Story & Single H1 */}
               <div data-motion="rise" className="lg:col-span-7 space-y-5">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00875A] block">
-                  FOUNDER-LED SOFTWARE STUDIO &bull; RAJKOT, GUJARAT
+                  GLOBAL IT AGENCY &bull; SERVING ALL NICHES WORLDWIDE
                 </span>
 
                 <h1 className="text-2xl min-[360px]:text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#091C0F] tracking-tight font-display leading-[1.14]">
-                  An engineering studio in Rajkot built for the factory floor, not the boardroom.
+                  A technology partner built around your business—not rigid software templates.
                 </h1>
 
                 <div className="space-y-4 text-sm sm:text-base text-[#475569] leading-relaxed pt-2">
                   <p>
-                    Every day in industrial hubs like Rajkot and across Gujarat, ambitious companies
-                    run into the same roadblock: they grow fast, but their operational systems remain
-                    stuck in loose Excel sheets, physical registers, and chaotic WhatsApp threads.
+                    Ambitious businesses in every industry run into the same scaling bottleneck: they grow rapidly,
+                    while their customer experiences, booking workflows, inventory records, and internal operations remain
+                    trapped in scattered spreadsheets, disconnected apps, and repetitive WhatsApp threads.
                   </p>
                   <p>
-                    When they try off-the-shelf software or rigid ERP packages, they find themselves
-                    forced to adapt to someone else&apos;s workflow. The software asks for 30 unnecessary
-                    fields, crashes on mobile phones in the yard, or doesn&apos;t understand the way raw materials,
-                    delivery challans, or Indian GST accounts work.
+                    Off-the-shelf SaaS packages rarely adapt to how great businesses actually operate. They charge
+                    ballooning per-user subscription fees, bloat screens with irrelevant fields, and limit custom
+                    automation across sales, dispatch, finance, and customer engagement.
                   </p>
                   <p>
-                    That is why Gayatri Technology exists. We sit down with founders, production
-                    managers, and warehouse teams to build clean software that fits their business
-                    like a glove.
+                    That is why Gayatri Technology exists. We partner directly with founders and business leaders across
+                    every niche globally—building fast, intuitive websites, mobile apps, custom ERPs, and AI
+                    automations tailored around your competitive edge.
                   </p>
                 </div>
 
@@ -153,7 +152,7 @@ export default function AboutPage() {
                   <div className="flex items-center gap-1.5 text-slate-700">
                     <MapPin className="w-4 h-4 text-[#00875A]" />
                     <span>
-                      1st Floor, Gayatri Technology, Street No. 7, above Gayatri Industries, Panchsheel Wadi, Samrat Industrial Area, Rajkot 360004
+                      Global Remote Delivery &bull; Headquartered in Gujarat, India &bull; Serving Clients Worldwide
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 text-slate-700">
@@ -190,7 +189,7 @@ export default function AboutPage() {
                       LEAD ENGINEER &amp; FOUNDER
                     </span>
                     <span className="text-[11px] font-semibold text-slate-600 bg-white px-2.5 py-0.5 rounded-full border border-[#E2E8F0]">
-                      Rajkot, Gujarat
+                      Gujarat, India &bull; Global
                     </span>
                   </div>
 
@@ -361,13 +360,13 @@ export default function AboutPage() {
           <div className="screen-container max-w-4xl mx-auto">
             <div className="mb-10 text-left">
               <span className="text-[#00875A] font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
-                STUDIO OVERVIEW &bull; AEO STANDARDS
+                AGENCY OVERVIEW &bull; AEO STANDARDS
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#091C0F] tracking-tight font-display mb-3">
-                Who is Gayatri Technology and how does the Rajkot studio operate?
+                Who is Gayatri Technology and how do we partner with global businesses?
               </h2>
               <p className="aeo-answer text-sm sm:text-base text-[#475569] leading-relaxed">
-                Gayatri Technology is a founder-led custom software and industrial ERP studio in Rajkot, Gujarat, led by Parth Raval. We visit factory floors and godowns directly, build mobile-first operational tools around existing workflows, deliver 100% source code ownership, and eliminate recurring monthly per-seat software fees.
+                Gayatri Technology is a founder-led global IT and custom software engineering agency led by Parth Raval from Gujarat, India. We partner with startups, service brands, B2B teams, and enterprises across every niche to engineer fast web platforms, mobile apps, custom ERPs, and automations with 100% source code ownership and zero recurring seat taxes.
               </p>
             </div>
 

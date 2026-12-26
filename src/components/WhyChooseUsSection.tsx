@@ -15,17 +15,17 @@ const compactPrinciples = [
   {
     num: "01",
     title: "Understand Before Building",
-    summary: "Audit physical registers & Excel before writing code.",
+    summary: "Map business goals & real bottlenecks before writing code.",
   },
   {
     num: "02",
-    title: "Build For The Workflow",
-    summary: "Software adapts to the factory floor, never vice-versa.",
+    title: "Build For Any Niche",
+    summary: "Software adapts cleanly to your workflow, never vice-versa.",
   },
   {
     num: "03",
-    title: "Keep It Practical",
-    summary: "Large touch buttons for operators wearing gloves.",
+    title: "Keep It Fast & Intuitive",
+    summary: "Polished interfaces customers and teams adopt immediately.",
   },
   {
     num: "04",
@@ -44,23 +44,23 @@ export default function WhyChooseUsSection() {
           <div data-motion="rise" className="lg:col-span-7 bg-paper-2 p-6 sm:p-10 rounded-2xl sm:rounded-3xl border border-rule shadow-xs space-y-6">
             <div className="flex items-center justify-between border-b border-rule pb-4">
               <span className="text-xs font-mono font-bold text-accent uppercase tracking-wider">
-                FOUNDER COMMITMENT &bull; DIRECT RESPONSIBILITY
+                FOUNDER COMMITMENT &bull; GLOBAL DELIVERY
               </span>
               <span className="text-[11px] font-semibold text-muted bg-paper px-2.5 py-0.5 rounded-full border border-rule">
-                Rajkot, Gujarat
+                India &bull; Worldwide
               </span>
             </div>
 
             <div className="space-y-4 text-sm sm:text-base text-ink-2 leading-relaxed">
               <p>
-                &ldquo;Gayatri Technology started with a simple observation in Rajkot: growing
-                businesses were spending good money on software that created more work instead of less.
-                Generic templates and off-the-shelf software forced people into unnatural workflows.&rdquo;
+                &ldquo;Gayatri Technology started with a simple observation: ambitious businesses
+                across every niche were spending good money on rigid software and SaaS subscriptions
+                that created more friction instead of less.&rdquo;
               </p>
               <p>
-                &ldquo;We take personal responsibility for every system we build. You talk directly
-                to the people designing and coding your application, and we stick with you until it
-                actually runs smoothly in your daily operations.&rdquo;
+                &ldquo;We operate as your long-term technology partner. You work directly with
+                the architects designing and coding your platform, and we stay committed until
+                it drives measurable growth in your daily business.&rdquo;
               </p>
             </div>
 
@@ -106,7 +106,7 @@ export default function WhyChooseUsSection() {
             </h2>
             <p className="text-xs sm:text-sm text-muted leading-relaxed">
               Every project is backed by direct lead engineer access, transparent milestone billing,
-              a 30-day on-floor warranty, and 100% source code ownership.
+              a 30-day post-launch warranty, and 100% source code ownership.
             </p>
 
             <div className="space-y-2.5 pt-2">
@@ -120,7 +120,7 @@ export default function WhyChooseUsSection() {
               </div>
               <div className="p-3 rounded-xl bg-paper-2 border border-rule flex items-center gap-2.5 text-xs text-ink font-semibold">
                 <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
-                <span>30-Day post-deployment floor adoption warranty</span>
+                <span>30-Day post-launch warranty &amp; global support</span>
               </div>
             </div>
           </div>

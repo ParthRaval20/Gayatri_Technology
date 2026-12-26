@@ -37,24 +37,24 @@ export const metadata: Metadata = createPageMetadata({
 
 const homepageFaqs = [
   {
-    q: "What types of custom software does Gayatri Technology build?",
-    a: "Gayatri Technology specializes in building custom operational software, factory-floor manufacturing ERPs, Android stockyard apps with instant weight calculators, B2B wholesale portals, and automated WhatsApp delivery challan systems for Indian businesses.",
+    q: "What types of custom software and IT solutions does Gayatri Technology build?",
+    a: "Gayatri Technology is a global IT agency building custom web platforms, SaaS applications, mobile apps, tailored CRMs and ERPs, e-commerce portals, and AI & WhatsApp workflow automation engineered for businesses across every niche.",
   },
   {
     q: "How does custom software compare to ready-made SaaS like Zoho or SAP?",
     a: "Unlike generic SaaS which charges recurring ₹1,500–₹5,000 per user every month and forces teams into rigid templates, our custom software gives you 100% source code ownership, zero per-seat fees, and screens designed for your team's exact workflow.",
   },
   {
-    q: "Can our existing Tally accounting system connect with your software?",
-    a: "Yes. We design custom operational front-ends that manage client orders, inventory allocation, and dispatch dispatches on the floor, while syncing clean invoice data directly into Tally for GST filing and accounting.",
+    q: "Can our existing accounting, CRM, or payment tools connect with your software?",
+    a: "Yes. We design custom operational front-ends that manage client inquiries, inventory, billing, and mobile workflows while syncing clean financial ledgers and webhooks seamlessly with Tally, payment gateways, CRM APIs, and WhatsApp.",
   },
   {
     q: "How long does a typical custom software project take to deliver?",
-    a: "Most custom operational systems and portals are delivered in 4 to 8 weeks through phased milestone sprints. Critical workflows are deployed first so your team starts benefiting immediately.",
+    a: "Web platforms and digital portals typically launch in 2 to 4 weeks, while full multi-module ERPs and custom operational systems deploy in 4 to 8 weeks through phased milestone sprints.",
   },
   {
-    q: "Where is Gayatri Technology located and what areas do you serve?",
-    a: "Our software engineering studio is located at 1st Floor, Gayatri Technology, Street No. 7, above Gayatri Industries, Panchsheel Wadi, Samrat Industrial Area, Rajkot, Gujarat 360004. We serve manufacturing, trading, and industrial clients across Rajkot, Jamnagar, Ahmedabad, Gujarat, India, and internationally.",
+    q: "Do you work across different industries and deliver globally?",
+    a: "Yes. Operating remotely from Gujarat, India as a global technology partner, we build custom software for startups, logistics firms, calibration labs, hospitality brands, healthcare, salons, education, B2B commerce, and manufacturing clients across India, Australia, UAE, Europe, and North America.",
   },
 ];
 
@@ -94,7 +94,7 @@ export default async function Home() {
               </h2>
               {/* Standalone 40-60 Word Direct Answer Block for AEO */}
               <p className="aeo-answer text-sm sm:text-base text-ink-2 leading-relaxed">
-                Gayatri Technology designs tailored software and ERP systems in Rajkot, Gujarat. We replace fragmented spreadsheets and high-cost SaaS tools with 100% owned, mobile-friendly applications engineered around how your production, stockyard, and commercial teams actually work, backed by fixed-milestone pricing and direct engineer access.
+                Gayatri Technology is a global IT agency and technology partner for businesses across every niche. We replace fragmented spreadsheets and expensive per-seat SaaS subscriptions with 100% owned websites, mobile apps, custom ERPs, and AI workflow automations engineered around how your business operates, backed by fixed-milestone pricing and direct senior engineer access.
               </p>
             </div>
 

@@ -16,8 +16,8 @@ const valueProps = [
   },
   {
     icon: Smartphone,
-    label: "Factory & Mobile Ready",
-    desc: "Simple interfaces your team can use on phone",
+    label: "Web, Mobile & ERP Ready",
+    desc: "Fast UI your team and customers love using",
   },
   {
     icon: ShieldCheck,
@@ -26,8 +26,8 @@ const valueProps = [
   },
   {
     icon: MapPin,
-    label: "Rooted in Rajkot, Gujarat",
-    desc: "Serving businesses locally & beyond",
+    label: "Delivering Globally",
+    desc: "Your technology partner across all time zones",
   },
 ];
 
@@ -37,13 +37,13 @@ export default function TrustValueStrip() {
       <div className="screen-container">
         <div data-motion="rise" className="text-center mb-6 sm:mb-8 max-w-2xl mx-auto space-y-1.5">
           <span className="text-accent font-bold text-xs uppercase tracking-wider block font-mono">
-            THE GAYATRI STANDARD &bull; DIRECT RESPONSIBILITY
+            THE GAYATRI STANDARD &bull; GLOBAL IT PARTNER
           </span>
           <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-ink tracking-tight font-display text-balance">
             Why growing businesses choose to build with us
           </h2>
           <p className="text-xs sm:text-sm text-muted max-w-lg mx-auto text-balance">
-            Direct lead engineer access, zero subscription lock-in, and software tailored to your shop floor.
+            Direct lead engineer access, zero subscription lock-in, and software tailored for how your business scales.
           </p>
         </div>
 

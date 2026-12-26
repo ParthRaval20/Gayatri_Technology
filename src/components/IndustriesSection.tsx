@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Factory,
+  Globe,
   Boxes,
   Truck,
   Briefcase,
@@ -25,74 +25,74 @@ interface IndustryItem {
 
 const industries: IndustryItem[] = [
   {
-    icon: Factory,
-    name: "Manufacturing & Metals",
-    tagline: "Metals, Engineering, Fabrication & Industrial Goods",
+    icon: Rocket,
+    name: "Startups & SaaS Products",
+    tagline: "Founders Launching High-Growth Digital Platforms",
     focus: [
-      "Shape-aware piece & tonnage inventory",
-      "Shop-floor production recording on mobile",
-      "Digital delivery challans with vehicle logs",
-      "Multi-facility sync (e.g. Rajkot & Jamnagar)",
+      "Rapid MVP to full production architecture",
+      "Clean Next.js, TypeScript & Python backends",
+      "Subscription billing & multi-tenant permissions",
+      "Scalable PostgreSQL & cloud deployments",
     ],
-    desc: "Built for factory and yard environments where staff need fast, rugged inputs rather than confusing multi-step forms.",
-    ctaText: "See Our Manufacturing ERP Work",
-    ctaHref: "/portfolio?filter=erp#portfolio",
+    desc: "As your technology partner, we engineer maintainable production software so you scale confidently from MVP to enterprise adoption.",
+    ctaText: "Scope Your Product Build",
+    ctaHref: "/contact",
   },
   {
-    icon: Boxes,
-    name: "Wholesale & Distribution",
-    tagline: "Dealers, Stockists & Bulk Distributors",
+    icon: Globe,
+    name: "Hospitality, Wellness & Education",
+    tagline: "Dining, Salons, Clinics & Schools Worldwide",
     focus: [
-      "Customer-specific tier pricing & credit rules",
-      "Live godown stock allocation & hold tags",
-      "Instant WhatsApp order receipts & invoices",
-      "Customer ledger statements & balance lookups",
+      "Direct online booking & table or slot locks",
+      "Automated WhatsApp reminders & confirmations",
+      "Interactive service catalogs with instant carts",
+      "Zero commission marketplace dependency",
     ],
-    desc: "Replaces chaotic telephone orders and memory-based price lists with structured catalogs connected to warehouse stock.",
-    ctaText: "Discuss Your Inventory & Dispatch Setup",
-    ctaHref: "/contact",
+    desc: "Custom web experiences that turn visitors into confirmed bookings while automating follow-ups cleanly.",
+    ctaText: "Test Live Industry Demos",
+    ctaHref: "/demos",
   },
   {
     icon: Truck,
-    name: "Multi-Branch Operations",
-    tagline: "Depots, Stockyards & Transit Operations",
+    name: "Logistics & Transit Operations",
+    tagline: "Freight, Cargo, Multi-Depot & Fleet Teams",
     focus: [
-      "Driver, lorry, and carrier transport documentation",
-      "Automated GSTIN, PO, and delivery challan PDFs",
-      "Instant dispatch confirmation to customer WhatsApp",
-      "Tare weight and batch consignment verification",
+      "Interactive freight planners & gateway maps",
+      "Digital booking, GSTIN & transport documentation",
+      "Automated WhatsApp updates for shippers",
+      "Real-time branch & depot synchronization",
     ],
-    desc: "Accelerates turnaround time at the gate by generating error-free transit papers in under 30 seconds.",
-    ctaText: "Discuss Multi-Branch Sync",
-    ctaHref: "/contact",
+    desc: "Connects customer freight quoting directly with live dispatch operations across regional and global hubs.",
+    ctaText: "Explore Logistics Case Study",
+    ctaHref: "/portfolio?project=vedant-logistics#portfolio",
   },
   {
     icon: Briefcase,
-    name: "Service & Trade",
-    tagline: "Contractors, Commercial Suppliers & Specialized Trade",
+    name: "Service, Calibration & Agencies",
+    tagline: "Labs, Consultants, Contractors & Institutions",
     focus: [
-      "Client inquiry tracking & quotation vault",
-      "Internal multi-step approval workflows",
-      "Role-based staff consoles & task dispatch",
-      "Operational executive telemetry dashboards",
+      "Searchable service & compliance directories",
+      "Prefilled RFQ engines & client portals",
+      "Private CMS editors & approval pipelines",
+      "Member census, IDs & financial ledgers",
     ],
-    desc: "Brings messy email threads and disconnected spreadsheets into one clear operational dashboard.",
-    ctaText: "Automate Your Quotations & Billing",
-    ctaHref: "/contact",
+    desc: "Turns manual service quotes, PDF paperwork, and spreadsheets into calm, structured self-serve portals.",
+    ctaText: "See Service & Portal Builds",
+    ctaHref: "/portfolio?filter=web#portfolio",
   },
   {
-    icon: Rocket,
-    name: "Startups & Growing Products",
-    tagline: "Founders Launching Digital Products & MVPs",
+    icon: Boxes,
+    name: "Wholesale, Commerce & Manufacturing",
+    tagline: "B2B Trade, Distribution & Custom Inventory",
     focus: [
-      "Rapid, disciplined MVP development",
-      "Clean Next.js, React, and Python architectures",
-      "Mobile-ready progressive web applications",
-      "Rock-solid database schemas that scale gracefully",
+      "Shape-aware calculations & live stock sync",
+      "Multi-company switcher across sister entities",
+      "Customer tier pricing & credit tracking",
+      "Mobile order capture & instant challan PDFs",
     ],
-    desc: "We build prototypes and MVPs with production-grade engineering so you don't have to throw away code when traffic grows.",
-    ctaText: "Scope Your MVP or Product Build",
-    ctaHref: "/contact",
+    desc: "Fast, mobile-friendly commerce and inventory systems tailored for trade, warehouses, and manufacturing floors.",
+    ctaText: "See Our ERP & Commerce Work",
+    ctaHref: "/portfolio?filter=erp#portfolio",
   },
 ];
 
@@ -102,14 +102,14 @@ export default function IndustriesSection() {
       <div className="screen-container">
         <div data-motion="rise" className="max-w-3xl mb-10 sm:mb-14">
           <span className="text-[#00875A] font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
-            BUSINESS SECTORS
+            ALL NICHES &bull; GLOBAL INDUSTRIES
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#091C0F] tracking-tight mb-3 font-display">
-            Where we have genuine domain experience
+            A technology partner built for every business niche
           </h2>
           <p className="text-base sm:text-lg text-[#475569]">
-            We only claim industries where we have spent real hours understanding the actual day-to-day
-            workflows, challans, and commercial habits.
+            We work globally across diverse industries—delivering web applications, mobile products, custom
+            ERPs, and automations tailored to any business model.
           </p>
         </div>
 

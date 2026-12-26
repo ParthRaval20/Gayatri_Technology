@@ -56,9 +56,9 @@ const comparisonRows: ComparisonRow[] = [
     title: "Inventory Tracking & Multi-Branch Sync",
     icon: Building2,
     before: {
-      tool: "Disconnected Files Across Godowns",
+      tool: "Disconnected Files Across Branches",
       description:
-        "Stock counts in Rajkot and Jamnagar differ from physical yard piles. Promised material gets double-allocated or delayed at the gate.",
+        "Stock and order records across regional depots or branches fall out of sync with reality. Committed items get double-allocated or delayed.",
     },
     after: {
       system: "Live Multi-Branch Inventory",
@@ -75,9 +75,9 @@ const comparisonRows: ComparisonRow[] = [
         "Off-the-shelf ERPs demand 20 irrelevant fields, forcing staff to abandon the software and spend days manually stitching spreadsheets.",
     },
     after: {
-      system: "Fast, Tailored Floor Systems",
+      system: "Fast, Tailored Business Systems",
       description:
-        "Touch-friendly screens built for actual operators. Instant automated reports on tonnage, dispatches, and balances in 1 click.",
+        "Touch-friendly screens built for your real team. Instant automated reports on sales, bookings, stock, and balances in 1 click.",
     },
   },
 ];
@@ -96,7 +96,7 @@ export default function RealProblemsSection() {
           </h2>
           {/* Standalone 40-60 Word Direct Answer Block for AEO */}
           <p className="aeo-answer text-[length:var(--text-lead)] text-ink-2 leading-relaxed">
-            Most growing industrial businesses stall not because of weak demand, but because manual spreadsheets, paper registers, and disorganized WhatsApp threads create duplicate data entry, conflicting stock counts, and delayed dispatches. Custom operational software replaces fragmented tools with one centralized database tailored to your team&apos;s exact daily workflow.
+            Most growing businesses across every niche stall not because of weak demand, but because manual spreadsheets, disconnected tools, and disorganized WhatsApp threads create duplicate data entry, conflicting inventory, and delayed client execution. Custom software replaces fragmented tools with one centralized system tailored to how your team works.
           </p>
         </div>
 

@@ -37,7 +37,7 @@ export default function CtaBanner() {
                 <Mail className="w-3.5 h-3.5 text-accent-light" />
                 <span>{siteConfig.contact.email}</span>
               </a>
-              <span>Rajkot, Gujarat</span>
+              <span>Serving All Niches Worldwide</span>
             </div>
           </div>
 

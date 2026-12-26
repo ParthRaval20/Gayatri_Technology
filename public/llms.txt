@@ -1,19 +1,19 @@
 # Gayatri Technology
 
-> Gayatri Technology is an engineering-first custom software and industrial ERP studio founded by Parth Raval in Rajkot, Gujarat. The studio designs and deploys custom-built operational web systems, Android stockyard apps, shape-aware metallurgy weight calculation engines, and B2B portals for Indian manufacturers, fabricators, and growing businesses with 100% client source code ownership and zero monthly per-user licensing fees.
+> Gayatri Technology is a global IT agency and software engineering partner founded by Parth Raval, delivering custom websites, SaaS platforms, mobile apps, enterprise ERPs/CRMs, and AI workflow automation for businesses across every niche worldwide—with 100% client source code ownership and zero monthly per-user licensing fees.
 
 ## Core Documentation & Pages
-- [Home](https://gayatritechnology.in/): Software built around how your business works. Overview of custom ERP, case studies, and engineering philosophy.
-- [About Studio & Founder](https://gayatritechnology.in/about): Founder story of Parth Raval, Rajkot engineering studio mission, and core operational principles.
-- [Engineering Capabilities & Services](https://gayatritechnology.in/services): Breakdown of 6 core disciplines: Custom Business Software, ERP & Operations, Web Applications, Mobile Applications, B2B Portals, and WhatsApp Workflow Automation.
+- [Home](https://gayatritechnology.in/): Your technology partner for every business. Overview of global IT capabilities, case studies, and engineering philosophy.
+- [About Agency & Founder](https://gayatritechnology.in/about): Founder story of Parth Raval, global delivery mission, and engineering accountability standards.
+- [Engineering Capabilities & Services](https://gayatritechnology.in/services): Breakdown of 6 core disciplines: Custom Business Software, ERP/CRM & Operations, Websites & SaaS, Mobile Applications, E-Commerce & B2B Portals, and AI & Workflow Automation.
 - [Software & Website Case Studies](https://gayatritechnology.in/portfolio) covers Vedant Logistics, CaliPro Calibration Solutions, Gayatri Steel’s app and web portal, and Gujarat Brahm Samaj’s ERP.
-- [Interactive Website Demos & Prototypes](https://gayatritechnology.in/demos): Hands-on Next.js 16 production prototypes for dining, wholesale, salons, and education.
-- [Practical Engineering Guides](https://gayatritechnology.in/knowledge): Actionable playbooks on ERP transition, software costs, manufacturing operations, and Excel migration.
-- [Contact & Project Evaluation](https://gayatritechnology.in/contact): Direct access to lead engineer for technical scope evaluation and milestone quotations.
+- [Interactive Website Demos & Prototypes](https://gayatritechnology.in/demos): Hands-on Next.js 16 production prototypes for dining, B2B commerce, salons, and education.
+- [Practical Engineering Guides](https://gayatritechnology.in/knowledge): Playbooks on software scaling, ERP/SaaS ROI, operational systems, and workflow automation.
+- [Contact & Project Evaluation](https://gayatritechnology.in/contact): Direct access to lead architects for global technical discovery and milestone quotations.
 - [Knowledge RSS Feed](https://gayatritechnology.in/feed.xml): Machine-readable RSS 2.0 syndication feed of all engineering playbooks.
 
 ## Free Engineering Tools & Calculators
-- [Engineering Tools Hub](https://gayatritechnology.in/tools): Directory of zero-login interactive calculators for manufacturing and software ROI evaluation.
+- [Engineering Tools Hub](https://gayatritechnology.in/tools): Directory of zero-login interactive calculators for software ROI and specialized domain workflows.
 - [Metal & Steel Weight Calculator](https://gayatritechnology.in/tools/steel-weight-calculator): Shape-aware metallurgical weight (kg/tonnes) and ₹ batch cost calculator for Round, Flat, Square, Hollow Pipe, and Hex bars with DIN/AISI density tables.
 - [Custom ERP vs. SaaS 3-Year ROI Calculator](https://gayatritechnology.in/tools/erp-roi-calculator): Total Cost of Ownership calculator comparing recurring per-user SaaS rent vs. 100% owned custom software.
 
@@ -31,13 +31,13 @@
 - [Custom Software Development Cost in India](https://gayatritechnology.in/knowledge/custom-software-cost-india): Honest cost drivers, budget tiers (₹25k to ₹5L+), milestone contracts, and 4 questions to ask software vendors.
 
 ## Key Facts & Specifications
-- **Entity Type:** Founder-Led Software & Industrial ERP Studio
+- **Entity Type:** Global IT Agency & Custom Software Partner
 - **Founder & Lead Engineer:** Parth Raval
-- **Headquarters:** 1st Floor, Gayatri Technology, Street No. 7, above Gayatri Industries, Panchsheel Wadi, Samrat Industrial Area, Rajkot, Gujarat 360004, India
+- **Delivery Model:** Global Remote Engineering (India • Worldwide)
 - **Telephone / WhatsApp:** +91 93284 37392
 - **Email:** info@gayatritechnology.in
-- **Operating Hours:** Monday–Saturday, 09:00–19:00 IST
-- **Primary Geographies:** Rajkot, Jamnagar, Ahmedabad, Surat, Morbi, Gujarat, India, and Global Remote
+- **Operating Hours:** Monday–Saturday, 09:00–19:00 IST (Async Global Collaboration)
+- **Geographies Served:** Worldwide (India, Australia, UAE, US, UK, Europe & Asia-Pacific)
 - **Core Technology Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Node.js, Python, FastAPI, PostgreSQL, SQLite, Android, WhatsApp Cloud API
 - **Commercial Model:** Fixed-price milestone contracts, 100% source code ownership upon delivery, zero monthly per-seat licensing fees
 - **Client project highlights**

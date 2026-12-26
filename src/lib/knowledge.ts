@@ -67,7 +67,7 @@ export const articles: Article[] = [
     keywords: [
       "Excel to ERP migration India",
       "outgrowing spreadsheets manufacturing",
-      "custom operational ERP Rajkot",
+      "custom operational ERP software",
       "phased ERP deployment",
     ],
     author: {
@@ -390,7 +390,7 @@ export const articles: Article[] = [
       "shop-floor manufacturing ERP",
       "steel weight calculator ERP",
       "digital delivery challan app",
-      "industrial ERP Rajkot Gujarat",
+      "industrial ERP architecture",
     ],
     author: {
       name: "Parth Raval",
@@ -415,7 +415,7 @@ export const articles: Article[] = [
         directAnswer:
           "Desktop-only ERPs fail on manufacturing floors because supervisors weighing billets, cutting bars, and loading lorries cannot walk back to an office PC for every transaction. When software stays in the front office, staff revert to chalk marks, paper notebooks, and WhatsApp photos, causing stock drift.",
         paragraphs: [
-          "Across industrial hubs like Rajkot, Jamnagar, and Ahmedabad, the gap between office accounting and yard reality creates hidden margin leakage.",
+          "Across regional supply chains and distributed warehouses, the gap between office accounting and dispatch reality creates hidden margin leakage.",
           "True operations software lives on rugged smartphones and tablets directly where metal moves.",
         ],
       },
@@ -724,7 +724,7 @@ export const articles: Article[] = [
         directAnswer:
           "Five engineering factors directly drive custom software cost in India: domain calculation and workflow complexity, multi-tier role permissions, external API or hardware integrations, target platforms across responsive web and Android mobile, and cleansing messy legacy Excel or SQL databases during migration.",
         paragraphs: [
-          "When Gayatri Technology prepares a fixed-scope milestone quotation in Rajkot, pricing maps transparently to these five engineering drivers:",
+          "When Gayatri Technology prepares a fixed-scope milestone quotation, pricing maps transparently to these five engineering drivers:",
         ],
         checklist: [
           {

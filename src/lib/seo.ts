@@ -8,33 +8,33 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     "https://gayatritechnology.in",
   defaultTitle:
-    "Gayatri Technology | Custom Business Software & ERP Rajkot",
-  titleTemplate: "%s | Gayatri Tech",
+    "Gayatri Technology | Global IT Agency & Custom Software Partner",
+  titleTemplate: "%s | Gayatri Technology",
   description:
-    "Custom ERP systems, mobile software, and web applications built around your business workflow in Rajkot, Gujarat. 100% owned, zero per-seat fees.",
+    "Global IT agency & technology partner building custom software, web applications, mobile apps, ERPs, and AI automation for every business niche worldwide. 100% owned code, zero per-seat fees.",
   keywords: [
     "Gayatri Technology",
-    "Custom Software Development Rajkot",
-    "Custom ERP Development Gujarat",
-    "Business Software India",
-    "Web Application Development Rajkot",
-    "Manufacturing ERP Software",
-    "Inventory & Dispatch Systems",
+    "Global IT Agency",
+    "Custom Software Development Company",
+    "Technology Partner for Businesses",
+    "Custom ERP & CRM Development",
+    "SaaS & Web Application Development",
+    "Next.js Engineering Agency",
     "Mobile Business Applications",
-    "Next.js Development Company Rajkot",
+    "AI & Workflow Automation",
+    "B2B & E-Commerce Portals",
+    "WhatsApp Cloud API Integration",
     "Parth Raval Gayatri Technology",
-    "Industrial Software India",
-    "B2B Portal Development",
-    "Steel Weight Calculator India",
   ],
   knowsAbout: [
-    "Custom ERP Development",
-    "Shop-Floor Manufacturing Software",
-    "Shape-Aware Metallurgical Weight Calculation",
+    "Custom Web & SaaS Engineering",
+    "Mobile Application Development",
+    "Custom ERP & Operations Systems",
+    "AI & Workflow Automation",
+    "E-Commerce & B2B Wholesale Portals",
     "Next.js Web Application Engineering",
     "WhatsApp Cloud API Workflow Automation",
-    "Tally Accounting Operations Integration",
-    "B2B Wholesale Portals",
+    "API & Legacy System Integrations",
   ],
   authors: [{ name: "Parth Raval", url: "https://gayatritechnology.in/about" }],
   creator: "Gayatri Technology",
@@ -60,16 +60,11 @@ export const siteConfig = {
   contact: {
     telephone: "+91 93284 37392",
     email: "info@gayatritechnology.in",
-    streetAddress:
-      "1st Floor, Gayatri Technology, Street No. 7, above Gayatri Industries, Panchsheel Wadi, Samrat Industrial Area",
-    addressLocality: "Rajkot",
+    streetAddress: "Global Delivery Studio • Gujarat, India",
+    addressLocality: "Gujarat",
     addressRegion: "Gujarat",
     postalCode: "360004",
     addressCountry: "IN",
-    geo: {
-      latitude: "22.3039",
-      longitude: "70.8022",
-    },
     openingHours: "Mo-Sa 09:00-19:00",
   },
   services: [
@@ -77,37 +72,37 @@ export const siteConfig = {
       id: "custom-software",
       name: "Custom Business Software",
       description:
-        "Tailored web and internal applications designed to replace scattered spreadsheets and coordinate day-to-day business operations.",
+        "Tailored web platforms and internal applications engineered to replace scattered spreadsheets and streamline operations across any business niche.",
     },
     {
       id: "erp-operations",
-      name: "ERP & Operations Systems",
+      name: "ERP, CRM & Operations Systems",
       description:
-        "Real-time inventory tracking, production workflows, delivery challans, and multi-branch management built around your actual workflow.",
+        "End-to-end inventory tracking, client pipelines, invoicing, dispatch workflows, and multi-branch management tailored around your business model.",
     },
     {
       id: "websites-web-apps",
-      name: "Websites & Web Applications",
+      name: "Websites, SaaS & Web Applications",
       description:
-        "Fast, modern, and search-optimized company websites and interactive portals that clearly explain what you do and generate inquiries.",
+        "Fast, modern, SEO-ready company websites, SaaS products, and interactive portals built to convert visitors into customers worldwide.",
     },
     {
       id: "mobile-apps",
       name: "Mobile Applications",
       description:
-        "Practical mobile apps for field staff, warehouse supervisors, and business owners who need to track inventory and work on the move.",
+        "Reliable iOS, Android, and tablet applications empowering customers, sales teams, service staff, and operations teams anywhere.",
     },
     {
       id: "ecommerce-b2b",
       name: "E-Commerce & B2B Portals",
       description:
-        "Wholesale ordering catalogs, customer ledgers, payment tracking, and digital quotation systems.",
+        "High-converting storefronts, wholesale ordering catalogs, client ledgers, and instant digital quotation platforms.",
     },
     {
       id: "automation-ai",
-      name: "Automation & Workflow Tools",
+      name: "AI & Workflow Automation",
       description:
-        "Smart integrations connecting WhatsApp, inventory, customer inquiries, and internal data to cut repetitive manual work.",
+        "Smart integrations connecting AI assistants, WhatsApp Cloud API, CRMs, payments, and accounting tools to eliminate repetitive manual work.",
     },
   ],
 };
@@ -261,9 +256,9 @@ export function getOrganizationSchema() {
           "@type": "Person",
           "@id": `${baseUrl}/about#parth-raval`,
           name: "Parth Raval",
-          jobTitle: "Founder & Lead Engineer",
+          jobTitle: "Founder & Lead Software Architect",
           description:
-            "Software architect specializing in industrial operations ERP, shop-floor automation, and custom web systems in Gujarat.",
+            "Software architect partnering with global businesses across every niche to engineer custom web platforms, SaaS, mobile apps, ERPs, and AI automation.",
           url: `${baseUrl}/about`,
           sameAs: [siteConfig.social.linkedin.url],
         },
@@ -274,8 +269,8 @@ export function getOrganizationSchema() {
           telephone: siteConfig.contact.telephone,
           email: siteConfig.contact.email,
           contactType: "sales",
-          areaServed: "IN",
-          availableLanguage: ["English", "Gujarati", "Hindi"],
+          areaServed: ["Worldwide", "IN", "AU", "AE", "US", "GB", "SG"],
+          availableLanguage: ["English", "Hindi", "Gujarati"],
         },
         address: {
           "@type": "PostalAddress",
@@ -284,11 +279,6 @@ export function getOrganizationSchema() {
           addressRegion: siteConfig.contact.addressRegion,
           postalCode: siteConfig.contact.postalCode,
           addressCountry: siteConfig.contact.addressCountry,
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: siteConfig.contact.geo.latitude,
-          longitude: siteConfig.contact.geo.longitude,
         },
         openingHoursSpecification: [
           {
@@ -306,17 +296,16 @@ export function getOrganizationSchema() {
           },
         ],
         areaServed: [
-          { "@type": "City", name: "Rajkot" },
-          { "@type": "City", name: "Jamnagar" },
-          { "@type": "City", name: "Ahmedabad" },
-          { "@type": "City", name: "Surat" },
-          { "@type": "City", name: "Morbi" },
-          { "@type": "AdministrativeArea", name: "Gujarat" },
+          { "@type": "Place", name: "Worldwide" },
           { "@type": "Country", name: "India" },
+          { "@type": "Country", name: "Australia" },
+          { "@type": "Country", name: "United Arab Emirates" },
+          { "@type": "Country", name: "United States" },
+          { "@type": "Country", name: "United Kingdom" },
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Gayatri Technology Core Software Services",
+          name: "Gayatri Technology Global IT & Software Services",
           itemListElement: siteConfig.services.map((service, index) => ({
             "@type": "Offer",
             itemOffered: {
@@ -334,13 +323,13 @@ export function getOrganizationSchema() {
         "@id": `${baseUrl}/#website`,
         url: baseUrl,
         name: siteConfig.name,
-        alternateName: ["Gayatri Tech", "Gayatri Technology Rajkot"],
+        alternateName: ["Gayatri Tech", "Gayatri Technology Global"],
         description: siteConfig.description,
         image: `${baseUrl}/opengraph-image.png`,
         publisher: {
           "@id": `${baseUrl}/#organization`,
         },
-        inLanguage: "en-IN",
+        inLanguage: "en",
       },
     ],
   };
@@ -386,9 +375,9 @@ export function getServicesPageSchema() {
         "@type": "WebPage",
         "@id": `${servicesUrl}#webpage`,
         url: servicesUrl,
-        name: "Custom Business Software & ERP Services | Gayatri Technology",
+        name: "Global IT & Custom Software Engineering Services | Gayatri Technology",
         description:
-          "Six core software engineering disciplines: Custom Business Software, ERP & Operations, Web Applications, Mobile Apps, B2B Portals, and WhatsApp Workflow Automation.",
+          "Six core IT engineering disciplines for any niche: Custom Business Software, ERP & CRM Systems, Websites & SaaS, Mobile Apps, E-Commerce & B2B Portals, and AI & Workflow Automation.",
         isPartOf: { "@id": `${baseUrl}/#website` },
         about: { "@id": `${baseUrl}/#organization` },
         speakable: {
@@ -399,7 +388,7 @@ export function getServicesPageSchema() {
       {
         "@type": "OfferCatalog",
         "@id": `${servicesUrl}#catalog`,
-        name: "Custom Software & Industrial ERP Services",
+        name: "Global IT & Custom Software Engineering Services",
         provider: { "@id": `${baseUrl}/#organization` },
         itemListElement: siteConfig.services.map((service, index) => ({
           "@type": "Offer",
@@ -410,7 +399,7 @@ export function getServicesPageSchema() {
             description: service.description,
             url: `${servicesUrl}#${service.id}`,
             provider: { "@id": `${baseUrl}/#organization` },
-            areaServed: { "@type": "Country", name: "India" },
+            areaServed: { "@type": "Place", name: "Worldwide" },
           },
         })),
       },
@@ -827,7 +816,7 @@ export function getKnowledgeCollectionSchema(
         url: knowledgeUrl,
         name: "Practical Engineering & ERP Guides | Gayatri Technology",
         description:
-          "Actionable playbooks on ERP transition, software costs, manufacturing operations, and Excel migration for Indian businesses.",
+          "Practical playbooks covering SaaS & ERP ROI, software development investments, operational automation, and digital transformation across industries worldwide.",
         isPartOf: {
           "@id": `${baseUrl}/#website`,
         },
@@ -853,15 +842,15 @@ export const portfolioFaqs = [
     a: "Every custom ERP and business system we build is transferred with 100% source code and database ownership upon final milestone payment. We deploy directly to your designated cloud (AWS, Hetzner, DigitalOcean) or on-premise hardware with zero proprietary lock-in.",
   },
   {
-    q: "Can your custom ERP software operate offline in factory stockyards?",
-    a: "Yes. For clients like Gayatri Steel and Gujarat Brahm Samaj, we architect local SQLite and edge-caching databases. Critical workflows—such as theoretical weight calculations and photo ID generation—operate without internet downtime.",
+    q: "Can your custom software operate offline in remote or low-connectivity environments?",
+    a: "Yes. We architect local-first SQLite and edge-caching sync architectures when needed, so field teams, retail branches, clinics, and warehouse floors continue working smoothly even with unstable connectivity.",
   },
   {
-    q: "How do your custom systems integrate with our existing Tally accounting?",
-    a: "We build tailored operational front-ends that manage floor dispatches, stock allotments, and delivery challans while exporting structured XML or CSV ledgers directly into Tally for GST filing and CA audit.",
+    q: "How do your custom systems integrate with existing accounting, CRM, or payment tools?",
+    a: "We engineer seamless API integrations bridging your custom platform with Tally, Stripe, Razorpay, payment gateways, WhatsApp Cloud API, shipping APIs, and existing ERP or CRM databases.",
   },
   {
-    q: "What is the typical deployment timeline for a custom manufacturing ERP?",
-    a: "Standard operational modules deploy in 4 to 8 weeks through agile two-week milestone sprints. High-friction workflows (e.g. digital delivery challans or piece inventory) go live first so your floor sees immediate ROI.",
+    q: "What is the typical deployment timeline for custom software or a web platform?",
+    a: "Most web platforms and custom MVPs launch in 2 to 6 weeks, while full-scale multi-module ERPs deploy in 6 to 8 weeks through milestone sprints so your team gains value immediately.",
   },
 ];

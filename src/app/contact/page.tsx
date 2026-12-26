@@ -7,13 +7,13 @@ import JsonLd from "@/components/JsonLd";
 import { siteConfig, getBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact Custom Software Studio Rajkot",
+  title: "Contact Gayatri Technology | Global IT Partner",
   description:
-    "Contact Parth Raval and the Gayatri Technology software studio in Rajkot, Gujarat. Discuss your operational bottlenecks, custom ERP, or web apps.",
+    "Contact Parth Raval and the Gayatri Technology software engineering team. Discuss your custom web platform, mobile app, ERP, or AI automation worldwide.",
   path: "/contact",
-  openGraphTitle: "Contact Gayatri Technology | Software Built Around Your Workflow",
+  openGraphTitle: "Contact Gayatri Technology | Your Global Technology Partner",
   openGraphDescription:
-    "Tell us what you're trying to build or what isn't working today. Direct conversation with engineers who understand business problems.",
+    "Tell us what you're trying to build or automate. Direct conversation with engineers helping businesses in every niche worldwide.",
 });
 
 export default function ContactPage() {
@@ -31,7 +31,7 @@ export default function ContactPage() {
         url: `${siteConfig.url}/contact`,
         name: "Contact Gayatri Technology",
         description:
-          "Contact Parth Raval and the software engineering studio in Rajkot to discuss custom ERPs, business tools, and operational software.",
+          "Contact Parth Raval and the Gayatri Technology global IT agency to discuss custom web platforms, SaaS, mobile apps, ERPs, and business automation.",
         isPartOf: {
           "@id": `${siteConfig.url}/#website`,
         },

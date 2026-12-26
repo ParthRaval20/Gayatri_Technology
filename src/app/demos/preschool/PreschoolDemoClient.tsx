@@ -852,7 +852,7 @@ export default function PreschoolDemoClient() {
                 Campus Location
               </div>
               <p className="text-[#94A3B8]">
-                123 Blue Ribbon Street, Green Valley &bull; Rajkot Landmark, Gujarat 360004
+                123 Blue Ribbon Street, Green Valley &bull; Global Demo Campus
               </p>
               <div className="text-[#94A3B8] font-mono">+91 93284 37392 &bull; hello@littlebloom.com</div>
               <a

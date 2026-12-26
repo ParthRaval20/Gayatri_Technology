@@ -14,13 +14,13 @@ import { getBreadcrumbSchema, getKnowledgeCollectionSchema, createPageMetadata }
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Practical ERP & Software Cost Guides",
+  title: "Practical Software, Automation & ERP Guides",
   description:
-    "Engineering guides for business owners: Excel to ERP transition, shop-floor operations, WhatsApp automation, and custom software costs in India.",
+    "Engineering guides for founders and business leaders: spreadsheet to custom software transition, workflow automation, and transparent software pricing.",
   path: "/knowledge",
-  openGraphTitle: "Practical Engineering & ERP Guides | Gayatri Technology",
+  openGraphTitle: "Practical Engineering & Software Guides | Gayatri Technology",
   openGraphDescription:
-    "Actionable engineering insights for business owners: Excel to ERP migration, custom software costs, shop-floor manufacturing ERP, and WhatsApp workflow automation.",
+    "Actionable engineering insights for growing businesses: software scaling playbooks, custom vs. SaaS ROI, automation pipelines, and custom operations systems.",
 });
 
 export default function KnowledgePage() {
@@ -52,7 +52,7 @@ export default function KnowledgePage() {
                 Practical Engineering Guides for Growing Businesses
               </h1>
               <p className="text-sm sm:text-base md:text-lg text-[#475569] max-w-2xl leading-relaxed pt-1">
-                Actionable guides on how to evaluate custom software, when to replace Excel, and how shop-floor operations work on the ground.
+                Actionable guides on evaluating custom technology, automating repetitive workflows, and scaling operations across any niche.
               </p>
             </div>
           </div>
@@ -67,7 +67,7 @@ export default function KnowledgePage() {
               </div>
               <div>
                 <span className="font-bold text-[#091C0F] block">Curated by Parth Raval</span>
-                <span className="text-[#64748B] text-[11px] sm:text-xs">Founder &amp; Lead Engineer, Gayatri Technology (Rajkot)</span>
+                <span className="text-[#64748B] text-[11px] sm:text-xs">Founder &amp; Lead Architect, Gayatri Technology</span>
               </div>
             </div>
             <div className="inline-flex items-center gap-2 text-[#00875A] font-semibold bg-[#F0FDF4] px-3 py-1.5 rounded-full border border-[#86EFAC]/40 text-xs shrink-0">

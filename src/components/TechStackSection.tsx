@@ -13,19 +13,19 @@ const stacks = [
   {
     icon: Smartphone,
     title: "Mobile Applications",
-    desc: "Single codebase apps that work reliably for warehouse supervisors and field staff.",
+    desc: "Single codebase Android and iOS apps designed cleanly for customers, sales teams, and mobile operators.",
     skills: ["React Native", "Android & iOS", "Offline-Ready"],
   },
   {
     icon: Server,
     title: "Backend & APIs",
-    desc: "Clean business logic, formula engines, and direct WhatsApp integrations.",
+    desc: "Clean business logic, AI workflows, automated pipelines, and WhatsApp Cloud API integrations.",
     skills: ["Python", "FastAPI", "Node.js", "REST APIs"],
   },
   {
     icon: Database,
     title: "Databases & Storage",
-    desc: "Strict relational integrity for customer balances, stock counts, and GST challans.",
+    desc: "Strict relational integrity for customer accounts, bookings, orders, stock records, and billing.",
     skills: ["PostgreSQL", "Redis", "Cloud Backups"],
   },
 ];

@@ -811,7 +811,7 @@ export default function SalonDemoClient() {
                 Studio Address
               </div>
               <p className="text-[#6B7280]">
-                123 Fashion Blvd, Suite 200 &bull; Rajkot Landmark, Gujarat 360004
+                123 Fashion Blvd, Suite 200 &bull; Wellness District
               </p>
               <a
                 href="https://wa.me/919328437392?text=Hello%20Gayatri%20Technology%2C%20I%20saw%20the%20Salon%20Studio%20Demo.%20I%20want%20a%20modern%20website%20like%20this%20for%20our%20salon."

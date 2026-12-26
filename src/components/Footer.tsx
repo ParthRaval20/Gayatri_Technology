@@ -18,11 +18,11 @@ export default function Footer() {
               <BrandTypography className="h-7 sm:h-8 w-auto shrink-0" isDarkBackground />
             </div>
             <p className="text-xs sm:text-sm text-paper-2 max-w-sm leading-relaxed">
-              Custom software built around the way your business actually works. We engineer custom ERPs, business web applications, and mobile operational systems for growing companies.
+              Your global IT &amp; technology partner for every business niche. We engineer custom websites, SaaS platforms, mobile apps, bespoke ERPs, and AI automation worldwide.
             </p>
             <address className="not-italic text-xs text-paper-2 space-y-1 pt-0.5 font-sans">
               <p>
-                1st Floor, Gayatri Technology, Street No. 7, above Gayatri Industries, Panchsheel Wadi, Samrat Industrial Area, Rajkot 360004, Gujarat, India
+                Global Remote Delivery &bull; Gujarat, India &bull; Serving India, Australia, UAE, Europe &amp; North America
               </p>
               <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1">
                 <a href="tel:+919328437392" className="hover:text-accent-light transition-colors font-medium py-1 focus-visible:outline-2 focus-visible:outline-accent">
@@ -46,7 +46,7 @@ export default function Footer() {
             <div className="flex items-center gap-2.5 pt-1">
               <span className="w-2 h-2 rounded-full bg-accent-light" />
               <span className="text-xs text-accent-mint font-sans">
-                Founder-led engineering studio &mdash; Rajkot, Gujarat
+                Global IT Agency &bull; Technology Partner for Every Business
               </span>
             </div>
 
@@ -248,7 +248,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-4 sm:pt-5 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-rule">
-          <p>© {new Date().getFullYear()} Gayatri Technology. Custom software built around the way your business works. Rajkot, Gujarat.</p>
+          <p>© {new Date().getFullYear()} Gayatri Technology. Global IT &amp; Custom Software Engineering Agency.</p>
 
           <div className="flex items-center gap-4 sm:gap-5">
             <a

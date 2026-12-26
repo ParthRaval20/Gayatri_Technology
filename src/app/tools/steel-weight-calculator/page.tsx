@@ -99,7 +99,7 @@ export default function SteelWeightCalculatorPage() {
                 Metal &amp; Steel Weight Calculator (kg &amp; ₹ Cost)
               </h1>
               <p className="aeo-answer text-sm sm:text-base text-ink-2 leading-relaxed">
-                This shape-aware metal weight calculator computes exact per-piece kilograms, batch metric tonnes, and estimated material cost in rupees for round bars, flats, squares, hollow pipes, and hexagonal bars. Built from the production calculation engine used inside Gayatri Steel&apos;s Rajkot mobile ERP.
+                This shape-aware metal weight calculator computes exact per-piece kilograms, batch metric tonnes, and estimated material cost in rupees for round bars, flats, squares, hollow pipes, and hexagonal bars. Built from the production calculation engine used inside Gayatri Steel&apos;s operations ERP.
               </p>
             </div>
 

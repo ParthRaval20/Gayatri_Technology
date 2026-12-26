@@ -231,7 +231,7 @@ export default function RestaurantDemoClient() {
               SHINSEI
             </span>
             <span className="text-[10px] font-medium tracking-widest text-[#737373] hidden min-[400px]:inline">
-              神聖 &bull; TOKYO &bull; RAJKOT
+              神聖 &bull; TOKYO &bull; GLOBAL
             </span>
           </a>
 
@@ -862,7 +862,7 @@ export default function RestaurantDemoClient() {
                   <div className="font-bold text-[#19191B] text-xs uppercase tracking-wider mb-1">
                     Location
                   </div>
-                  <p>42 Sakuragaoka &bull; Culinary District &bull; Rajkot Landmark, Gujarat 360004</p>
+                  <p>42 Sakuragaoka &bull; Culinary District &bull; Global Hospitality Demo</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 pt-2">

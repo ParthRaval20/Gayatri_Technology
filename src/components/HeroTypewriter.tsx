@@ -5,11 +5,11 @@ import styles from "./HeroSection.module.css";
 
 const prefix = "Software Built Around The Way Your ";
 const phrases = [
-  "Factory And Office",
-  "Industrial Plants",
-  "Workshops & Teams",
-  "Supply Chains",
-  "B2B Operations",
+  "Business Operations",
+  "Startups & SaaS",
+  "E-Commerce & B2B",
+  "Service Companies",
+  "Global Teams & Brands",
 ];
 const suffix = " Actually Run.";
 const timing = { hold: 4200, erase: 20, gap: 160, type: 35 };

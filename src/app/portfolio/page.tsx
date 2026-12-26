@@ -107,7 +107,7 @@ export default async function PortfolioPage() {
               </h2>
               {/* Standalone 40-60 Word Direct Answer Block for AEO */}
               <p className="aeo-answer text-sm sm:text-base text-[#475569] leading-relaxed">
-                Gayatri Technology delivers custom operational ERP suites, metallurgy calculation engines, and institutional census databases in Rajkot, Gujarat. All deliverables include 100% source code ownership, zero monthly per-user licensing fees, local offline database autonomy, and seamless accounting bridges for Tally and statutory GST reporting.
+                Gayatri Technology delivers custom web platforms, interactive booking and quoting portals, operational ERP suites, and mobile applications for global clients across logistics, calibration laboratories, B2B commerce, institutions, and enterprise operations—complete with 100% source code ownership and zero per-seat fees.
               </p>
             </div>
 

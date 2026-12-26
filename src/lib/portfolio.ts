@@ -170,7 +170,7 @@ export const caseStudies: CaseStudy[] = [
     cover: {
       src: "/portfolio/vedant-logistics/haulage.webp",
       alt: "Vedant Logistics truck hauling a shipping container",
-      location: "Rajkot, India",
+      location: "India",
     },
     tagline: "A freight planning website that helps shippers compare cargo options and prepare a quote request.",
     problem:
@@ -312,14 +312,14 @@ export const caseStudies: CaseStudy[] = [
     shortLabel: "GAYATRI STEEL",
     tagline: "Commercial Web Platform & Technical Steel Grade Catalog",
     problem:
-      "Buyers called sales representatives repeatedly just to check available tool steel grades, chemical compositions, and facility locations across Rajkot and Jamnagar.",
+      "Buyers called sales representatives repeatedly just to check available tool steel grades, chemical compositions, and stock availability across multiple facilities.",
     existingWorkflow:
       "Sales staff sent mobile photos of printed catalogs, scanned sheets, and paper brochures over WhatsApp.",
     whatWeBuilt:
       "A fast commercial web platform with an interactive metallurgical catalog, international grade equivalents, and instant WhatsApp inquiry routing.",
     keyFeatures: [
       "28+ Tool steel grades catalog with chemical equivalents (DIN, AISI, JIS)",
-      "Multi-facility locator connecting Rajkot yard & Jamnagar depot",
+      "Multi-facility locator connecting primary and regional depots",
       "Instant WhatsApp inquiry routing with prefilled grade specifications",
       "Mobile-optimized catalog built for fast access on Indian mobile networks",
     ],

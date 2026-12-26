@@ -636,7 +636,7 @@ export default function PortfolioSection({ hideHeader = false, reviews }: Portfo
                               </div>
                               <div className="bg-surface-terminal-card border border-surface-terminal-card-border rounded-lg p-2 text-[10px] sm:text-[11px] text-slate-200">
                                 <span className="text-accent-mint font-semibold text-[9px] block">FACILITIES</span>
-                                <span className="truncate block font-medium">Rajkot &amp; Jamnagar</span>
+                                <span className="truncate block font-medium">Multi-Facility Hub</span>
                               </div>
                               <div className="bg-surface-terminal-card border border-surface-terminal-card-border rounded-lg p-2 text-[10px] sm:text-[11px] text-slate-200">
                                 <span className="text-accent-mint font-semibold text-[9px] block">INQUIRIES</span>

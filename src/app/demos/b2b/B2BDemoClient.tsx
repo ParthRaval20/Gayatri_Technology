@@ -1603,7 +1603,7 @@ export default function B2BDemoClient() {
                 Retail-quality promotional merchandise, custom apparel, and global swag kitting. Manufactured to exact Pantone and brand identity guidelines.
               </p>
               <p className="text-[11px] text-slate-500 font-mono">
-                Engineered by Gayatri Technology &bull; Rajkot &bull; Pan-India Delivery
+                Engineered by Gayatri Technology &bull; Global IT Agency
               </p>
             </div>
 
@@ -1642,7 +1642,7 @@ export default function B2BDemoClient() {
               <ul className="space-y-2 text-slate-400">
                 <li><span>Phone: +91 93284 37392</span></li>
                 <li><span>Email: info@gayatritechnology.in</span></li>
-                <li><span>Office: Samrat Industrial Area, Rajkot</span></li>
+                <li><span>Office: Global Delivery Hub, Gujarat, India</span></li>
                 <li><span>Hours: Mon - Sat 9:30 AM - 7:00 PM</span></li>
               </ul>
             </div>
@@ -1910,7 +1910,7 @@ export default function B2BDemoClient() {
                       required
                       value={sampleForm.city}
                       onChange={(e) => setSampleForm({ ...sampleForm, city: e.target.value })}
-                      placeholder="e.g. Bangalore, 560001 or Rajkot, 360004"
+                      placeholder="e.g. Mumbai, 400001 or Austin, TX"
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#5B4DFB]"
                     />
                   </div>

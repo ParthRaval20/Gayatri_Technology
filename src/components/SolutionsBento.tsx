@@ -206,7 +206,7 @@ export default function SolutionsBento() {
               {/* Operational Impact Box */}
               <div className="p-3.5 sm:p-4 rounded-xl bg-accent/10 border border-accent/20 space-y-1">
                 <span className="text-[11px] font-semibold text-accent block font-mono">
-                  MEASURED ON-FLOOR IMPACT
+                  MEASURED BUSINESS IMPACT
                 </span>
                 <p className="text-xs sm:text-sm font-semibold text-ink">
                   {currentModule.operationalImpact}

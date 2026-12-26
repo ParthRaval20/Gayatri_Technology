@@ -15,19 +15,19 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Free Industrial & ERP ROI Calculators",
+  title: "Free Business Software & Engineering Calculators",
   description:
-    "Free engineering tools by Gayatri Technology: shape-aware steel weight & batch cost calculator and custom ERP vs. SaaS 3-year ROI calculator.",
+    "Free digital tools by Gayatri Technology: shape-aware steel weight & batch cost calculator and custom software vs. SaaS 3-year ROI calculator.",
   path: "/tools",
   keywords: [
-    "steel weight calculator online India",
+    "steel weight calculator online",
     "custom ERP ROI calculator",
     "metal weight formula calculator",
-    "SaaS vs custom ERP TCO calculator",
+    "SaaS vs custom software TCO calculator",
   ],
-  openGraphTitle: "Free Engineering & ERP Calculators | Gayatri Technology",
+  openGraphTitle: "Free Engineering & Software ROI Calculators | Gayatri Technology",
   openGraphDescription:
-    "Zero-login interactive calculators engineered in Rajkot: metallurgical bar/pipe weight math and 3-year ERP Total Cost of Ownership analysis.",
+    "Zero-login interactive calculators built by Gayatri Technology: 3-year software TCO vs. SaaS analysis and shape-aware metal weight math.",
 });
 
 const toolsFaqs = [
@@ -68,7 +68,7 @@ const toolsList = [
     description:
       "Compare recurring per-seat SaaS subscription rent against a 100% owned custom operational system over 36 months, including break-even month and labor hours saved.",
     highlights: [
-      "Models per-user seat fees across 5 to 200+ factory & office staff",
+      "Models per-user seat fees across 5 to 200+ team members",
       "Quantifies weekly manual spreadsheet hours reclaimed",
       "Calculates exact break-even month & 3-year net savings in ₹",
     ],
@@ -87,9 +87,9 @@ export default function ToolsHubPage() {
     "@type": "CollectionPage",
     "@id": `${siteConfig.url}/tools#page`,
     url: `${siteConfig.url}/tools`,
-    name: "Free Industrial & Business Software Calculators | Gayatri Technology",
+    name: "Free Business Software & Engineering Calculators | Gayatri Technology",
     description:
-      "Interactive engineering and operational ROI calculators built by Gayatri Technology in Rajkot, Gujarat.",
+      "Interactive ROI and technical engineering calculators built by Gayatri Technology for businesses worldwide.",
     isPartOf: { "@id": `${siteConfig.url}/#website` },
     mainEntity: {
       "@type": "ItemList",
@@ -123,11 +123,11 @@ export default function ToolsHubPage() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-ink tracking-tight font-display leading-[1.12]">
-                Free Industrial &amp; ERP Engineering Calculators
+                Free Software ROI &amp; Engineering Calculators
               </h1>
 
               <p className="aeo-answer text-sm sm:text-base text-ink-2 leading-relaxed">
-                Gayatri Technology publishes free browser-based engineering calculators used by Indian manufacturers, metal stockists, and operations directors every day. Compute exact shape-aware alloy weights in under 15 milliseconds or model three-year savings when replacing per-seat SaaS subscriptions with 100% owned custom ERP architecture.
+                Gayatri Technology publishes free browser-based calculators used by global teams, procurement directors, and business founders every day. Model three-year savings when replacing per-seat SaaS subscriptions with 100% owned custom software, or test our shape-aware alloy weight calculation engine.
               </p>
             </div>
           </div>
